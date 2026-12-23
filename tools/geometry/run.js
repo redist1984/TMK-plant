@@ -117,6 +117,7 @@ const CHECKS = [
   require('./checks/supports-overlaps'),
   require('./checks/walls-roofs'),
   require('./checks/kip-overlaps'),
+  require('./checks/cable-trays'),
 ];
 
 const BASELINE_FILE = path.join(__dirname, 'baseline.json');
@@ -125,6 +126,12 @@ const BASELINE_FILE = path.join(__dirname, 'baseline.json');
   const only = arg('--only', null);
   const channel = arg('--browser', process.env.TMK_BROWSER || 'chrome');
   const updateBaseline = process.argv.includes('--update-baseline');
+
+  // опечатка или неподключённая проверка раньше давала «всё в порядке», ничего не проверив
+  if (only && !CHECKS.some((c) => c.name === only)) {
+    console.error(`Нет проверки «${only}». Есть: ${CHECKS.map((c) => c.name).join(', ')}`);
+    process.exit(2);
+  }
 
   let chromium;
   try {

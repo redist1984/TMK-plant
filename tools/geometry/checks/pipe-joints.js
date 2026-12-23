@@ -3,6 +3,7 @@
 // Стыки: каждый конец трубы должен приходить в аппарат (штуцер, стенку), в другую трубу или в строительную
 // конструкцию (лоток, пол, приямок). Концы без стыка бывают и по проекту — дренаж над лотком, сброс в атмосферу,
 // заглушка коллектора, вентиль отбора, поэтому у проверки есть базовая линия: новых висящих концов быть не должно.
+// Кабельные трассы (comm, pwr) кончаются у колодцев и камер, их концы не считаются.
 module.exports = {
   name: 'pipe-joints',
   title: 'Концы труб без стыка с аппаратом или трубой',
@@ -51,7 +52,7 @@ module.exports = {
       }
       return false;
     });
-    const pipes = T.flowObjs.filter((o) => o.s !== 'solid').map((o) => {
+    const pipes = T.flowObjs.filter((o) => !['solid', 'comm', 'pwr'].includes(o.s)).map((o) => {
       const pts = T.ptsOf(o);
       const r = T.rOf(o);
       return { o, pts, r, box: new THREE.Box3().setFromPoints(pts).expandByScalar(r + 0.05) };

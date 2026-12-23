@@ -2,9 +2,9 @@
   "pipes-through-equipment": 5,
   "pipe-pipe": 0,
   "pipe-exact": 0,
-  "supports-overlaps": 87,
-  "walls-roofs": 30,
-  "kip-overlaps": 26,
+  "supports-overlaps": 90,
+  "walls-roofs": 31,
+  "kip-overlaps": 28,
   "cable-trays": 0,
-  "pipe-joints": 492
+  "pipe-joints": 678
 }
