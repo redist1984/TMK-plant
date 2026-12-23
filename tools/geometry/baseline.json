@@ -1,7 +1,10 @@
 {
-  "pipes-through-equipment": 6,
-  "pipe-pipe": 40,
-  "supports-overlaps": 352,
-  "walls-roofs": 32,
-  "kip-overlaps": 143
+  "pipes-through-equipment": 5,
+  "pipe-pipe": 0,
+  "pipe-exact": 0,
+  "supports-overlaps": 87,
+  "walls-roofs": 30,
+  "kip-overlaps": 26,
+  "cable-trays": 0,
+  "pipe-joints": 495
 }
