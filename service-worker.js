@@ -1,4 +1,4 @@
-const CACHE = 'tmk-plant-v146';
+const CACHE = 'tmk-plant-v147';
 const ASSETS = [
   "twin.html",
   "twin/model.js",
@@ -168,6 +168,8 @@ const ASSETS = [
   "analyses-data.js",
   "anl-card.js",
   "cables.js",
+  "steel-data.js",
+  "dcs-cabs.js",
   "pipes-net.js",
   "kip-data.js",
   "interlocks.html",
