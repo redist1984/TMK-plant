@@ -1,4 +1,4 @@
-const CACHE = 'tmk-plant-v142';
+const CACHE = 'tmk-plant-v143';
 const ASSETS = [
   "logo.png",
   "fonts/fonts.css",
@@ -89,6 +89,8 @@ const ASSETS = [
   "kip.html",
   "analyses-data.js",
   "anl-card.js",
+  "cables.js",
+  "pipes-net.js",
   "kip-data.js",
   "interlocks.html",
   "interlocks-data.js",

@@ -112,6 +112,8 @@ function arg(name, fallback) {
 const CHECKS = [
   require('./checks/pipes-through-equipment'),
   require('./checks/pipe-pipe'),
+  require('./checks/pipe-exact'),
+  require('./checks/pipe-joints'),
   require('./checks/supports-overlaps'),
   require('./checks/walls-roofs'),
   require('./checks/kip-overlaps'),

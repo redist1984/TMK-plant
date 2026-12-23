@@ -59,6 +59,9 @@ module.exports = {
     for (let i = 0; i < eq.length; i++)
       for (let j = i + 1; j < eq.length; j++) {
         if (eq[i].userData.tag === eq[j].userData.tag) continue;
+        // EXT-* (наружные сети) и RW-* (ж/д пути) — один тег на всю площадку: их габаритный ящик накрывает
+        // чужие аппараты, хотя сами трубы и рельсы их не касаются.
+        if (/^(EXT-|RW-)/.test(eq[i].userData.tag) || /^(EXT-|RW-)/.test(eq[j].userData.tag)) continue;
         const I = bx[i].clone().intersect(bx[j]);
         if (I.isEmpty()) continue;
         const v = vol(I);
