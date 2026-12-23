@@ -1,0 +1,88 @@
+{
+ "departments": [
+  {
+   "code": "all",
+   "title": "Завод серной кислоты — единая технологическая цепочка",
+   "file": "scheme/dept-all.json",
+   "status": "draft"
+  },
+  {
+   "code": "111",
+   "title": "Плавление и фильтрация серы (со складом 121)",
+   "file": "scheme/dept-111.json",
+   "status": "ready"
+  },
+  {
+   "code": "112",
+   "title": "Сжигание серы и конверсия",
+   "file": "scheme/dept-112.json",
+   "status": "ready"
+  },
+  {
+   "code": "113",
+   "title": "Сушка воздуха и абсорбция",
+   "file": "scheme/dept-113.json",
+   "status": "ready"
+  },
+  {
+   "code": "114",
+   "title": "Котёл-утилизатор и деаэрация: питательная вода и пар",
+   "file": "scheme/dept-114.json",
+   "status": "ready"
+  },
+  {
+   "code": "115",
+   "title": "Турбина и выработка электроэнергии",
+   "file": "scheme/dept-115.json",
+   "status": "ready"
+  },
+  {
+   "code": "122",
+   "title": "Склад жидкой серы",
+   "file": "scheme/dept-122.json",
+   "status": "ready"
+  },
+  {
+   "code": "123",
+   "title": "Склад серной кислоты",
+   "file": "scheme/dept-123.json",
+   "status": "ready"
+  },
+  {
+   "code": "131",
+   "title": "Водоочистная станция",
+   "file": "scheme/dept-131.json",
+   "status": "ready"
+  },
+  {
+   "code": "132",
+   "title": "Станция обессоливания воды",
+   "file": "scheme/dept-132.json",
+   "status": "ready"
+  },
+  {
+   "code": "133",
+   "title": "Оборотная вода (сернокислотная)",
+   "file": "scheme/dept-133.json",
+   "status": "ready"
+  },
+  {
+   "code": "134",
+   "title": "Оборотная вода (электростанция)",
+   "file": "scheme/dept-134.json",
+   "status": "ready"
+  },
+  {
+   "code": "135",
+   "title": "Пусковой котёл",
+   "file": "scheme/dept-135.json",
+   "status": "ready"
+  },
+  {
+   "code": "136",
+   "title": "Компрессорная",
+   "file": "scheme/dept-136.json",
+   "status": "ready"
+  }
+ ]
+}

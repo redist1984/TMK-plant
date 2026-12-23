@@ -65,6 +65,9 @@ const TABS = [
   { name: 'analyses', iframe: 'f-anl', expr: "document.querySelectorAll('li, tr').length", min: 15, what: 'точек анализов' },
   { name: 'kip', iframe: 'f-kip', expr: "document.querySelectorAll('li, tr').length", min: 100, what: 'строк КИП' },
   { name: 'docs', iframe: 'f-docs', expr: "document.querySelectorAll('a[href^=\"docs_pdf/\"]').length", min: 100, what: 'ссылок на PDF' },
+  { name: 'scheme', iframe: 'f-scheme', expr: "document.querySelectorAll('#svg *').length", min: 100, what: 'элементов схемы' },
+  { name: 'process', iframe: 'f-process', expr: "document.querySelectorAll('.chain .step').length", min: 5, what: 'шагов цепочки «Процесс»' },
+  { name: 'twin', iframe: 'f-twin', expr: "document.querySelectorAll('input[type=range]').length", min: 6, what: 'ползунков управления' },
   { name: 'settings', iframe: 'f-settings', expr: null },
   { name: 'help', iframe: 'f-help', expr: null },
 ];
@@ -120,9 +123,18 @@ const TABS = [
   const failures = [];
   const tabCount = await page.evaluate(() => document.querySelectorAll('#tabs button').length);
   console.log('вкладок в оболочке: ' + tabCount);
-  if (tabCount !== 9) failures.push('вкладок ' + tabCount + ', ожидалось 9');
+  if (tabCount !== TABS.length) failures.push('вкладок ' + tabCount + ', ожидалось ' + TABS.length);
+
+  // Оболочка умеет показывать только часть вкладок (ONLY_TABS в index.html, пока
+  // идёт работа над двойником): скрытые не загружаются, проверять в них нечего.
+  const only = await page.evaluate(() => (typeof ONLY_TABS !== 'undefined' && ONLY_TABS.length ? ONLY_TABS.slice() : null));
+  if (only) console.log('показаны только вкладки (ONLY_TABS): ' + only.join(', '));
 
   for (const t of TABS) {
+    if (only && !only.includes(t.name)) {
+      console.log('  – ' + t.name.padEnd(11) + ' скрыта (ONLY_TABS), пропуск');
+      continue;
+    }
     const clicked = await page.evaluate((n) => {
       const btn = document.querySelector('#tabs button[data-t="' + n + '"]');
       if (!btn) return false;
@@ -163,7 +175,8 @@ const TABS = [
   }
 
   // поиск по модели: вкладка 3D уже загружена, проверяем, что поле находит аппарат
-  const found = await page.evaluate(() => {
+  const modelShown = !only || only.includes('model');
+  const found = !modelShown ? 1 : await page.evaluate(() => {
     const f = document.getElementById('f-model');
     const doc = f && f.contentDocument;
     if (!doc) return -1;
@@ -178,7 +191,8 @@ const TABS = [
     return n;
   });
   const searchOk = found >= 1;
-  console.log('  ' + (searchOk ? '✔' : '✖') + ' ' + 'поиск'.padEnd(11) + ' результатов по «DM-11»: ' + found + ' (минимум 1)');
+  if (!modelShown) console.log('  – поиск       вкладка модели скрыта (ONLY_TABS), пропуск');
+  else console.log('  ' + (searchOk ? '✔' : '✖') + ' ' + 'поиск'.padEnd(11) + ' результатов по «DM-11»: ' + found + ' (минимум 1)');
   if (!searchOk) failures.push('поиск по модели не находит DM-11: ' + found);
 
   await browser.close();

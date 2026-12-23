@@ -1,0 +1,1005 @@
+{
+ "id": "123",
+ "title": "Склад серной кислоты",
+ "status": "ready",
+ "width": 2138,
+ "height": 1178,
+ "equipment": [
+  {
+   "tag": "VE-12301A",
+   "kind": "vessel",
+   "label": "резервуар серной кислоты A",
+   "x": 334,
+   "y": 258,
+   "w": 250,
+   "h": 240,
+   "note": "вертикальный, Ø…",
+   "level": "LT-12301A"
+  },
+  {
+   "tag": "VE-12301B",
+   "kind": "vessel",
+   "label": "резервуар серной кислоты B",
+   "x": 704,
+   "y": 258,
+   "w": 250,
+   "h": 240,
+   "level": "LT-12301B"
+  },
+  {
+   "tag": "VE-12302",
+   "kind": "vessel",
+   "label": "подземный резервуар кислоты",
+   "x": 564,
+   "y": 828,
+   "w": 520,
+   "h": 120,
+   "note": "Ø4000×2350",
+   "level": "LT-12303"
+  },
+  {
+   "tag": "VE-12303",
+   "kind": "vessel",
+   "label": "резервуар сточных вод",
+   "x": 164,
+   "y": 1008,
+   "w": 320,
+   "h": 110,
+   "level": "LT-12304"
+  },
+  {
+   "tag": "PP-12301A",
+   "kind": "pump",
+   "label": "насос подачи кислоты A",
+   "x": 1224,
+   "y": 448,
+   "w": 30,
+   "h": 30,
+   "note": "горизонтальный",
+   "tagSide": "t"
+  },
+  {
+   "tag": "PP-12301B",
+   "kind": "pump",
+   "label": "насос подачи кислоты B",
+   "x": 1224,
+   "y": 558,
+   "w": 30,
+   "h": 30,
+   "tagSide": "t"
+  },
+  {
+   "tag": "PP-12302A",
+   "kind": "pump",
+   "label": "насос разгрузки A",
+   "x": 904,
+   "y": 788,
+   "w": 30,
+   "h": 30,
+   "note": "заглубление 2300 мм",
+   "sub": "VE-12302"
+  },
+  {
+   "tag": "PP-12302B",
+   "kind": "pump",
+   "label": "насос разгрузки B",
+   "x": 1024,
+   "y": 788,
+   "w": 30,
+   "h": 30,
+   "sub": "VE-12302"
+  },
+  {
+   "tag": "PP-12303",
+   "kind": "pump",
+   "label": "насос сточных вод",
+   "x": 384,
+   "y": 968,
+   "w": 30,
+   "h": 30,
+   "note": "заглубление 2165 мм",
+   "sub": "VE-12303"
+  },
+  {
+   "tag": "TW-12301",
+   "kind": "vessel",
+   "label": "очистная башня",
+   "x": 374,
+   "y": 138,
+   "w": 40,
+   "h": 80,
+   "note": "Ø500×4000",
+   "shape": "tower"
+  },
+  {
+   "tag": "SM-12301A",
+   "kind": "vessel",
+   "label": "наливная рука A",
+   "note": "AL1402 DN150, 100 м³/ч (HCL26040-00)",
+   "x": 1884,
+   "y": 443,
+   "w": 120,
+   "h": 40
+  },
+  {
+   "tag": "SM-12301B",
+   "kind": "vessel",
+   "label": "наливная рука B",
+   "note": "AL1402 DN150, 100 м³/ч (HCL26040-00)",
+   "x": 1884,
+   "y": 553,
+   "w": 120,
+   "h": 40
+  },
+  {
+   "tag": "SM-12301C",
+   "kind": "vessel",
+   "label": "наливная рука C",
+   "note": "AL1402 DN150, 100 м³/ч (HCL26040-00)",
+   "x": 1884,
+   "y": 628,
+   "w": 120,
+   "h": 40
+  },
+  {
+   "tag": "SM-12301D",
+   "kind": "vessel",
+   "label": "наливная рука D",
+   "note": "AL1402 DN150, 100 м³/ч (HCL26040-00)",
+   "x": 1884,
+   "y": 718,
+   "w": 120,
+   "h": 40
+  },
+  {
+   "tag": "кислота 98 % из отд. 113 (сухая абсорбция) →",
+   "kind": "note",
+   "x": 44,
+   "y": 78
+  },
+  {
+   "tag": "→ бак VE-11301 (отд. 113)",
+   "kind": "note",
+   "x": 1894,
+   "y": 791
+  },
+  {
+   "tag": "← в канализацию",
+   "kind": "note",
+   "x": 54,
+   "y": 916
+  },
+  {
+   "tag": "из канализации →",
+   "kind": "note",
+   "x": 44,
+   "y": 1044
+  },
+  {
+   "tag": "A123-IN",
+   "kind": "anchor",
+   "x": 234,
+   "y": 97,
+   "w": 2,
+   "h": 2
+  },
+  {
+   "tag": "OUT-E",
+   "kind": "anchor",
+   "x": 1884,
+   "y": 797,
+   "w": 2,
+   "h": 2
+  },
+  {
+   "tag": "OUT-SEW",
+   "kind": "anchor",
+   "x": 44,
+   "y": 937,
+   "w": 2,
+   "h": 2
+  },
+  {
+   "tag": "IN-SEW",
+   "kind": "anchor",
+   "x": 44,
+   "y": 1062,
+   "w": 2,
+   "h": 2
+  }
+ ],
+ "instr": [
+  {
+   "tag": "FT-12301A",
+   "label": "Расх.сер.к-ты на уст.заказчика",
+   "unit": "м³/ч",
+   "value": "tag:FT-12301A",
+   "bind": {
+    "type": "pipe",
+    "ref": 13,
+    "at": 0.55
+   },
+   "fixed": true,
+   "x": 1442,
+   "y": 477
+  },
+  {
+   "tag": "FT-12301B",
+   "label": "Расх.сер.к-ты на уст.заказчика",
+   "unit": "м³/ч",
+   "value": "tag:FT-12301B",
+   "bind": {
+    "type": "pipe",
+    "ref": 14,
+    "at": 0.55
+   },
+   "fixed": true,
+   "x": 1442,
+   "y": 587
+  },
+  {
+   "tag": "FT-12301C",
+   "label": "Расх.сер.к-ты на уст.заказчика",
+   "unit": "м³/ч",
+   "value": "tag:FT-12301C",
+   "bind": {
+    "type": "pipe",
+    "ref": 16,
+    "at": 0.6
+   },
+   "fixed": true,
+   "x": 1283,
+   "y": 662
+  },
+  {
+   "tag": "FT-12301D",
+   "label": "Расх.сер.к-ты на уст.заказчика",
+   "unit": "м³/ч",
+   "value": "tag:FT-12301D",
+   "bind": {
+    "type": "pipe",
+    "ref": 19,
+    "at": 0.6
+   },
+   "fixed": true,
+   "x": 1501,
+   "y": 704
+  },
+  {
+   "tag": "LT-12301A",
+   "label": "Ур.в рез.сер.к-ты",
+   "unit": "мм",
+   "value": "tag:LT-12301A",
+   "bind": {
+    "type": "unit",
+    "ref": "VE-12301A",
+    "side": "left",
+    "at": 0.3
+   },
+   "fixed": true,
+   "x": 96,
+   "y": 314
+  },
+  {
+   "tag": "LT-12301B",
+   "label": "Ур.в рез.сер.к-ты",
+   "unit": "мм",
+   "value": "tag:LT-12301B",
+   "bind": {
+    "type": "unit",
+    "ref": "VE-12301B",
+    "side": "right",
+    "at": 0.3
+   },
+   "fixed": true,
+   "x": 942,
+   "y": 224
+  },
+  {
+   "tag": "LT-12303",
+   "label": "Ур.в подз.баке сер.к-ты",
+   "unit": "мм",
+   "value": "tag:LT-12303",
+   "bind": {
+    "type": "unit",
+    "ref": "VE-12302",
+    "side": "bottom",
+    "at": 0.2
+   },
+   "fixed": true,
+   "x": 531,
+   "y": 982
+  },
+  {
+   "tag": "LT-12304",
+   "label": "Ур.в бас.сточ.вод",
+   "unit": "мм",
+   "value": "tag:LT-12304",
+   "bind": {
+    "type": "unit",
+    "ref": "VE-12303",
+    "side": "right",
+    "at": 0.5
+   },
+   "fixed": true,
+   "x": 499,
+   "y": 1047
+  }
+ ],
+ "pipes": [
+  {
+   "from": "A123-IN",
+   "to": "VE-12301B",
+   "medium": "acid",
+   "points": [
+    [
+     236,
+     98
+    ],
+    [
+     904,
+     98
+    ],
+    [
+     904,
+     258
+    ]
+   ],
+   "valves": [
+    {
+     "tag": "",
+     "at": 0.93,
+     "keep": true,
+     "type": "sov",
+     "name": "отсечной клапан FC (P&ID 3147-5G123-03)"
+    }
+   ],
+   "line": "SA-12301-125",
+   "lineSeg": 0,
+   "lineAt": 0.5
+  },
+  {
+   "from": "",
+   "to": "VE-12301A",
+   "medium": "acid",
+   "points": [
+    [
+     544,
+     98
+    ],
+    [
+     544,
+     258
+    ]
+   ],
+   "valves": [
+    {
+     "tag": "",
+     "at": 0.5,
+     "keep": true,
+     "type": "sov",
+     "name": "отсечной клапан FC (P&ID 3147-5G123-03)"
+    }
+   ],
+   "line": "SA-12302",
+   "lineHidden": true
+  },
+  {
+   "from": "",
+   "to": "TW-12301",
+   "medium": "acid",
+   "points": [
+    [
+     344,
+     98
+    ],
+    [
+     344,
+     178
+    ],
+    [
+     374,
+     178
+    ]
+   ],
+   "valves": [],
+   "line": "SA-12317-50",
+   "lineSeg": 0,
+   "lineAt": 0.5
+  },
+  {
+   "from": "",
+   "to": "VE-12302",
+   "medium": "acid",
+   "points": [
+    [
+     254,
+     98
+    ],
+    [
+     254,
+     864
+    ],
+    [
+     564,
+     864
+    ]
+   ],
+   "valves": [],
+   "line": "SA-12316-100",
+   "aux": true,
+   "lineSeg": 1,
+   "lineAt": 0.5
+  },
+  {
+   "from": "VE-12301A",
+   "to": "TW-12301",
+   "medium": "gas",
+   "points": [
+    [
+     484,
+     258
+    ],
+    [
+     484,
+     166
+    ],
+    [
+     414,
+     166
+    ]
+   ],
+   "valves": [],
+   "line": "VT-12301-200",
+   "dashed": true,
+   "lineSeg": 0,
+   "lineAt": 0.5
+  },
+  {
+   "from": "VE-12301B",
+   "to": "",
+   "medium": "gas",
+   "points": [
+    [
+     764,
+     258
+    ],
+    [
+     764,
+     203
+    ],
+    [
+     484,
+     203
+    ]
+   ],
+   "valves": [],
+   "line": "VT-12302-200",
+   "dashed": true,
+   "lineSeg": 1,
+   "lineAt": 0.5
+  },
+  {
+   "from": "TW-12301",
+   "to": "VE-12301A",
+   "medium": "acid",
+   "points": [
+    [
+     394,
+     218
+    ],
+    [
+     394,
+     258
+    ]
+   ],
+   "valves": []
+  },
+  {
+   "from": "VE-12301A",
+   "to": "PP-12301B",
+   "medium": "acid",
+   "points": [
+    [
+     334,
+     479
+    ],
+    [
+     294,
+     479
+    ],
+    [
+     294,
+     538
+    ],
+    [
+     1184,
+     538
+    ],
+    [
+     1184,
+     573
+    ],
+    [
+     1224,
+     573
+    ]
+   ],
+   "valves": [
+    {
+     "tag": "",
+     "at": 0.068,
+     "keep": true,
+     "type": "sov",
+     "name": "отсечной клапан FC (P&ID 3147-5G123-03)"
+    }
+   ],
+   "line": "SA-12306-200",
+   "lineSeg": 2,
+   "lineAt": 0.5
+  },
+  {
+   "from": "VE-12301B",
+   "to": "",
+   "medium": "acid",
+   "points": [
+    [
+     954,
+     479
+    ],
+    [
+     1004,
+     479
+    ],
+    [
+     1004,
+     538
+    ]
+   ],
+   "valves": [
+    {
+     "tag": "",
+     "at": 0.73,
+     "keep": true,
+     "type": "sov",
+     "name": "отсечной клапан FC (P&ID 3147-5G123-03)"
+    }
+   ],
+   "line": "SA-12305",
+   "lineHidden": true
+  },
+  {
+   "from": "",
+   "to": "PP-12301A",
+   "medium": "acid",
+   "points": [
+    [
+     1144,
+     538
+    ],
+    [
+     1144,
+     463
+    ],
+    [
+     1224,
+     463
+    ]
+   ],
+   "valves": [],
+   "line": "SA-12319-200",
+   "lineSeg": 1,
+   "lineAt": 0.5
+  },
+  {
+   "from": "",
+   "to": "VE-12302",
+   "medium": "acid",
+   "points": [
+    [
+     704,
+     538
+    ],
+    [
+     704,
+     828
+    ]
+   ],
+   "valves": [],
+   "line": "SA-12304-200",
+   "lineSeg": 0,
+   "lineAt": 0.35
+  },
+  {
+   "from": "VE-12301A",
+   "to": "VE-12302",
+   "medium": "acid",
+   "points": [
+    [
+     444,
+     498
+    ],
+    [
+     444,
+     598
+    ],
+    [
+     624,
+     598
+    ],
+    [
+     624,
+     828
+    ]
+   ],
+   "valves": [],
+   "dashed": true,
+   "idle": true,
+   "aux": true,
+   "line": "SA-12309-100",
+   "lineSeg": 1,
+   "lineAt": 0.5
+  },
+  {
+   "from": "VE-12301B",
+   "to": "",
+   "medium": "acid",
+   "points": [
+    [
+     824,
+     498
+    ],
+    [
+     824,
+     698
+    ],
+    [
+     624,
+     698
+    ]
+   ],
+   "valves": [],
+   "dashed": true,
+   "idle": true,
+   "aux": true,
+   "line": "SA-12308-100",
+   "lineSeg": 1,
+   "lineAt": 0.35
+  },
+  {
+   "from": "PP-12301A",
+   "to": "SM-12301A",
+   "medium": "acid",
+   "points": [
+    [
+     1254,
+     463
+    ],
+    [
+     1884,
+     463
+    ]
+   ],
+   "valves": [
+    {
+     "tag": "",
+     "at": 0.85,
+     "keep": true,
+     "type": "mov",
+     "name": "электрический регулирующий клапан наливного устройства (HCL26040-00, поз. 7)"
+    }
+   ],
+   "line": "SA-12323-150",
+   "by": "PP-12301A",
+   "lineSeg": 0,
+   "lineAt": 0.5
+  },
+  {
+   "from": "PP-12301B",
+   "to": "SM-12301B",
+   "medium": "acid",
+   "points": [
+    [
+     1254,
+     573
+    ],
+    [
+     1884,
+     573
+    ]
+   ],
+   "valves": [
+    {
+     "tag": "",
+     "at": 0.85,
+     "keep": true,
+     "type": "mov",
+     "name": "электрический регулирующий клапан наливного устройства (HCL26040-00, поз. 7)"
+    }
+   ],
+   "line": "SA-12324-150",
+   "by": "PP-12301B",
+   "lineSeg": 0,
+   "lineAt": 0.5
+  },
+  {
+   "from": "",
+   "to": "",
+   "medium": "acid",
+   "points": [
+    [
+     1354,
+     463
+    ],
+    [
+     1354,
+     573
+    ]
+   ],
+   "valves": [],
+   "dashed": true,
+   "idle": true,
+   "aux": true
+  },
+  {
+   "from": "PP-12302A",
+   "to": "SM-12301C",
+   "medium": "acid",
+   "points": [
+    [
+     919,
+     788
+    ],
+    [
+     919,
+     648
+    ],
+    [
+     1884,
+     648
+    ]
+   ],
+   "valves": [
+    {
+     "tag": "",
+     "at": 0.93,
+     "keep": true,
+     "type": "mov",
+     "name": "электрический регулирующий клапан наливного устройства (HCL26040-00, поз. 7)"
+    }
+   ],
+   "line": "SA-12325-150",
+   "by": "PP-12302A",
+   "lineSeg": 1,
+   "lineAt": 0.5
+  },
+  {
+   "from": "PP-12302B",
+   "to": "",
+   "medium": "acid",
+   "points": [
+    [
+     1039,
+     788
+    ],
+    [
+     1039,
+     648
+    ]
+   ],
+   "valves": [],
+   "line": "SA-12311-150",
+   "by": "PP-12302B",
+   "tee": true,
+   "lineSeg": 0,
+   "lineAt": 0.5
+  },
+  {
+   "from": "",
+   "to": "OUT-E",
+   "medium": "acid",
+   "points": [
+    [
+     1704,
+     648
+    ],
+    [
+     1704,
+     798
+    ],
+    [
+     1884,
+     798
+    ]
+   ],
+   "valves": [],
+   "dashed": true,
+   "idle": true,
+   "aux": true,
+   "line": "SA-12326-150",
+   "lineSeg": 1,
+   "lineAt": 0.5
+  },
+  {
+   "from": "",
+   "to": "SM-12301D",
+   "medium": "acid",
+   "points": [
+    [
+     1039,
+     738
+    ],
+    [
+     1884,
+     738
+    ]
+   ],
+   "valves": [
+    {
+     "tag": "",
+     "at": 0.88,
+     "keep": true,
+     "type": "mov",
+     "name": "электрический регулирующий клапан наливного устройства (HCL26040-00, поз. 7)"
+    }
+   ],
+   "line": "SA-12327-150",
+   "by": "PP-12302B",
+   "lineSeg": 0,
+   "lineAt": 0.5
+  },
+  {
+   "from": "",
+   "to": "",
+   "medium": "acid",
+   "points": [
+    [
+     919,
+     763
+    ],
+    [
+     1039,
+     763
+    ]
+   ],
+   "valves": [],
+   "dashed": true,
+   "idle": true,
+   "aux": true,
+   "line": "SA-12312-100",
+   "lineSeg": 0,
+   "lineAt": 0.5
+  },
+  {
+   "from": "",
+   "to": "VE-12302",
+   "medium": "acid",
+   "points": [
+    [
+     979,
+     763
+    ],
+    [
+     979,
+     828
+    ]
+   ],
+   "valves": [],
+   "dashed": true,
+   "idle": true,
+   "aux": true
+  },
+  {
+   "from": "",
+   "to": "VE-12301A",
+   "medium": "acid",
+   "points": [
+    [
+     1104,
+     648
+    ],
+    [
+     1104,
+     138
+    ],
+    [
+     564,
+     138
+    ],
+    [
+     564,
+     258
+    ]
+   ],
+   "valves": [],
+   "dashed": true,
+   "idle": true,
+   "aux": true,
+   "line": "SA-12313-150",
+   "lineSeg": 1,
+   "lineAt": 0.5
+  },
+  {
+   "from": "",
+   "to": "VE-12301B",
+   "medium": "acid",
+   "points": [
+    [
+     934,
+     138
+    ],
+    [
+     934,
+     258
+    ]
+   ],
+   "valves": [],
+   "dashed": true,
+   "idle": true,
+   "aux": true,
+   "line": "SA-12315",
+   "lineHidden": true
+  },
+  {
+   "from": "IN-SEW",
+   "to": "VE-12303",
+   "medium": "water",
+   "points": [
+    [
+     46,
+     1063
+    ],
+    [
+     164,
+     1063
+    ]
+   ],
+   "valves": []
+  },
+  {
+   "from": "PP-12303",
+   "to": "OUT-SEW",
+   "medium": "water",
+   "points": [
+    [
+     399,
+     968
+    ],
+    [
+     399,
+     938
+    ],
+    [
+     46,
+     938
+    ]
+   ],
+   "valves": [],
+   "line": "WSA-12301-80",
+   "by": "PP-12303",
+   "lineSeg": 1,
+   "lineAt": 0.5
+  },
+  {
+   "from": "",
+   "to": "VE-12303",
+   "medium": "water",
+   "points": [
+    [
+     234,
+     938
+    ],
+    [
+     234,
+     1008
+    ]
+   ],
+   "valves": [],
+   "dashed": true,
+   "idle": true,
+   "aux": true
+  }
+ ],
+ "hybrid": true,
+ "jumps": true
+}

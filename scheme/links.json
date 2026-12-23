@@ -1,0 +1,1063 @@
+{
+ "source": "flow.html:EDGES",
+ "count": 151,
+ "links": [
+  {
+   "medium": "solid",
+   "from": "LR-12101",
+   "to": "VE-12101AB",
+   "dashed": false,
+   "label": ""
+  },
+  {
+   "medium": "solid",
+   "from": "VE-12101AB",
+   "to": "CV-12101AB",
+   "dashed": false,
+   "label": ""
+  },
+  {
+   "medium": "solid",
+   "from": "VE-12102AB",
+   "to": "CV-12101AB",
+   "dashed": true,
+   "label": "известь"
+  },
+  {
+   "medium": "solid",
+   "from": "CV-12101AB",
+   "to": "TK-11101A/B",
+   "dashed": false,
+   "label": ""
+  },
+  {
+   "medium": "sulfur",
+   "from": "TK-11101A/B",
+   "to": "TK-11102",
+   "dashed": false,
+   "label": ""
+  },
+  {
+   "medium": "sulfur",
+   "from": "TK-11102",
+   "to": "FR-11101A/B",
+   "dashed": false,
+   "label": ""
+  },
+  {
+   "medium": "sulfur",
+   "from": "FR-11101A/B",
+   "to": "TK-11103",
+   "dashed": false,
+   "label": ""
+  },
+  {
+   "medium": "sulfur",
+   "from": "TK-11103",
+   "to": "FR-11102",
+   "dashed": false,
+   "label": ""
+  },
+  {
+   "medium": "sulfur",
+   "from": "FR-11102",
+   "to": "TK-11105",
+   "dashed": false,
+   "label": ""
+  },
+  {
+   "medium": "sulfur",
+   "from": "TK-11105",
+   "to": "VE-12201",
+   "dashed": false,
+   "label": ""
+  },
+  {
+   "medium": "sulfur",
+   "from": "VE-12201",
+   "to": "VE-12202",
+   "dashed": false,
+   "label": ""
+  },
+  {
+   "medium": "sulfur",
+   "from": "VE-12202",
+   "to": "PP-12201AB",
+   "dashed": false,
+   "label": ""
+  },
+  {
+   "medium": "sulfur",
+   "from": "PP-12201AB",
+   "to": "FU-11201",
+   "dashed": false,
+   "label": "к серным форсункам SM-11201ABC"
+  },
+  {
+   "medium": "sulfur",
+   "from": "TK-11104",
+   "to": "FR-11102",
+   "dashed": false,
+   "label": "подложка"
+  },
+  {
+   "medium": "sulfur",
+   "from": "FR-11102",
+   "to": "TK-11104",
+   "dashed": true,
+   "label": ""
+  },
+  {
+   "medium": "sulfur",
+   "from": "FR-11101A/B",
+   "to": "TK-11104",
+   "dashed": true,
+   "label": ""
+  },
+  {
+   "medium": "sulfur",
+   "from": "TK-11104",
+   "to": "FR-11101A/B",
+   "dashed": true,
+   "label": ""
+  },
+  {
+   "medium": "sulfur",
+   "from": "FR-11102",
+   "to": "TK-11102",
+   "dashed": true,
+   "label": ""
+  },
+  {
+   "medium": "sulfur",
+   "from": "FR-11102",
+   "to": "TK-11103",
+   "dashed": false,
+   "label": "SL-11139"
+  },
+  {
+   "medium": "sulfur",
+   "from": "TK-11103",
+   "to": "TK-11105",
+   "dashed": true,
+   "label": "SL-11141"
+  },
+  {
+   "medium": "gas",
+   "from": "TK-11101A/B",
+   "to": "TW-11101",
+   "dashed": true,
+   "label": "вытяжка H₂S"
+  },
+  {
+   "medium": "alkali",
+   "from": "MZ-11101",
+   "to": "TW-11101",
+   "dashed": false,
+   "label": ""
+  },
+  {
+   "medium": "gas",
+   "from": "TW-11101",
+   "to": "SK-11101",
+   "dashed": true,
+   "label": ""
+  },
+  {
+   "medium": "gas",
+   "from": "TK-11104",
+   "to": "TW-11101",
+   "dashed": false,
+   "label": "вытяжка из баков"
+  },
+  {
+   "medium": "gas",
+   "from": "TK-11103",
+   "to": "TW-11101",
+   "dashed": false,
+   "label": ""
+  },
+  {
+   "medium": "gas",
+   "from": "TK-11105",
+   "to": "TW-11101",
+   "dashed": false,
+   "label": ""
+  },
+  {
+   "medium": "gas",
+   "from": "VE-12201",
+   "to": "TW-11101",
+   "dashed": true,
+   "label": ""
+  },
+  {
+   "medium": "steamlp",
+   "from": "XX-11502",
+   "to": "TK-11104",
+   "dashed": false,
+   "label": ""
+  },
+  {
+   "medium": "steamlp",
+   "from": "XX-11502",
+   "to": "TK-11102",
+   "dashed": false,
+   "label": ""
+  },
+  {
+   "medium": "steamlp",
+   "from": "XX-11502",
+   "to": "TK-11103",
+   "dashed": false,
+   "label": ""
+  },
+  {
+   "medium": "steamlp",
+   "from": "XX-11502",
+   "to": "TK-11105",
+   "dashed": false,
+   "label": ""
+  },
+  {
+   "medium": "steamlp",
+   "from": "XX-11502",
+   "to": "FR-11101A/B",
+   "dashed": false,
+   "label": ""
+  },
+  {
+   "medium": "steamlp",
+   "from": "XX-11502",
+   "to": "FR-11102",
+   "dashed": false,
+   "label": ""
+  },
+  {
+   "medium": "steamlp",
+   "from": "XX-11502",
+   "to": "VE-12201",
+   "dashed": false,
+   "label": ""
+  },
+  {
+   "medium": "steamlp",
+   "from": "XX-11502",
+   "to": "VE-12202",
+   "dashed": false,
+   "label": ""
+  },
+  {
+   "medium": "steamlp",
+   "from": "XX-11502",
+   "to": "WT-19",
+   "dashed": false,
+   "label": ""
+  },
+  {
+   "medium": "water",
+   "from": "PP-13102A/B",
+   "to": "MZ-11101",
+   "dashed": false,
+   "label": ""
+  },
+  {
+   "medium": "water",
+   "from": "PP-13102A/B",
+   "to": "TW-11101",
+   "dashed": false,
+   "label": ""
+  },
+  {
+   "medium": "water",
+   "from": "VE-12201",
+   "to": "VE-12203",
+   "dashed": true,
+   "label": ""
+  },
+  {
+   "medium": "water",
+   "from": "VE-12202",
+   "to": "VE-12203",
+   "dashed": false,
+   "label": ""
+  },
+  {
+   "medium": "water",
+   "from": "WTP",
+   "to": "DEMIN",
+   "dashed": false,
+   "label": ""
+  },
+  {
+   "medium": "air",
+   "from": "SM-11301",
+   "to": "TW-11301",
+   "dashed": false,
+   "label": ""
+  },
+  {
+   "medium": "air",
+   "from": "TW-11301",
+   "to": "BO-11301",
+   "dashed": false,
+   "label": ""
+  },
+  {
+   "medium": "air",
+   "from": "BO-11301",
+   "to": "FU-11201",
+   "dashed": false,
+   "label": "осушенный воздух"
+  },
+  {
+   "medium": "gas",
+   "from": "FU-11201",
+   "to": "EX-11201",
+   "dashed": false,
+   "label": ""
+  },
+  {
+   "medium": "gas",
+   "from": "EX-11201",
+   "to": "B1",
+   "dashed": false,
+   "label": ""
+  },
+  {
+   "medium": "gas",
+   "from": "B1",
+   "to": "EX-11202",
+   "dashed": false,
+   "label": ""
+  },
+  {
+   "medium": "gas",
+   "from": "EX-11202",
+   "to": "B2",
+   "dashed": false,
+   "label": ""
+  },
+  {
+   "medium": "gas",
+   "from": "B2",
+   "to": "EX-11203",
+   "dashed": false,
+   "label": ""
+  },
+  {
+   "medium": "gas",
+   "from": "EX-11203",
+   "to": "B3",
+   "dashed": false,
+   "label": ""
+  },
+  {
+   "medium": "gas",
+   "from": "B3",
+   "to": "EX-11204",
+   "dashed": false,
+   "label": ""
+  },
+  {
+   "medium": "gas",
+   "from": "EX-11204",
+   "to": "EX-11205",
+   "dashed": false,
+   "label": ""
+  },
+  {
+   "medium": "gas",
+   "from": "EX-11205",
+   "to": "TW-11302",
+   "dashed": false,
+   "label": "на 1-ю абсорбцию"
+  },
+  {
+   "medium": "gas",
+   "from": "TW-11302",
+   "to": "EX-11204",
+   "dashed": false,
+   "label": "возврат газа"
+  },
+  {
+   "medium": "gas",
+   "from": "EX-11204",
+   "to": "EX-11203",
+   "dashed": false,
+   "label": ""
+  },
+  {
+   "medium": "gas",
+   "from": "EX-11203",
+   "to": "B4",
+   "dashed": false,
+   "label": ""
+  },
+  {
+   "medium": "gas",
+   "from": "B4",
+   "to": "EX-11206",
+   "dashed": false,
+   "label": ""
+  },
+  {
+   "medium": "gas",
+   "from": "EX-11206",
+   "to": "EX-11207",
+   "dashed": false,
+   "label": ""
+  },
+  {
+   "medium": "gas",
+   "from": "EX-11207",
+   "to": "TW-11303",
+   "dashed": false,
+   "label": "на 2-ю абсорбцию"
+  },
+  {
+   "medium": "gas",
+   "from": "TW-11303",
+   "to": "TW-11304",
+   "dashed": false,
+   "label": ""
+  },
+  {
+   "medium": "gas",
+   "from": "TW-11304",
+   "to": "SK-11301",
+   "dashed": false,
+   "label": ""
+  },
+  {
+   "medium": "water",
+   "from": "PP-114.101AB",
+   "to": "EX-11207",
+   "dashed": false,
+   "label": "питательная вода 7,2 МПа"
+  },
+  {
+   "medium": "water",
+   "from": "PP-114.101AB",
+   "to": "EX-11205",
+   "dashed": false,
+   "label": ""
+  },
+  {
+   "medium": "water",
+   "from": "EX-11205",
+   "to": "EX-11201",
+   "dashed": false,
+   "label": "в барабан котла"
+  },
+  {
+   "medium": "water",
+   "from": "EX-11207",
+   "to": "EX-11201",
+   "dashed": false,
+   "label": ""
+  },
+  {
+   "medium": "steam",
+   "from": "EX-11201",
+   "to": "EX-11206",
+   "dashed": false,
+   "label": "насыщенный пар ВД 283 °C"
+  },
+  {
+   "medium": "steam",
+   "from": "EX-11206",
+   "to": "EX-11202",
+   "dashed": false,
+   "label": ""
+  },
+  {
+   "medium": "steam",
+   "from": "EX-11202",
+   "to": "XX-11403",
+   "dashed": false,
+   "label": "перегретый пар ВД 450 °C"
+  },
+  {
+   "medium": "steam",
+   "from": "XX-11403",
+   "to": "ST-11501",
+   "dashed": false,
+   "label": ""
+  },
+  {
+   "medium": "steam",
+   "from": "XX-11403",
+   "to": "XX-11502",
+   "dashed": false,
+   "label": "пар ВД через РОУ"
+  },
+  {
+   "medium": "steamlp",
+   "from": "ST-11501",
+   "to": "EX-11501",
+   "dashed": true,
+   "label": "отработ. пар НД"
+  },
+  {
+   "medium": "steamlp",
+   "from": "ST-11501",
+   "to": "XX-11502",
+   "dashed": true,
+   "label": ""
+  },
+  {
+   "medium": "steamlp",
+   "from": "ST-11501",
+   "to": "DA-114.101",
+   "dashed": false,
+   "label": "пар НД"
+  },
+  {
+   "medium": "water",
+   "from": "EX-11501",
+   "to": "PP-11501AB",
+   "dashed": false,
+   "label": ""
+  },
+  {
+   "medium": "water",
+   "from": "PP-11501AB",
+   "to": "DA-114.101",
+   "dashed": false,
+   "label": "конденсат"
+  },
+  {
+   "medium": "water",
+   "from": "DA-114.101",
+   "to": "PP-114.101AB",
+   "dashed": false,
+   "label": ""
+  },
+  {
+   "medium": "water",
+   "from": "PP-13208A/B",
+   "to": "DA-114.101",
+   "dashed": false,
+   "label": ""
+  },
+  {
+   "medium": "water",
+   "from": "PP-13208A/B",
+   "to": "EX-11501",
+   "dashed": false,
+   "label": ""
+  },
+  {
+   "medium": "water",
+   "from": "PP-114.101AB",
+   "to": "XX-11502",
+   "dashed": true,
+   "label": ""
+  },
+  {
+   "medium": "alkali",
+   "from": "MZ-114.101",
+   "to": "EX-11201",
+   "dashed": false,
+   "label": ""
+  },
+  {
+   "medium": "acid",
+   "from": "PP-11301",
+   "to": "EX-11301",
+   "dashed": false,
+   "label": ""
+  },
+  {
+   "medium": "acid",
+   "from": "PP-11302",
+   "to": "EX-11302",
+   "dashed": false,
+   "label": ""
+  },
+  {
+   "medium": "acid",
+   "from": "PP-11302",
+   "to": "EX-11303",
+   "dashed": false,
+   "label": ""
+  },
+  {
+   "medium": "acid",
+   "from": "PP-11303",
+   "to": "EX-11304",
+   "dashed": false,
+   "label": ""
+  },
+  {
+   "medium": "acid",
+   "from": "EX-11301",
+   "to": "TW-11301",
+   "dashed": false,
+   "label": "98,5 % H₂SO₄ на орошение башен"
+  },
+  {
+   "medium": "acid",
+   "from": "EX-11302",
+   "to": "TW-11302",
+   "dashed": false,
+   "label": ""
+  },
+  {
+   "medium": "acid",
+   "from": "EX-11303",
+   "to": "TW-11302",
+   "dashed": false,
+   "label": ""
+  },
+  {
+   "medium": "acid",
+   "from": "EX-11304",
+   "to": "TW-11303",
+   "dashed": false,
+   "label": ""
+  },
+  {
+   "medium": "acid",
+   "from": "TW-11301",
+   "to": "VE-11301",
+   "dashed": false,
+   "label": "сток из башен"
+  },
+  {
+   "medium": "acid",
+   "from": "TW-11302",
+   "to": "VE-11301",
+   "dashed": false,
+   "label": ""
+  },
+  {
+   "medium": "acid",
+   "from": "TW-11303",
+   "to": "VE-11301",
+   "dashed": false,
+   "label": ""
+  },
+  {
+   "medium": "acid",
+   "from": "VE-11301",
+   "to": "PP-11301",
+   "dashed": false,
+   "label": ""
+  },
+  {
+   "medium": "acid",
+   "from": "VE-11301",
+   "to": "PP-11302",
+   "dashed": false,
+   "label": ""
+  },
+  {
+   "medium": "acid",
+   "from": "VE-11301",
+   "to": "PP-11303",
+   "dashed": false,
+   "label": ""
+  },
+  {
+   "medium": "acid",
+   "from": "EX-11301",
+   "to": "VE-11301",
+   "dashed": true,
+   "label": ""
+  },
+  {
+   "medium": "acid",
+   "from": "EX-11304",
+   "to": "VE-11301",
+   "dashed": true,
+   "label": ""
+  },
+  {
+   "medium": "acid",
+   "from": "EX-11301",
+   "to": "VE-11302",
+   "dashed": true,
+   "label": ""
+  },
+  {
+   "medium": "acid",
+   "from": "EX-11302",
+   "to": "VE-11302",
+   "dashed": true,
+   "label": ""
+  },
+  {
+   "medium": "acid",
+   "from": "EX-11303",
+   "to": "VE-11302",
+   "dashed": true,
+   "label": ""
+  },
+  {
+   "medium": "acid",
+   "from": "EX-11304",
+   "to": "VE-11302",
+   "dashed": true,
+   "label": ""
+  },
+  {
+   "medium": "acid",
+   "from": "VE-11301",
+   "to": "VE-11302",
+   "dashed": true,
+   "label": ""
+  },
+  {
+   "medium": "acid",
+   "from": "VE-11302",
+   "to": "PP-11304AB",
+   "dashed": false,
+   "label": ""
+  },
+  {
+   "medium": "acid",
+   "from": "PP-11304AB",
+   "to": "EX-11305",
+   "dashed": false,
+   "label": ""
+  },
+  {
+   "medium": "acid",
+   "from": "EX-11305",
+   "to": "VE-12301AB",
+   "dashed": false,
+   "label": ""
+  },
+  {
+   "medium": "acid",
+   "from": "EX-11305",
+   "to": "VE-11302",
+   "dashed": true,
+   "label": ""
+  },
+  {
+   "medium": "acid",
+   "from": "VE-12301AB",
+   "to": "PP-12301AB",
+   "dashed": false,
+   "label": ""
+  },
+  {
+   "medium": "gas",
+   "from": "VE-12301AB",
+   "to": "TW-12301",
+   "dashed": true,
+   "label": ""
+  },
+  {
+   "medium": "acid",
+   "from": "VE-12301AB",
+   "to": "VE-12302",
+   "dashed": false,
+   "label": ""
+  },
+  {
+   "medium": "acid",
+   "from": "VE-12302",
+   "to": "VE-12301AB",
+   "dashed": false,
+   "label": ""
+  },
+  {
+   "medium": "acid",
+   "from": "PP-12301AB",
+   "to": "VE-11301",
+   "dashed": true,
+   "label": ""
+  },
+  {
+   "medium": "acid",
+   "from": "PP-12301AB",
+   "to": "VE-12302",
+   "dashed": true,
+   "label": ""
+  },
+  {
+   "medium": "gas",
+   "from": "VE-12302",
+   "to": "TW-12301",
+   "dashed": false,
+   "label": ""
+  },
+  {
+   "medium": "acid",
+   "from": "PP-12301AB",
+   "to": "TW-12301",
+   "dashed": true,
+   "label": ""
+  },
+  {
+   "medium": "acid",
+   "from": "TW-12301",
+   "to": "VE-12302",
+   "dashed": false,
+   "label": ""
+  },
+  {
+   "medium": "gas",
+   "from": "VE-11302",
+   "to": "TW-11301",
+   "dashed": false,
+   "label": "техн. газ из сборника"
+  },
+  {
+   "medium": "gas",
+   "from": "VE-11301",
+   "to": "TW-11301",
+   "dashed": false,
+   "label": "техн. газ из циркбака"
+  },
+  {
+   "medium": "water",
+   "from": "WT-RW",
+   "to": "PP-13101A/B",
+   "dashed": false,
+   "label": ""
+  },
+  {
+   "medium": "water",
+   "from": "PP-13101A/B",
+   "to": "WT-19",
+   "dashed": false,
+   "label": ""
+  },
+  {
+   "medium": "water",
+   "from": "WT-19",
+   "to": "WT-20",
+   "dashed": false,
+   "label": ""
+  },
+  {
+   "medium": "alkali",
+   "from": "WT-DU",
+   "to": "WT-20",
+   "dashed": false,
+   "label": ""
+  },
+  {
+   "medium": "water",
+   "from": "WT-20",
+   "to": "WT-21",
+   "dashed": false,
+   "label": ""
+  },
+  {
+   "medium": "water",
+   "from": "WT-21",
+   "to": "WT-PW",
+   "dashed": false,
+   "label": ""
+  },
+  {
+   "medium": "water",
+   "from": "WT-PW",
+   "to": "PP-13102A/B",
+   "dashed": false,
+   "label": ""
+  },
+  {
+   "medium": "water",
+   "from": "PP-13102A/B",
+   "to": "DM-01",
+   "dashed": false,
+   "label": "техвода на ХВО"
+  },
+  {
+   "medium": "water",
+   "from": "WT-21",
+   "to": "WT-ST",
+   "dashed": true,
+   "label": "осадок"
+  },
+  {
+   "medium": "water",
+   "from": "WT-ST",
+   "to": "WT-RW",
+   "dashed": true,
+   "label": ""
+  },
+  {
+   "medium": "water",
+   "from": "PP-13102A/B",
+   "to": "WT-DU",
+   "dashed": false,
+   "label": ""
+  },
+  {
+   "medium": "water",
+   "from": "DM-01",
+   "to": "DM-02",
+   "dashed": false,
+   "label": ""
+  },
+  {
+   "medium": "water",
+   "from": "DM-02",
+   "to": "DM-03",
+   "dashed": false,
+   "label": ""
+  },
+  {
+   "medium": "water",
+   "from": "DM-03",
+   "to": "DM-05",
+   "dashed": false,
+   "label": ""
+  },
+  {
+   "medium": "water",
+   "from": "DM-05",
+   "to": "DM-06",
+   "dashed": false,
+   "label": ""
+  },
+  {
+   "medium": "water",
+   "from": "DM-06",
+   "to": "DM-07",
+   "dashed": false,
+   "label": ""
+  },
+  {
+   "medium": "water",
+   "from": "DM-07",
+   "to": "DM-11",
+   "dashed": false,
+   "label": ""
+  },
+  {
+   "medium": "water",
+   "from": "DM-11",
+   "to": "DM-13",
+   "dashed": false,
+   "label": ""
+  },
+  {
+   "medium": "water",
+   "from": "DM-13",
+   "to": "DM-38",
+   "dashed": false,
+   "label": ""
+  },
+  {
+   "medium": "water",
+   "from": "DM-38",
+   "to": "DM-14",
+   "dashed": false,
+   "label": ""
+  },
+  {
+   "medium": "water",
+   "from": "DM-14",
+   "to": "DM-15",
+   "dashed": false,
+   "label": ""
+  },
+  {
+   "medium": "water",
+   "from": "DM-15",
+   "to": "TK-13205",
+   "dashed": false,
+   "label": ""
+  },
+  {
+   "medium": "water",
+   "from": "TK-13205",
+   "to": "PP-13208A/B",
+   "dashed": false,
+   "label": ""
+  },
+  {
+   "medium": "water",
+   "from": "DM-18",
+   "to": "TK-13205",
+   "dashed": false,
+   "label": ""
+  },
+  {
+   "medium": "water",
+   "from": "CT-13301A/B",
+   "to": "PP-13301A/B/C",
+   "dashed": false,
+   "label": ""
+  },
+  {
+   "medium": "water",
+   "from": "CT-13401A/B",
+   "to": "PP-13401A/B/C",
+   "dashed": false,
+   "label": ""
+  },
+  {
+   "medium": "water",
+   "from": "PP-13301A/B/C",
+   "to": "BO-11301",
+   "dashed": false,
+   "label": ""
+  },
+  {
+   "medium": "water",
+   "from": "BO-11301",
+   "to": "CT-13301A/B",
+   "dashed": false,
+   "label": ""
+  },
+  {
+   "medium": "water",
+   "from": "PP-13301A/B/C",
+   "to": "EX-11302",
+   "dashed": false,
+   "label": ""
+  },
+  {
+   "medium": "water",
+   "from": "PP-13301A/B/C",
+   "to": "EX-11305",
+   "dashed": false,
+   "label": ""
+  },
+  {
+   "medium": "water",
+   "from": "EX-11301",
+   "to": "CT-13301A/B",
+   "dashed": false,
+   "label": ""
+  },
+  {
+   "medium": "water",
+   "from": "EX-11304",
+   "to": "CT-13301A/B",
+   "dashed": false,
+   "label": ""
+  },
+  {
+   "medium": "water",
+   "from": "EX-11305",
+   "to": "CT-13301A/B",
+   "dashed": false,
+   "label": ""
+  },
+  {
+   "medium": "water",
+   "from": "PP-13102A/B",
+   "to": "VE-11302",
+   "dashed": false,
+   "label": ""
+  },
+  {
+   "medium": "water",
+   "from": "PP-13102A/B",
+   "to": "CT-13401A/B",
+   "dashed": false,
+   "label": ""
+  }
+ ]
+}

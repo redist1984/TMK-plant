@@ -1,0 +1,2897 @@
+{
+ "id": "111",
+ "title": "Плавление и фильтрация серы (со складом 121)",
+ "width": 3036,
+ "height": 1138,
+ "equipment": [
+  {
+   "tag": "121 · Склад серы и подача сырья",
+   "kind": "note",
+   "x": 44,
+   "y": 78
+  },
+  {
+   "tag": "VE-12101A",
+   "kind": "vessel",
+   "x": 44,
+   "y": 338,
+   "w": 150,
+   "h": 64,
+   "label": "бункер серы А"
+  },
+  {
+   "tag": "VE-12101B",
+   "kind": "vessel",
+   "x": 44,
+   "y": 518,
+   "w": 150,
+   "h": 64,
+   "label": "бункер серы Б"
+  },
+  {
+   "tag": "VE-12102A/B",
+   "kind": "vessel",
+   "x": 44,
+   "y": 698,
+   "w": 150,
+   "h": 60,
+   "label": "бункер извести"
+  },
+  {
+   "tag": "CV-12101A",
+   "kind": "conveyor",
+   "x": 304,
+   "y": 338,
+   "w": 150,
+   "h": 50,
+   "motors": [
+    {
+     "at": 0.5,
+     "run": true
+    }
+   ]
+  },
+  {
+   "tag": "CV-12101B",
+   "kind": "conveyor",
+   "x": 304,
+   "y": 518,
+   "w": 150,
+   "h": 50,
+   "motors": [
+    {
+     "at": 0.5,
+     "run": true
+    }
+   ]
+  },
+  {
+   "tag": "ZR-12101A/B",
+   "kind": "vessel",
+   "x": 329,
+   "y": 433,
+   "w": 100,
+   "h": 54,
+   "label": "лоток"
+  },
+  {
+   "tag": "111 · Плавление и фильтрация серы",
+   "kind": "note",
+   "x": 564,
+   "y": 78
+  },
+  {
+   "tag": "TK-11101A",
+   "kind": "vessel",
+   "x": 584,
+   "y": 598,
+   "w": 190,
+   "h": 160,
+   "label": "резервуар плавления А"
+  },
+  {
+   "tag": "TK-11101B",
+   "kind": "vessel",
+   "x": 834,
+   "y": 598,
+   "w": 190,
+   "h": 160,
+   "label": "резервуар плавления Б"
+  },
+  {
+   "tag": "AG-11101A",
+   "kind": "agitator",
+   "x": 665,
+   "y": 558,
+   "w": 28,
+   "h": 28,
+   "running": true,
+   "sub": "TK-11101A"
+  },
+  {
+   "tag": "AG-11101B",
+   "kind": "agitator",
+   "x": 915,
+   "y": 558,
+   "w": 28,
+   "h": 28,
+   "running": true,
+   "sub": "TK-11101B"
+  },
+  {
+   "tag": "FR-11101A",
+   "kind": "filter",
+   "x": 1064,
+   "y": 188,
+   "w": 200,
+   "h": 66
+  },
+  {
+   "tag": "FR-11101B",
+   "kind": "filter",
+   "x": 1394,
+   "y": 188,
+   "w": 200,
+   "h": 66
+  },
+  {
+   "tag": "FR-11102",
+   "kind": "filter",
+   "x": 1704,
+   "y": 188,
+   "w": 200,
+   "h": 66
+  },
+  {
+   "tag": "TK-11102",
+   "kind": "vessel",
+   "x": 1064,
+   "y": 598,
+   "w": 300,
+   "h": 160,
+   "level": "LT-11101",
+   "label": "бак 1-й ступени"
+  },
+  {
+   "tag": "TK-11104",
+   "kind": "vessel",
+   "x": 1364,
+   "y": 598,
+   "w": 280,
+   "h": 160,
+   "level": "LT-11102",
+   "label": "вспомогательный бак"
+  },
+  {
+   "tag": "TK-11103",
+   "kind": "vessel",
+   "x": 1644,
+   "y": 598,
+   "w": 300,
+   "h": 160,
+   "level": "LT-11103",
+   "label": "бак 2-й ступени"
+  },
+  {
+   "tag": "TK-11105",
+   "kind": "vessel",
+   "x": 2014,
+   "y": 598,
+   "w": 260,
+   "h": 160,
+   "level": "LT-11104",
+   "label": "промежуточный бак"
+  },
+  {
+   "tag": "AG-11102",
+   "kind": "agitator",
+   "x": 1116,
+   "y": 558,
+   "w": 28,
+   "h": 28,
+   "running": true,
+   "sub": "TK-11102"
+  },
+  {
+   "tag": "AG-11103",
+   "kind": "agitator",
+   "x": 1454,
+   "y": 558,
+   "w": 28,
+   "h": 28,
+   "running": true,
+   "sub": "TK-11104"
+  },
+  {
+   "tag": "PP-11101A",
+   "kind": "pump",
+   "x": 1179,
+   "y": 558,
+   "w": 30,
+   "h": 30,
+   "running": true,
+   "sub": "TK-11102"
+  },
+  {
+   "tag": "PP-11101B",
+   "kind": "pump",
+   "x": 1249,
+   "y": 558,
+   "w": 30,
+   "h": 30,
+   "running": true,
+   "sub": "TK-11102",
+   "tag2": 1
+  },
+  {
+   "tag": "PP-11103A",
+   "kind": "pump",
+   "x": 1519,
+   "y": 558,
+   "w": 30,
+   "h": 30,
+   "running": true,
+   "sub": "TK-11104"
+  },
+  {
+   "tag": "PP-11103B",
+   "kind": "pump",
+   "x": 1589,
+   "y": 558,
+   "w": 30,
+   "h": 30,
+   "running": true,
+   "sub": "TK-11104",
+   "tag2": 1
+  },
+  {
+   "tag": "PP-11102A",
+   "kind": "pump",
+   "x": 1744,
+   "y": 558,
+   "w": 30,
+   "h": 30,
+   "running": true,
+   "sub": "TK-11103"
+  },
+  {
+   "tag": "PP-11102B",
+   "kind": "pump",
+   "x": 1834,
+   "y": 558,
+   "w": 30,
+   "h": 30,
+   "running": true,
+   "sub": "TK-11103"
+  },
+  {
+   "tag": "PP-11104A",
+   "kind": "pump",
+   "x": 2094,
+   "y": 558,
+   "w": 30,
+   "h": 30,
+   "running": true,
+   "sub": "TK-11105"
+  },
+  {
+   "tag": "PP-11104B",
+   "kind": "pump",
+   "x": 2174,
+   "y": 558,
+   "w": 30,
+   "h": 30,
+   "running": true,
+   "sub": "TK-11105"
+  },
+  {
+   "tag": "VE-11101",
+   "kind": "vessel",
+   "x": 1424,
+   "y": 1008,
+   "w": 280,
+   "h": 70,
+   "level": "LT-11105",
+   "label": "бак конденсата"
+  },
+  {
+   "tag": "MZ-11101",
+   "kind": "vessel",
+   "x": 2724,
+   "y": 308,
+   "w": 140,
+   "h": 56,
+   "label": "дозатор реагента"
+  },
+  {
+   "tag": "FR-11103",
+   "kind": "filter",
+   "x": 2684,
+   "y": 665,
+   "w": 150,
+   "h": 56,
+   "label": "фильтр-пресс"
+  },
+  {
+   "tag": "VE-11102",
+   "kind": "vessel",
+   "x": 2624,
+   "y": 858,
+   "w": 220,
+   "h": 76,
+   "level": "LT-11107",
+   "label": "подземная ёмкость"
+  },
+  {
+   "tag": "PP-11108A",
+   "kind": "pump",
+   "x": 2566,
+   "y": 678,
+   "w": 30,
+   "h": 30,
+   "running": true,
+   "tagSide": "t"
+  },
+  {
+   "tag": "PP-11108B",
+   "kind": "pump",
+   "x": 2566,
+   "y": 738,
+   "w": 30,
+   "h": 30,
+   "running": true,
+   "tagSide": "b"
+  },
+  {
+   "tag": "PP-11109A",
+   "kind": "pump",
+   "x": 2724,
+   "y": 818,
+   "w": 30,
+   "h": 30,
+   "running": true,
+   "sub": "VE-11102"
+  },
+  {
+   "tag": "PP-11109B",
+   "kind": "pump",
+   "x": 2794,
+   "y": 818,
+   "w": 30,
+   "h": 30,
+   "running": true,
+   "sub": "VE-11102",
+   "tag2": 1
+  },
+  {
+   "tag": "TW-11101",
+   "kind": "vessel",
+   "x": 2564,
+   "y": 188,
+   "w": 110,
+   "h": 300,
+   "level": "LT-11106",
+   "label": "башня динамической волны",
+   "shape": "tower"
+  },
+  {
+   "tag": "BO-11101",
+   "kind": "motor",
+   "x": 2724,
+   "y": 188,
+   "w": 44,
+   "h": 44,
+   "running": true,
+   "shape": "blower",
+   "tagSide": "b"
+  },
+  {
+   "tag": "SK-11101",
+   "kind": "vessel",
+   "x": 2914,
+   "y": 108,
+   "w": 50,
+   "h": 330,
+   "label": "выхлопная труба",
+   "shape": "stack"
+  },
+  {
+   "tag": "PP-11105A",
+   "kind": "pump",
+   "x": 1564,
+   "y": 968,
+   "w": 30,
+   "h": 30,
+   "running": true,
+   "sub": "VE-11101"
+  },
+  {
+   "tag": "PP-11105B",
+   "kind": "pump",
+   "x": 1644,
+   "y": 968,
+   "w": 30,
+   "h": 30,
+   "running": false,
+   "sub": "VE-11101"
+  },
+  {
+   "tag": "PP-11106A",
+   "kind": "pump",
+   "x": 2566,
+   "y": 558,
+   "w": 30,
+   "h": 30,
+   "running": true,
+   "tagSide": "b"
+  },
+  {
+   "tag": "PP-11106B",
+   "kind": "pump",
+   "x": 2622,
+   "y": 558,
+   "w": 30,
+   "h": 30,
+   "running": false
+  },
+  {
+   "tag": "PP-11107",
+   "kind": "pump",
+   "x": 2724,
+   "y": 438,
+   "w": 30,
+   "h": 30,
+   "running": true,
+   "tagSide": "b"
+  },
+  {
+   "tag": "MR-12101A",
+   "kind": "motor",
+   "x": 60,
+   "y": 306,
+   "w": 23,
+   "h": 24,
+   "running": true
+  },
+  {
+   "tag": "MR-12101B",
+   "kind": "motor",
+   "x": 154,
+   "y": 306,
+   "w": 23,
+   "h": 24,
+   "running": true
+  },
+  {
+   "tag": "MR-12101C",
+   "kind": "motor",
+   "x": 60,
+   "y": 486,
+   "w": 23,
+   "h": 24,
+   "running": true
+  },
+  {
+   "tag": "MR-12101D",
+   "kind": "motor",
+   "x": 154,
+   "y": 486,
+   "w": 23,
+   "h": 24,
+   "running": true
+  },
+  {
+   "tag": "ST-11108",
+   "kind": "anchor",
+   "x": 474,
+   "y": 921,
+   "w": 2,
+   "h": 2
+  },
+  {
+   "tag": "ST-11105",
+   "kind": "anchor",
+   "x": 1104,
+   "y": 921,
+   "w": 2,
+   "h": 2
+  },
+  {
+   "tag": "Двигатели: загрузка, %",
+   "kind": "note",
+   "x": 44,
+   "y": 968,
+   "onlyPid": true
+  },
+  {
+   "tag": "→ отд. 122",
+   "kind": "note",
+   "x": 2322,
+   "y": 512
+  },
+  {
+   "tag": "пар НД 0,8 МПа →",
+   "kind": "note",
+   "x": 352,
+   "y": 917
+  },
+  {
+   "tag": "→ ХВО (годный конденсат)",
+   "kind": "note",
+   "x": 1834,
+   "y": 937
+  },
+  {
+   "tag": "→ оборотная вода (некондиция)",
+   "kind": "note",
+   "x": 1834,
+   "y": 982
+  },
+  {
+   "tag": "техн. вода →",
+   "kind": "note",
+   "x": 2266,
+   "y": 442
+  },
+  {
+   "tag": "в аварийный резервуар",
+   "kind": "note",
+   "x": 2310,
+   "y": 800
+  },
+  {
+   "tag": "OUT-122",
+   "kind": "anchor",
+   "x": 2314,
+   "y": 508,
+   "w": 2,
+   "h": 2
+  },
+  {
+   "tag": "OUT-HVO",
+   "kind": "anchor",
+   "x": 1826,
+   "y": 933,
+   "w": 2,
+   "h": 2
+  },
+  {
+   "tag": "OUT-OBV",
+   "kind": "anchor",
+   "x": 1826,
+   "y": 978,
+   "w": 2,
+   "h": 2
+  },
+  {
+   "tag": "IN-PW",
+   "kind": "anchor",
+   "x": 2364,
+   "y": 438,
+   "w": 2,
+   "h": 2
+  },
+  {
+   "tag": "OUT-POOL",
+   "kind": "anchor",
+   "x": 2484,
+   "y": 796,
+   "w": 2,
+   "h": 2
+  }
+ ],
+ "pipes": [
+  {
+   "from": "VE-12101A",
+   "to": "CV-12101A",
+   "medium": "solid",
+   "points": [
+    [
+     194,
+     357
+    ],
+    [
+     234,
+     357
+    ],
+    [
+     234,
+     348
+    ],
+    [
+     304,
+     348
+    ]
+   ],
+   "valves": []
+  },
+  {
+   "from": "VE-12101B",
+   "to": "CV-12101B",
+   "medium": "solid",
+   "points": [
+    [
+     194,
+     563
+    ],
+    [
+     270,
+     563
+    ],
+    [
+     270,
+     543
+    ],
+    [
+     304,
+     543
+    ]
+   ],
+   "valves": []
+  },
+  {
+   "from": "VE-12102A/B",
+   "to": "CV-12101A",
+   "medium": "solid",
+   "points": [
+    [
+     194,
+     716
+    ],
+    [
+     282,
+     716
+    ],
+    [
+     282,
+     378
+    ],
+    [
+     304,
+     378
+    ]
+   ],
+   "valves": [],
+   "dashed": true,
+   "label": "известь",
+   "idle": true
+  },
+  {
+   "from": "VE-12102A/B",
+   "to": "CV-12101B",
+   "medium": "solid",
+   "points": [
+    [
+     194,
+     740
+    ],
+    [
+     294,
+     740
+    ],
+    [
+     294,
+     558
+    ],
+    [
+     304,
+     558
+    ]
+   ],
+   "valves": [],
+   "dashed": true,
+   "label": "известь",
+   "idle": true
+  },
+  {
+   "from": "CV-12101A",
+   "to": "TK-11101B",
+   "medium": "solid",
+   "points": [
+    [
+     454,
+     353
+    ],
+    [
+     884,
+     353
+    ],
+    [
+     884,
+     598
+    ]
+   ],
+   "valves": [],
+   "by": "CV-12101A"
+  },
+  {
+   "from": "CV-12101B",
+   "to": "TK-11101A",
+   "medium": "solid",
+   "points": [
+    [
+     454,
+     543
+    ],
+    [
+     524,
+     543
+    ],
+    [
+     524,
+     508
+    ],
+    [
+     614,
+     508
+    ],
+    [
+     614,
+     598
+    ]
+   ],
+   "valves": [],
+   "by": "CV-12101B"
+  },
+  {
+   "from": "TK-11101A",
+   "to": "TK-11102",
+   "medium": "sulfur",
+   "points": [
+    [
+     774,
+     630
+    ],
+    [
+     794,
+     630
+    ],
+    [
+     794,
+     798
+    ],
+    [
+     1034,
+     798
+    ],
+    [
+     1034,
+     662
+    ],
+    [
+     1064,
+     662
+    ]
+   ],
+   "valves": [],
+   "jacket": true,
+   "line": "SL-11101/11102-300/400",
+   "lineSeg": 1,
+   "lineAt": 0.5
+  },
+  {
+   "from": "TK-11101B",
+   "to": "TK-11102",
+   "medium": "sulfur",
+   "points": [
+    [
+     1024,
+     630
+    ],
+    [
+     1064,
+     630
+    ]
+   ],
+   "valves": [],
+   "jacket": true
+  },
+  {
+   "from": "TK-11101A",
+   "to": "TK-11102",
+   "medium": "sulfur",
+   "points": [
+    [
+     641,
+     758
+    ],
+    [
+     641,
+     838
+    ],
+    [
+     1104,
+     838
+    ],
+    [
+     1104,
+     758
+    ]
+   ],
+   "valves": [],
+   "jacket": true,
+   "line": "SL-11105",
+   "dashed": true,
+   "idle": true,
+   "aux": true,
+   "lineSeg": 1,
+   "lineAt": 0.1
+  },
+  {
+   "from": "TK-11101B",
+   "to": "TK-11102",
+   "medium": "sulfur",
+   "points": [
+    [
+     891,
+     758
+    ],
+    [
+     891,
+     823
+    ],
+    [
+     1134,
+     823
+    ],
+    [
+     1134,
+     758
+    ]
+   ],
+   "valves": [],
+   "jacket": true,
+   "line": "SL-11106-200/250",
+   "dashed": true,
+   "idle": true,
+   "aux": true,
+   "lineSeg": 1,
+   "lineAt": 0.65
+  },
+  {
+   "from": "PP-11101A",
+   "to": "FR-11101A",
+   "medium": "sulfur",
+   "points": [
+    [
+     1194,
+     558
+    ],
+    [
+     1194,
+     254
+    ]
+   ],
+   "valves": [],
+   "jacket": true,
+   "line": "SL-11108-150/200",
+   "by": "PP-11101A",
+   "lineSeg": 0,
+   "lineAt": 0.35
+  },
+  {
+   "from": "PP-11101B",
+   "to": "FR-11101B",
+   "medium": "sulfur",
+   "points": [
+    [
+     1264,
+     558
+    ],
+    [
+     1264,
+     478
+    ],
+    [
+     1444,
+     478
+    ],
+    [
+     1444,
+     254
+    ]
+   ],
+   "valves": [],
+   "jacket": true,
+   "line": "SL-11109",
+   "by": "PP-11101B",
+   "lineSeg": 1,
+   "lineAt": 0.65
+  },
+  {
+   "from": "PP-11103A",
+   "to": "FR-11101A",
+   "medium": "sulfur",
+   "points": [
+    [
+     1534,
+     558
+    ],
+    [
+     1534,
+     508
+    ],
+    [
+     1229,
+     508
+    ],
+    [
+     1229,
+     254
+    ]
+   ],
+   "valves": [],
+   "jacket": true,
+   "line": "SL-11117-100/150",
+   "dashed": true,
+   "idle": true,
+   "aux": true,
+   "lineSeg": 2,
+   "lineAt": 0.2
+  },
+  {
+   "from": "PP-11103A",
+   "to": "FR-11101B",
+   "medium": "sulfur",
+   "points": [
+    [
+     1534,
+     558
+    ],
+    [
+     1534,
+     254
+    ]
+   ],
+   "valves": [],
+   "jacket": true,
+   "line": "SL-11118-100/150",
+   "dashed": true,
+   "idle": true,
+   "aux": true,
+   "lineSeg": 0,
+   "lineAt": 0.5
+  },
+  {
+   "from": "PP-11103A",
+   "to": "FR-11102",
+   "medium": "sulfur",
+   "points": [
+    [
+     1534,
+     558
+    ],
+    [
+     1534,
+     438
+    ],
+    [
+     1804,
+     438
+    ],
+    [
+     1804,
+     254
+    ]
+   ],
+   "valves": [],
+   "jacket": true,
+   "line": "SL-11110-150/200",
+   "dashed": true,
+   "idle": true,
+   "aux": true,
+   "lineSeg": 2,
+   "lineAt": 0.5
+  },
+  {
+   "from": "PP-11103B",
+   "to": "",
+   "medium": "sulfur",
+   "points": [
+    [
+     1604,
+     558
+    ],
+    [
+     1604,
+     533
+    ],
+    [
+     1534,
+     533
+    ]
+   ],
+   "valves": [],
+   "jacket": true,
+   "dashed": true,
+   "idle": true,
+   "aux": true,
+   "tee": true
+  },
+  {
+   "from": "FR-11101A",
+   "to": "TK-11103",
+   "medium": "sulfur",
+   "points": [
+    [
+     1264,
+     234
+    ],
+    [
+     1299,
+     234
+    ],
+    [
+     1299,
+     338
+    ],
+    [
+     1659,
+     338
+    ],
+    [
+     1659,
+     598
+    ]
+   ],
+   "valves": [],
+   "jacket": true,
+   "line": "SL-11125-150/200",
+   "by": "PP-11101A",
+   "lineSeg": 3,
+   "lineAt": 0.65
+  },
+  {
+   "from": "FR-11101B",
+   "to": "TK-11103",
+   "medium": "sulfur",
+   "points": [
+    [
+     1594,
+     234
+    ],
+    [
+     1674,
+     234
+    ],
+    [
+     1674,
+     598
+    ]
+   ],
+   "valves": [],
+   "jacket": true,
+   "line": "SL-11126",
+   "by": "PP-11101B",
+   "lineSeg": 0,
+   "lineAt": 0.5
+  },
+  {
+   "from": "FR-11101A",
+   "to": "TK-11104",
+   "medium": "sulfur",
+   "points": [
+    [
+     1154,
+     254
+    ],
+    [
+     1154,
+     378
+    ],
+    [
+     1429,
+     378
+    ],
+    [
+     1429,
+     598
+    ]
+   ],
+   "valves": [],
+   "jacket": true,
+   "line": "SL-11111-150/200",
+   "dashed": true,
+   "idle": true,
+   "aux": true,
+   "lineSeg": 0,
+   "lineAt": 0.5
+  },
+  {
+   "from": "FR-11101B",
+   "to": "TK-11104",
+   "medium": "sulfur",
+   "points": [
+    [
+     1594,
+     247
+    ],
+    [
+     1629,
+     247
+    ],
+    [
+     1629,
+     598
+    ]
+   ],
+   "valves": [],
+   "jacket": true,
+   "line": "SL-11112",
+   "dashed": true,
+   "idle": true,
+   "aux": true,
+   "lineSeg": 1,
+   "lineAt": 0.35
+  },
+  {
+   "from": "FR-11101A",
+   "to": "TK-11102",
+   "medium": "sulfur",
+   "points": [
+    [
+     1094,
+     254
+    ],
+    [
+     1094,
+     598
+    ]
+   ],
+   "valves": [],
+   "jacket": true,
+   "line": "SL-11127-150/200",
+   "dashed": true,
+   "idle": true,
+   "aux": true,
+   "lineSeg": 0,
+   "lineAt": 0.5
+  },
+  {
+   "from": "FR-11101B",
+   "to": "TK-11102",
+   "medium": "sulfur",
+   "points": [
+    [
+     1406,
+     254
+    ],
+    [
+     1406,
+     288
+    ],
+    [
+     1326,
+     288
+    ],
+    [
+     1326,
+     598
+    ]
+   ],
+   "valves": [],
+   "jacket": true,
+   "line": "SL-11128",
+   "dashed": true,
+   "idle": true,
+   "aux": true,
+   "lineSeg": 2,
+   "lineAt": 0.5
+  },
+  {
+   "from": "PP-11102A",
+   "to": "FR-11102",
+   "medium": "sulfur",
+   "points": [
+    [
+     1759,
+     558
+    ],
+    [
+     1759,
+     254
+    ]
+   ],
+   "valves": [],
+   "jacket": true,
+   "line": "SL-11140-100/150",
+   "by": "PP-11102A",
+   "lineSeg": 0,
+   "lineAt": 0.65
+  },
+  {
+   "from": "PP-11102B",
+   "to": "",
+   "medium": "sulfur",
+   "points": [
+    [
+     1849,
+     558
+    ],
+    [
+     1849,
+     533
+    ],
+    [
+     1759,
+     533
+    ]
+   ],
+   "valves": [],
+   "jacket": true,
+   "by": "PP-11102B",
+   "tee": true
+  },
+  {
+   "from": "FR-11102",
+   "to": "TK-11105",
+   "medium": "sulfur",
+   "points": [
+    [
+     1904,
+     221
+    ],
+    [
+     2034,
+     221
+    ],
+    [
+     2034,
+     598
+    ]
+   ],
+   "valves": [],
+   "jacket": true,
+   "line": "SL-11138-150/200",
+   "by": "PP-11102A",
+   "lineSeg": 1,
+   "lineAt": 0.5
+  },
+  {
+   "from": "FR-11102",
+   "to": "TK-11103",
+   "medium": "sulfur",
+   "points": [
+    [
+     1874,
+     254
+    ],
+    [
+     1874,
+     288
+    ],
+    [
+     1904,
+     288
+    ],
+    [
+     1904,
+     598
+    ]
+   ],
+   "valves": [],
+   "jacket": true,
+   "line": "SL-11139-150/200",
+   "dashed": true,
+   "idle": true,
+   "aux": true,
+   "lineSeg": 2,
+   "lineAt": 0.5
+  },
+  {
+   "from": "FR-11102",
+   "to": "",
+   "medium": "sulfur",
+   "points": [
+    [
+     1704,
+     234
+    ],
+    [
+     1692,
+     234
+    ],
+    [
+     1692,
+     268
+    ],
+    [
+     1629,
+     268
+    ]
+   ],
+   "valves": [],
+   "jacket": true,
+   "line": "SL-11113",
+   "dashed": true,
+   "idle": true,
+   "aux": true,
+   "tee": true,
+   "lineHidden": true
+  },
+  {
+   "from": "PP-11104A",
+   "to": "OUT-122",
+   "medium": "sulfur",
+   "points": [
+    [
+     2109,
+     558
+    ],
+    [
+     2109,
+     509
+    ],
+    [
+     2314,
+     509
+    ]
+   ],
+   "valves": [],
+   "jacket": true,
+   "line": "SL-11142-100/150",
+   "by": "PP-11104A",
+   "lineSeg": 1,
+   "lineAt": 0.35
+  },
+  {
+   "from": "PP-11104B",
+   "to": "",
+   "medium": "sulfur",
+   "points": [
+    [
+     2189,
+     558
+    ],
+    [
+     2189,
+     533
+    ],
+    [
+     2109,
+     533
+    ]
+   ],
+   "valves": [],
+   "jacket": true,
+   "by": "PP-11104B",
+   "tee": true
+  },
+  {
+   "from": "TK-11101A",
+   "to": "TW-11101",
+   "medium": "gas",
+   "points": [
+    [
+     745,
+     598
+    ],
+    [
+     745,
+     118
+    ],
+    [
+     2619,
+     118
+    ],
+    [
+     2619,
+     188
+    ]
+   ],
+   "valves": [],
+   "line": "VT-11101-300/400",
+   "dashed": true,
+   "label": "вытяжка H₂S",
+   "lineSeg": 1,
+   "lineAt": 0.5
+  },
+  {
+   "from": "TK-11101B",
+   "to": "TW-11101",
+   "medium": "gas",
+   "points": [
+    [
+     995,
+     598
+    ],
+    [
+     995,
+     118
+    ],
+    [
+     2619,
+     118
+    ],
+    [
+     2619,
+     188
+    ]
+   ],
+   "valves": [],
+   "line": "VT-11102-300/400",
+   "dashed": true,
+   "lineSeg": 1,
+   "lineAt": 0.5
+  },
+  {
+   "from": "TK-11102",
+   "to": "TW-11101",
+   "medium": "gas",
+   "points": [
+    [
+     1352,
+     598
+    ],
+    [
+     1352,
+     118
+    ],
+    [
+     2619,
+     118
+    ],
+    [
+     2619,
+     188
+    ]
+   ],
+   "valves": [],
+   "line": "VT-11103",
+   "dashed": true,
+   "lineSeg": 1,
+   "lineAt": 0.5
+  },
+  {
+   "from": "TK-11103",
+   "to": "TW-11101",
+   "medium": "gas",
+   "points": [
+    [
+     1924,
+     598
+    ],
+    [
+     1924,
+     118
+    ],
+    [
+     2619,
+     118
+    ],
+    [
+     2619,
+     188
+    ]
+   ],
+   "valves": [],
+   "line": "VT-11104/05",
+   "dashed": true,
+   "lineSeg": 1,
+   "lineAt": 0.5
+  },
+  {
+   "from": "TK-11105",
+   "to": "TW-11101",
+   "medium": "gas",
+   "points": [
+    [
+     2254,
+     598
+    ],
+    [
+     2254,
+     118
+    ],
+    [
+     2619,
+     118
+    ],
+    [
+     2619,
+     188
+    ]
+   ],
+   "valves": [],
+   "line": "VT-11107 → VT-11108-700/800",
+   "dashed": true,
+   "lineSeg": 1,
+   "lineAt": 0.5
+  },
+  {
+   "from": "TW-11101",
+   "to": "BO-11101",
+   "medium": "gas",
+   "points": [
+    [
+     2674,
+     210
+    ],
+    [
+     2724,
+     210
+    ]
+   ],
+   "valves": [],
+   "line": "VT-11109",
+   "by": "BO-11101",
+   "lineHidden": true
+  },
+  {
+   "from": "BO-11101",
+   "to": "SK-11101",
+   "medium": "gas",
+   "points": [
+    [
+     2768,
+     210
+    ],
+    [
+     2914,
+     210
+    ]
+   ],
+   "valves": [],
+   "line": "VT-11110",
+   "by": "BO-11101",
+   "lineSeg": 0,
+   "lineAt": 0.5
+  },
+  {
+   "from": "MZ-11101",
+   "to": "TW-11101",
+   "medium": "alkali",
+   "points": [
+    [
+     2724,
+     336
+    ],
+    [
+     2674,
+     336
+    ]
+   ],
+   "valves": [],
+   "line": "CS-11101",
+   "lineHidden": true
+  },
+  {
+   "from": "TW-11101",
+   "to": "PP-11107",
+   "medium": "alkali",
+   "points": [
+    [
+     2674,
+     410
+    ],
+    [
+     2739,
+     410
+    ],
+    [
+     2739,
+     438
+    ]
+   ],
+   "valves": [],
+   "line": "WW-11112",
+   "by": "PP-11107",
+   "lineSeg": 0,
+   "lineAt": 0.5
+  },
+  {
+   "from": "PP-11107",
+   "to": "TW-11101",
+   "medium": "alkali",
+   "points": [
+    [
+     2754,
+     453
+    ],
+    [
+     2794,
+     453
+    ],
+    [
+     2794,
+     383
+    ],
+    [
+     2674,
+     383
+    ]
+   ],
+   "valves": [],
+   "line": "WW-11113",
+   "by": "PP-11107",
+   "lineSeg": 1,
+   "lineAt": 0.5
+  },
+  {
+   "from": "TW-11101",
+   "to": "PP-11106A",
+   "medium": "alkali",
+   "points": [
+    [
+     2581,
+     488
+    ],
+    [
+     2581,
+     558
+    ]
+   ],
+   "valves": [],
+   "by": "PP-11106A"
+  },
+  {
+   "from": "TW-11101",
+   "to": "PP-11106B",
+   "medium": "alkali",
+   "points": [
+    [
+     2647,
+     488
+    ],
+    [
+     2647,
+     558
+    ],
+    [
+     2637,
+     558
+    ]
+   ],
+   "valves": [],
+   "by": "PP-11106B"
+  },
+  {
+   "from": "PP-11106A",
+   "to": "TW-11101",
+   "medium": "alkali",
+   "points": [
+    [
+     2566,
+     573
+    ],
+    [
+     2544,
+     573
+    ],
+    [
+     2544,
+     338
+    ],
+    [
+     2564,
+     338
+    ]
+   ],
+   "valves": [
+    {
+     "tag": "HV-11101",
+     "at": 0.7,
+     "keep": true
+    }
+   ],
+   "line": "WW-11103-150",
+   "by": "PP-11106A",
+   "lineSeg": 1,
+   "lineAt": 0.2
+  },
+  {
+   "from": "PP-11106B",
+   "to": "",
+   "medium": "alkali",
+   "points": [
+    [
+     2637,
+     588
+    ],
+    [
+     2637,
+     613
+    ],
+    [
+     2544,
+     613
+    ],
+    [
+     2544,
+     573
+    ]
+   ],
+   "valves": [],
+   "by": "PP-11106B",
+   "tee": true
+  },
+  {
+   "from": "IN-PW",
+   "to": "TW-11101",
+   "medium": "water",
+   "points": [
+    [
+     2366,
+     439
+    ],
+    [
+     2564,
+     439
+    ],
+    [
+     2564,
+     438
+    ]
+   ],
+   "valves": [
+    {
+     "tag": "LV-11106",
+     "at": 0.4,
+     "keep": true
+    }
+   ],
+   "line": "PW-11102",
+   "lineHidden": true
+  },
+  {
+   "from": "TW-11101",
+   "to": "PP-11108A",
+   "medium": "alkali",
+   "points": [
+    [
+     2564,
+     478
+    ],
+    [
+     2504,
+     478
+    ],
+    [
+     2504,
+     693
+    ],
+    [
+     2566,
+     693
+    ]
+   ],
+   "valves": [],
+   "line": "WW-11107-100",
+   "by": "PP-11108A",
+   "lineSeg": 1,
+   "lineAt": 0.5
+  },
+  {
+   "from": "",
+   "to": "PP-11108B",
+   "medium": "alkali",
+   "points": [
+    [
+     2504,
+     693
+    ],
+    [
+     2504,
+     753
+    ],
+    [
+     2566,
+     753
+    ]
+   ],
+   "valves": [],
+   "by": "PP-11108B"
+  },
+  {
+   "from": "PP-11108A",
+   "to": "FR-11103",
+   "medium": "alkali",
+   "points": [
+    [
+     2596,
+     693
+    ],
+    [
+     2684,
+     693
+    ]
+   ],
+   "valves": [],
+   "line": "WW-11108",
+   "by": "PP-11108A",
+   "lineSeg": 0,
+   "lineAt": 0.5
+  },
+  {
+   "from": "PP-11108B",
+   "to": "",
+   "medium": "alkali",
+   "points": [
+    [
+     2596,
+     753
+    ],
+    [
+     2634,
+     753
+    ],
+    [
+     2634,
+     693
+    ]
+   ],
+   "valves": [],
+   "by": "PP-11108B",
+   "tee": true
+  },
+  {
+   "from": "FR-11103",
+   "to": "VE-11102",
+   "medium": "alkali",
+   "points": [
+    [
+     2694,
+     721
+    ],
+    [
+     2694,
+     858
+    ]
+   ],
+   "valves": [],
+   "line": "WW-11109",
+   "by": "PP-11108A",
+   "lineSeg": 0,
+   "lineAt": 0.35
+  },
+  {
+   "from": "PP-11109A",
+   "to": "OUT-POOL",
+   "medium": "alkali",
+   "points": [
+    [
+     2739,
+     818
+    ],
+    [
+     2739,
+     797
+    ],
+    [
+     2486,
+     797
+    ]
+   ],
+   "valves": [],
+   "line": "WW-11116-80",
+   "by": "PP-11109A",
+   "lineSeg": 1,
+   "lineAt": 0.5
+  },
+  {
+   "from": "PP-11109B",
+   "to": "",
+   "medium": "alkali",
+   "points": [
+    [
+     2809,
+     818
+    ],
+    [
+     2809,
+     808
+    ],
+    [
+     2739,
+     808
+    ]
+   ],
+   "valves": [],
+   "by": "PP-11109B",
+   "tee": true
+  },
+  {
+   "from": "ST-11108",
+   "to": "TK-11101A",
+   "medium": "steamlp",
+   "points": [
+    [
+     476,
+     922
+    ],
+    [
+     564,
+     922
+    ],
+    [
+     564,
+     718
+    ],
+    [
+     584,
+     718
+    ]
+   ],
+   "valves": [],
+   "line": "LS-111001-125",
+   "lineSeg": 0,
+   "lineAt": 0.5
+  },
+  {
+   "from": "ST-11108",
+   "to": "TK-11101B",
+   "medium": "steamlp",
+   "points": [
+    [
+     476,
+     922
+    ],
+    [
+     816,
+     922
+    ],
+    [
+     816,
+     718
+    ],
+    [
+     834,
+     718
+    ]
+   ],
+   "valves": [],
+   "line": "LS-111035-125",
+   "lineSeg": 0,
+   "lineAt": 0.5
+  },
+  {
+   "from": "",
+   "to": "ST-11105",
+   "medium": "steamlp",
+   "points": [
+    [
+     816,
+     922
+    ],
+    [
+     1104,
+     922
+    ]
+   ],
+   "valves": [
+    {
+     "tag": "PV-11105",
+     "at": 0.72,
+     "keep": true
+    }
+   ],
+   "line": "LS-111070-100",
+   "lineSeg": 0,
+   "lineAt": 0.2
+  },
+  {
+   "from": "ST-11105",
+   "to": "TK-11102",
+   "medium": "steamlp",
+   "points": [
+    [
+     1106,
+     922
+    ],
+    [
+     1164,
+     922
+    ],
+    [
+     1164,
+     758
+    ]
+   ],
+   "valves": [],
+   "line": "LS-111071-100",
+   "lineSeg": 1,
+   "lineAt": 0.5
+  },
+  {
+   "from": "ST-11105",
+   "to": "TK-11104",
+   "medium": "steamlp",
+   "points": [
+    [
+     1106,
+     922
+    ],
+    [
+     1384,
+     922
+    ],
+    [
+     1384,
+     758
+    ]
+   ],
+   "valves": []
+  },
+  {
+   "from": "ST-11105",
+   "to": "TK-11103",
+   "medium": "steamlp",
+   "points": [
+    [
+     1106,
+     922
+    ],
+    [
+     1664,
+     922
+    ],
+    [
+     1664,
+     758
+    ]
+   ],
+   "valves": []
+  },
+  {
+   "from": "ST-11105",
+   "to": "TK-11105",
+   "medium": "steamlp",
+   "points": [
+    [
+     1106,
+     922
+    ],
+    [
+     2034,
+     922
+    ],
+    [
+     2034,
+     758
+    ]
+   ],
+   "valves": []
+  },
+  {
+   "from": "TK-11101A",
+   "to": "VE-11101",
+   "medium": "condensate",
+   "points": [
+    [
+     745,
+     758
+    ],
+    [
+     745,
+     958
+    ],
+    [
+     1484,
+     958
+    ],
+    [
+     1484,
+     1008
+    ]
+   ],
+   "valves": [],
+   "line": "SC-111001-125",
+   "lineSeg": 1,
+   "lineAt": 0.65
+  },
+  {
+   "from": "TK-11101B",
+   "to": "VE-11101",
+   "medium": "condensate",
+   "points": [
+    [
+     995,
+     758
+    ],
+    [
+     995,
+     958
+    ],
+    [
+     1484,
+     958
+    ],
+    [
+     1484,
+     1008
+    ]
+   ],
+   "valves": [],
+   "line": "SC-111065-150",
+   "lineSeg": 1,
+   "lineAt": 0.9
+  },
+  {
+   "from": "TK-11102",
+   "to": "VE-11101",
+   "medium": "condensate",
+   "points": [
+    [
+     1349,
+     758
+    ],
+    [
+     1349,
+     958
+    ],
+    [
+     1484,
+     958
+    ],
+    [
+     1484,
+     1008
+    ]
+   ],
+   "valves": [],
+   "line": "SC-111066",
+   "lineSeg": 0,
+   "lineAt": 0.5
+  },
+  {
+   "from": "TK-11105",
+   "to": "VE-11101",
+   "medium": "condensate",
+   "points": [
+    [
+     2235,
+     758
+    ],
+    [
+     2235,
+     1043
+    ],
+    [
+     1704,
+     1043
+    ]
+   ],
+   "valves": [],
+   "line": "SC-111131-100",
+   "lineSeg": 1,
+   "lineAt": 0.5
+  },
+  {
+   "from": "PP-11105A",
+   "to": "OUT-HVO",
+   "medium": "condensate",
+   "points": [
+    [
+     1579,
+     968
+    ],
+    [
+     1579,
+     934
+    ],
+    [
+     1826,
+     934
+    ]
+   ],
+   "valves": [
+    {
+     "tag": "CSV-11101A",
+     "at": 0.75,
+     "keep": true
+    }
+   ],
+   "line": "SC-111133",
+   "by": "PP-11105A",
+   "lineHidden": true
+  },
+  {
+   "from": "",
+   "to": "OUT-OBV",
+   "medium": "condensate",
+   "points": [
+    [
+     1704,
+     933
+    ],
+    [
+     1704,
+     979
+    ],
+    [
+     1826,
+     979
+    ]
+   ],
+   "valves": [
+    {
+     "tag": "CSV-11101B",
+     "at": 0.6,
+     "keep": true
+    }
+   ],
+   "line": "SC-111136",
+   "dashed": true,
+   "idle": true,
+   "lineHidden": true
+  },
+  {
+   "from": "PP-11105B",
+   "to": "",
+   "medium": "condensate",
+   "points": [
+    [
+     1659,
+     968
+    ],
+    [
+     1659,
+     943
+    ],
+    [
+     1579,
+     943
+    ]
+   ],
+   "valves": [],
+   "by": "PP-11105B",
+   "tee": true
+  }
+ ],
+ "instr": [
+  {
+   "tag": "FT-11101",
+   "value": "steam:inM3",
+   "unit": "м³/ч",
+   "bind": {
+    "type": "pipe",
+    "ref": 51,
+    "at": 0.06
+   },
+   "fixed": true,
+   "x": 339,
+   "y": 932
+  },
+  {
+   "tag": "PT-11104",
+   "value": "p1:",
+   "unit": "МПа",
+   "bind": {
+    "type": "pipe",
+    "ref": 51,
+    "at": 0.2
+   },
+   "pair": "TE-11106"
+  },
+  {
+   "tag": "TE-11106",
+   "value": "tsteam:08",
+   "unit": "°C",
+   "bind": {
+    "type": "pipe",
+    "ref": 51,
+    "at": 0.2
+   },
+   "fixed": true,
+   "x": 500,
+   "y": 936
+  },
+  {
+   "tag": "PT-11105",
+   "value": "p05:",
+   "unit": "МПа",
+   "bind": {
+    "type": "pipe",
+    "ref": 54,
+    "at": 0.25
+   },
+   "pair": "TE-11107"
+  },
+  {
+   "tag": "TE-11107",
+   "value": "tsteam:05",
+   "unit": "°C",
+   "bind": {
+    "type": "pipe",
+    "ref": 54,
+    "at": 0.25
+   },
+   "fixed": true,
+   "x": 1015,
+   "y": 966
+  },
+  {
+   "tag": "PV_11105",
+   "sp": 35,
+   "unit": "%",
+   "value": "pos:PV-11105",
+   "bind": {
+    "type": "pipe",
+    "ref": 53,
+    "at": 0.66
+   },
+   "fixed": true,
+   "x": 860,
+   "y": 965
+  },
+  {
+   "tag": "PYZI-11105",
+   "sp": 35,
+   "unit": "%",
+   "value": "pos:PV-11105",
+   "bind": {
+    "type": "pipe",
+    "ref": 53,
+    "at": 0.8
+   },
+   "pair": "PV_11105"
+  },
+  {
+   "tag": "TE-11101A",
+   "value": "melt.tMelt",
+   "unit": "°C",
+   "bind": {
+    "type": "unit",
+    "ref": "TK-11101A",
+    "side": "left",
+    "at": 0.2
+   },
+   "fixed": true,
+   "x": 424,
+   "y": 578
+  },
+  {
+   "tag": "TE-11101C",
+   "value": "tank:melt",
+   "unit": "°C",
+   "bind": {
+    "type": "unit",
+    "ref": "TK-11101A",
+    "side": "left",
+    "at": 0.45
+   },
+   "pair": "TE-11101A"
+  },
+  {
+   "tag": "TE-11101B",
+   "value": "tank:meltB",
+   "unit": "°C",
+   "bind": {
+    "type": "unit",
+    "ref": "TK-11101B",
+    "side": "bottom",
+    "at": 0.5
+   },
+   "fixed": true,
+   "x": 830,
+   "y": 846
+  },
+  {
+   "tag": "TE-11101D",
+   "value": "tank:meltB",
+   "unit": "°C",
+   "bind": {
+    "type": "unit",
+    "ref": "TK-11101B",
+    "side": "bottom",
+    "at": 0.5
+   },
+   "pair": "TE-11101B"
+  },
+  {
+   "tag": "PT-11102A",
+   "value": "pSulfur:PT-11102",
+   "unit": "МПа",
+   "bind": {
+    "type": "unit",
+    "ref": "FR-11101A",
+    "side": "top",
+    "at": 0.3
+   },
+   "fixed": true,
+   "x": 1004,
+   "y": 152
+  },
+  {
+   "tag": "PT-11102B",
+   "value": "pSulfur:PT-11102",
+   "unit": "МПа",
+   "bind": {
+    "type": "unit",
+    "ref": "FR-11101B",
+    "side": "top",
+    "at": 0.3
+   },
+   "fixed": true,
+   "x": 1364,
+   "y": 152
+  },
+  {
+   "tag": "PT-11103",
+   "value": "pSulfur:PT-11103",
+   "unit": "МПа",
+   "bind": {
+    "type": "unit",
+    "ref": "FR-11102",
+    "side": "top",
+    "at": 0.3
+   },
+   "fixed": true,
+   "x": 1618,
+   "y": 152
+  },
+  {
+   "tag": "TE-11102A",
+   "value": "tank:1",
+   "unit": "°C",
+   "bind": {
+    "type": "unit",
+    "ref": "TK-11102",
+    "side": "bottom",
+    "at": 0.63
+   },
+   "fixed": true,
+   "x": 1179,
+   "y": 792
+  },
+  {
+   "tag": "TE-11102B",
+   "value": "tank:1",
+   "unit": "°C",
+   "bind": {
+    "type": "unit",
+    "ref": "TK-11102",
+    "side": "bottom",
+    "at": 0.63
+   },
+   "pair": "TE-11102A"
+  },
+  {
+   "tag": "TE-11103A",
+   "value": "tank:2",
+   "unit": "°C",
+   "bind": {
+    "type": "unit",
+    "ref": "TK-11104",
+    "side": "bottom",
+    "at": 0.55
+   },
+   "fixed": true,
+   "x": 1444,
+   "y": 792
+  },
+  {
+   "tag": "TE-11103B",
+   "value": "tank:2",
+   "unit": "°C",
+   "bind": {
+    "type": "unit",
+    "ref": "TK-11104",
+    "side": "bottom",
+    "at": 0.55
+   },
+   "pair": "TE-11103A"
+  },
+  {
+   "tag": "TE-11104A",
+   "value": "tank:3",
+   "unit": "°C",
+   "bind": {
+    "type": "unit",
+    "ref": "TK-11103",
+    "side": "bottom",
+    "at": 0.5
+   },
+   "fixed": true,
+   "x": 1720,
+   "y": 792
+  },
+  {
+   "tag": "TE-11104B",
+   "value": "tank:3",
+   "unit": "°C",
+   "bind": {
+    "type": "unit",
+    "ref": "TK-11103",
+    "side": "bottom",
+    "at": 0.5
+   },
+   "pair": "TE-11104A"
+  },
+  {
+   "tag": "TE-11105A",
+   "value": "tank:4",
+   "unit": "°C",
+   "bind": {
+    "type": "unit",
+    "ref": "TK-11105",
+    "side": "bottom",
+    "at": 0.46
+   },
+   "fixed": true,
+   "x": 2060,
+   "y": 792
+  },
+  {
+   "tag": "TE-11105B",
+   "value": "tank:4",
+   "unit": "°C",
+   "bind": {
+    "type": "unit",
+    "ref": "TK-11105",
+    "side": "bottom",
+    "at": 0.46
+   },
+   "pair": "TE-11105A"
+  },
+  {
+   "tag": "PT-11101",
+   "value": "pSulfur:PT-11101",
+   "unit": "МПа",
+   "bind": {
+    "type": "pipe",
+    "ref": 27,
+    "at": 0.6
+   },
+   "fixed": true,
+   "x": 2066,
+   "y": 469
+  },
+  {
+   "tag": "TE-11108",
+   "value": "tank:cond",
+   "unit": "°C",
+   "bind": {
+    "type": "unit",
+    "ref": "VE-11101",
+    "side": "left",
+    "at": 0.5
+   },
+   "fixed": true,
+   "x": 1267,
+   "y": 1027
+  },
+  {
+   "tag": "FT-11102",
+   "value": "cond:flow",
+   "unit": "м³/ч",
+   "bind": {
+    "type": "pipe",
+    "ref": 62,
+    "at": 0.93
+   },
+   "fixed": true,
+   "x": 1770,
+   "y": 894
+  },
+  {
+   "tag": "CT-11101",
+   "value": "ct:",
+   "unit": "мкСм",
+   "bind": {
+    "type": "pipe",
+    "ref": 62,
+    "at": 0.3
+   },
+   "fixed": true,
+   "x": 1731,
+   "y": 1014
+  },
+  {
+   "tag": "CSZC-11101A",
+   "value": "sw:PV-11105",
+   "unit": "",
+   "bind": {
+    "type": "pipe",
+    "ref": 53,
+    "at": 0.92
+   },
+   "pair": "PV_11105"
+  },
+  {
+   "tag": "CSZC-11101B",
+   "value": "sw:LV-11106",
+   "unit": "",
+   "bind": {
+    "type": "pipe",
+    "ref": 43,
+    "at": 0.12
+   },
+   "pair": "LV_11106"
+  },
+  {
+   "tag": "TE-11109",
+   "value": "tank:gas",
+   "unit": "°C",
+   "bind": {
+    "type": "pipe",
+    "ref": 34,
+    "at": 0.5
+   },
+   "fixed": true,
+   "x": 2631,
+   "y": 125
+  },
+  {
+   "tag": "FT-11103",
+   "value": "flow:circ",
+   "unit": "м³/ч",
+   "bind": {
+    "type": "pipe",
+    "ref": 41,
+    "at": 0.9
+   },
+   "fixed": true,
+   "x": 2364,
+   "y": 324
+  },
+  {
+   "tag": "PT-11106",
+   "value": "tag:PT-11106",
+   "unit": "кПа",
+   "bind": {
+    "type": "pipe",
+    "ref": 34,
+    "at": 0.5
+   },
+   "pair": "TE-11109"
+  },
+  {
+   "tag": "PDT-11101",
+   "value": "tag:PDT-11101",
+   "unit": "кПа",
+   "bind": {
+    "type": "unit",
+    "ref": "TW-11101",
+    "side": "left",
+    "at": 0.12
+   },
+   "fixed": true,
+   "x": 2364,
+   "y": 208
+  },
+  {
+   "tag": "PHT-11101",
+   "value": "ph:",
+   "unit": "pH",
+   "bind": {
+    "type": "pipe",
+    "ref": 41,
+    "at": 0.3
+   },
+   "fixed": true,
+   "x": 2344,
+   "y": 526
+  },
+  {
+   "tag": "PT-11107",
+   "value": "pi:cold",
+   "unit": "МПа",
+   "bind": {
+    "type": "pipe",
+    "ref": 39,
+    "at": 0.5
+   },
+   "fixed": true,
+   "x": 2675,
+   "y": 519
+  },
+  {
+   "tag": "LV_11106",
+   "sp": 64,
+   "unit": "%",
+   "value": "pos:LV-11106",
+   "bind": {
+    "type": "pipe",
+    "ref": 43,
+    "at": 0.32
+   },
+   "fixed": true,
+   "x": 2278,
+   "y": 350
+  },
+  {
+   "tag": "LYZI-11106",
+   "sp": 64,
+   "unit": "%",
+   "value": "pos:LV-11106",
+   "bind": {
+    "type": "pipe",
+    "ref": 43,
+    "at": 0.48
+   },
+   "pair": "LV_11106"
+  },
+  {
+   "tag": "HV_11101",
+   "sp": 71,
+   "unit": "%",
+   "value": "pos:HV-11101",
+   "bind": {
+    "type": "pipe",
+    "ref": 41,
+    "at": 0.66
+   },
+   "fixed": true,
+   "x": 2350,
+   "y": 266
+  },
+  {
+   "tag": "HYZI-11101",
+   "sp": 71,
+   "unit": "%",
+   "value": "pos:HV-11101",
+   "bind": {
+    "type": "pipe",
+    "ref": 41,
+    "at": 0.76
+   },
+   "pair": "HV_11101"
+  },
+  {
+   "tag": "AG11101A",
+   "value": "motor:AG-11101A",
+   "unit": "%",
+   "mode": "state",
+   "bind": {
+    "type": "unit",
+    "ref": "TK-11101A",
+    "side": "bottom",
+    "at": 0.2
+   },
+   "fixed": true,
+   "x": 573,
+   "y": 846
+  },
+  {
+   "tag": "AG11101B",
+   "value": "motor:AG-11101B",
+   "unit": "%",
+   "mode": "state",
+   "bind": {
+    "type": "unit",
+    "ref": "TK-11101B",
+    "side": "bottom",
+    "at": 0.2
+   },
+   "fixed": true,
+   "x": 1004,
+   "y": 850
+  },
+  {
+   "tag": "AG11102",
+   "value": "motor:AG-11102",
+   "unit": "%",
+   "mode": "state",
+   "bind": {
+    "type": "unit",
+    "ref": "TK-11102",
+    "side": "bottom",
+    "at": 0.2
+   },
+   "fixed": true,
+   "x": 1171,
+   "y": 858
+  },
+  {
+   "tag": "AG11103",
+   "value": "motor:AG-11103",
+   "unit": "%",
+   "mode": "state",
+   "bind": {
+    "type": "unit",
+    "ref": "TK-11104",
+    "side": "bottom",
+    "at": 0.2
+   },
+   "fixed": true,
+   "x": 1395,
+   "y": 840
+  },
+  {
+   "tag": "PP11101A",
+   "value": "motor:PP-11101A",
+   "unit": "%",
+   "mode": "state",
+   "pair": "AG11102"
+  },
+  {
+   "tag": "PP11102A",
+   "value": "motor:PP-11102A",
+   "unit": "%",
+   "mode": "state",
+   "bind": {
+    "type": "unit",
+    "ref": "TK-11103",
+    "side": "bottom",
+    "at": 0.2
+   },
+   "fixed": true,
+   "x": 1673,
+   "y": 837
+  },
+  {
+   "tag": "PP11103A",
+   "value": "motor:PP-11103A",
+   "unit": "%",
+   "mode": "state",
+   "pair": "AG11103"
+  },
+  {
+   "tag": "PP11104A",
+   "value": "motor:PP-11104A",
+   "unit": "%",
+   "mode": "state",
+   "bind": {
+    "type": "unit",
+    "ref": "TK-11105",
+    "side": "bottom",
+    "at": 0.2
+   },
+   "fixed": true,
+   "x": 2041,
+   "y": 837
+  },
+  {
+   "tag": "PP11101B",
+   "value": "motor:PP-11101B",
+   "unit": "%",
+   "mode": "state",
+   "pair": "AG11102"
+  },
+  {
+   "tag": "PP11102B",
+   "value": "motor:PP-11102B",
+   "unit": "%",
+   "mode": "state",
+   "pair": "PP11102A"
+  },
+  {
+   "tag": "PP11103B",
+   "value": "motor:PP-11103B",
+   "unit": "%",
+   "mode": "state",
+   "pair": "AG11103"
+  },
+  {
+   "tag": "PP11104B",
+   "value": "motor:PP-11104B",
+   "unit": "%",
+   "mode": "state",
+   "pair": "PP11104A"
+  },
+  {
+   "tag": "WT-12101A",
+   "value": "conv:CV-12101A",
+   "unit": "т/ч",
+   "sp": 10.24,
+   "bind": {
+    "type": "unit",
+    "ref": "CV-12101A",
+    "side": "top",
+    "at": 0.5
+   },
+   "fixed": true,
+   "x": 247,
+   "y": 289
+  },
+  {
+   "tag": "WT-12101B",
+   "value": "conv:CV-12101B",
+   "unit": "т/ч",
+   "sp": 10.24,
+   "bind": {
+    "type": "unit",
+    "ref": "CV-12101B",
+    "side": "top",
+    "at": 0.5
+   },
+   "fixed": true,
+   "x": 439,
+   "y": 445
+  }
+ ],
+ "status": "ready",
+ "hybrid": true,
+ "jumps": true
+}
