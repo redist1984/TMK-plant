@@ -1,0 +1,739 @@
+{
+ "id": "122",
+ "title": "Склад жидкой серы",
+ "status": "ready",
+ "width": 2056,
+ "height": 903,
+ "equipment": [
+  {
+   "tag": "VE-12201",
+   "kind": "vessel",
+   "label": "резервуар жидкой серы",
+   "x": 464,
+   "y": 174,
+   "w": 260,
+   "h": 250,
+   "note": "Ø18 м, H=12 м",
+   "level": "LT-12201A"
+  },
+  {
+   "tag": "VE-12202",
+   "kind": "vessel",
+   "label": "бак очищенной серы",
+   "x": 564,
+   "y": 634,
+   "w": 520,
+   "h": 130,
+   "note": "4500×3500×2000, змеевик 158 °C",
+   "level": "LT-12202"
+  },
+  {
+   "tag": "VE-12203",
+   "kind": "vessel",
+   "label": "конденсатный бак",
+   "x": 1264,
+   "y": 634,
+   "w": 300,
+   "h": 130,
+   "note": "V=16,8 м³, подземный",
+   "level": "LT-12203"
+  },
+  {
+   "tag": "PP-12201A",
+   "kind": "pump",
+   "label": "насос очищенной серы A",
+   "x": 804,
+   "y": 594,
+   "w": 30,
+   "h": 30,
+   "note": "Q=13 м³/ч, H=80 м",
+   "sub": "VE-12202"
+  },
+  {
+   "tag": "PP-12201B",
+   "kind": "pump",
+   "label": "насос очищенной серы B",
+   "x": 944,
+   "y": 594,
+   "w": 30,
+   "h": 30,
+   "note": "Q=13 м³/ч, H=80 м",
+   "sub": "VE-12202"
+  },
+  {
+   "tag": "PP-12202A",
+   "kind": "pump",
+   "label": "конденсатный насос A",
+   "x": 1384,
+   "y": 594,
+   "w": 30,
+   "h": 30,
+   "note": "Q=3 м³/ч, H=15 м",
+   "sub": "VE-12203"
+  },
+  {
+   "tag": "PP-12202B",
+   "kind": "pump",
+   "label": "конденсатный насос B",
+   "x": 1474,
+   "y": 594,
+   "w": 30,
+   "h": 30,
+   "note": "Q=3 м³/ч, H=15 м",
+   "sub": "VE-12203"
+  },
+  {
+   "tag": "жидкая сера из отд. 111 →",
+   "kind": "note",
+   "x": 44,
+   "y": 78
+  },
+  {
+   "tag": "пар 0,5 МПа →",
+   "kind": "note",
+   "x": 44,
+   "y": 290
+  },
+  {
+   "tag": "→ отд. 112, в печь",
+   "kind": "note",
+   "x": 1242,
+   "y": 518
+  },
+  {
+   "tag": "в атмосферу",
+   "kind": "note",
+   "x": 1014,
+   "y": 542
+  },
+  {
+   "tag": "→ бак конденсата отд. 111",
+   "kind": "note",
+   "x": 1812,
+   "y": 458
+  },
+  {
+   "tag": "→ подземный бак отд. 111",
+   "kind": "note",
+   "x": 1812,
+   "y": 498
+  },
+  {
+   "tag": "IN-SL",
+   "kind": "anchor",
+   "x": 254,
+   "y": 82,
+   "w": 2,
+   "h": 2
+  },
+  {
+   "tag": "IN-ST",
+   "kind": "anchor",
+   "x": 154,
+   "y": 294,
+   "w": 2,
+   "h": 2
+  },
+  {
+   "tag": "OUT-112",
+   "kind": "anchor",
+   "x": 1234,
+   "y": 514,
+   "w": 2,
+   "h": 2
+  },
+  {
+   "tag": "OUT-VT",
+   "kind": "anchor",
+   "x": 1044,
+   "y": 554,
+   "w": 2,
+   "h": 2
+  },
+  {
+   "tag": "OUT-K111",
+   "kind": "anchor",
+   "x": 1804,
+   "y": 454,
+   "w": 2,
+   "h": 2
+  },
+  {
+   "tag": "OUT-U111",
+   "kind": "anchor",
+   "x": 1804,
+   "y": 494,
+   "w": 2,
+   "h": 2
+  }
+ ],
+ "instr": [
+  {
+   "tag": "CT-12203A",
+   "label": "Изм.пров.конд.в колл.плав.серы",
+   "unit": "мкСм/см",
+   "value": "tag:CT-12203A",
+   "bind": {
+    "type": "pipe",
+    "ref": 11,
+    "at": 0.55
+   },
+   "fixed": true,
+   "x": 1378,
+   "y": 406
+  },
+  {
+   "tag": "CT-12203B",
+   "label": "Изм.пров.конд.в колл.плав.серы",
+   "unit": "мкСм/см",
+   "value": "tag:CT-12203B",
+   "bind": {
+    "type": "pipe",
+    "ref": 11,
+    "at": 0.55
+   },
+   "pair": "CT-12203A"
+  },
+  {
+   "tag": "FT-12201",
+   "label": "Расх.пара на гр.рез.жид.серы",
+   "unit": "т/ч",
+   "value": "tag:FT-12201",
+   "bind": {
+    "type": "pipe",
+    "ref": 7,
+    "at": 0.15
+   },
+   "fixed": true,
+   "x": 56,
+   "y": 309
+  },
+  {
+   "tag": "LT-12201A",
+   "label": "Ур.в рез.жид.серы",
+   "unit": "мм",
+   "value": "tag:LT-12201A",
+   "bind": {
+    "type": "unit",
+    "ref": "VE-12201",
+    "side": "top",
+    "at": 0.8
+   },
+   "fixed": true,
+   "x": 574,
+   "y": 138
+  },
+  {
+   "tag": "LT-12201B",
+   "label": "Ур.в рез.жид.серы",
+   "unit": "мм",
+   "value": "tag:LT-12201B",
+   "bind": {
+    "type": "unit",
+    "ref": "VE-12201",
+    "side": "left",
+    "at": 0.85
+   },
+   "fixed": true,
+   "x": 178,
+   "y": 371
+  },
+  {
+   "tag": "LT-12202",
+   "label": "Ур.в баке оч.серы",
+   "unit": "мм",
+   "value": "tag:LT-12202",
+   "bind": {
+    "type": "unit",
+    "ref": "VE-12202",
+    "side": "bottom",
+    "at": 0.25
+   },
+   "fixed": true,
+   "x": 557,
+   "y": 822
+  },
+  {
+   "tag": "LT-12203",
+   "label": "Ур.конд.в рез.",
+   "unit": "мм",
+   "value": "tag:LT-12203",
+   "bind": {
+    "type": "unit",
+    "ref": "VE-12203",
+    "side": "bottom",
+    "at": 0.3
+   },
+   "fixed": true,
+   "x": 1217,
+   "y": 795
+  },
+  {
+   "tag": "TE-12201",
+   "label": "Темп.жид.серы в верх.части рез.",
+   "unit": "°C",
+   "value": "tag:TE-12201",
+   "bind": {
+    "type": "unit",
+    "ref": "VE-12201",
+    "side": "right",
+    "at": 0.3
+   },
+   "fixed": true,
+   "x": 739,
+   "y": 187
+  },
+  {
+   "tag": "TE-12202",
+   "label": "Темп.жид.серы в сред.части рез.",
+   "unit": "°C",
+   "value": "tag:TE-12202",
+   "bind": {
+    "type": "unit",
+    "ref": "VE-12201",
+    "side": "right",
+    "at": 0.3
+   },
+   "pair": "TE-12201"
+  },
+  {
+   "tag": "TE-12203",
+   "label": "Темп.жид.серы в ниж.части рез.",
+   "unit": "°C",
+   "value": "tag:TE-12203",
+   "bind": {
+    "type": "unit",
+    "ref": "VE-12201",
+    "side": "right",
+    "at": 0.3
+   },
+   "pair": "TE-12201"
+  },
+  {
+   "tag": "TE-12204",
+   "label": "Темп.пара в верх.части рез.жид.серы",
+   "unit": "°C",
+   "value": "tag:TE-12204",
+   "bind": {
+    "type": "unit",
+    "ref": "VE-12201",
+    "side": "top",
+    "at": 0.2
+   },
+   "fixed": true,
+   "x": 391,
+   "y": 138
+  },
+  {
+   "tag": "TE-12205",
+   "label": "Темп.жид.серы в баке оч.серы (жид.фаза)",
+   "unit": "°C",
+   "value": "tag:TE-12205",
+   "bind": {
+    "type": "unit",
+    "ref": "VE-12202",
+    "side": "bottom",
+    "at": 0.6
+   },
+   "fixed": true,
+   "x": 739,
+   "y": 825
+  },
+  {
+   "tag": "TE-12206",
+   "label": "Темп.в баке оч.серы (газ.фаза)",
+   "unit": "°C",
+   "value": "tag:TE-12206",
+   "bind": {
+    "type": "unit",
+    "ref": "VE-12202",
+    "side": "bottom",
+    "at": 0.6
+   },
+   "pair": "TE-12205"
+  },
+  {
+   "tag": "TE-12207",
+   "label": "Темп.конд.бака",
+   "unit": "°C",
+   "value": "tag:TE-12207",
+   "bind": {
+    "type": "unit",
+    "ref": "VE-12203",
+    "side": "bottom",
+    "at": 0.3
+   },
+   "pair": "LT-12203"
+  }
+ ],
+ "pipes": [
+  {
+   "from": "IN-SL",
+   "to": "VE-12201",
+   "medium": "sulfur",
+   "points": [
+    [
+     256,
+     83
+    ],
+    [
+     564,
+     83
+    ],
+    [
+     564,
+     174
+    ]
+   ],
+   "valves": [
+    {
+     "tag": "",
+     "at": 0.6,
+     "keep": true,
+     "type": "sov",
+     "name": "отсечной клапан FC на входе серы в резервуар (P&ID 3147-5G122-03, без позиции)"
+    }
+   ],
+   "jacket": true,
+   "line": "SL-12201-100/150",
+   "lineSeg": 0,
+   "lineAt": 0.5
+  },
+  {
+   "from": "",
+   "to": "VE-12202",
+   "medium": "sulfur",
+   "points": [
+    [
+     384,
+     83
+    ],
+    [
+     384,
+     554
+    ],
+    [
+     604,
+     554
+    ],
+    [
+     604,
+     634
+    ]
+   ],
+   "valves": [],
+   "jacket": true,
+   "line": "SL-12205-100/150",
+   "dashed": true,
+   "idle": true,
+   "aux": true,
+   "lineSeg": 0,
+   "lineAt": 0.65
+  },
+  {
+   "from": "VE-12201",
+   "to": "VE-12202",
+   "medium": "sulfur",
+   "points": [
+    [
+     724,
+     384
+    ],
+    [
+     794,
+     384
+    ],
+    [
+     794,
+     514
+    ],
+    [
+     694,
+     514
+    ],
+    [
+     694,
+     634
+    ]
+   ],
+   "valves": [
+    {
+     "tag": "LV-12202",
+     "at": 0.45,
+     "keep": true
+    }
+   ],
+   "jacket": true,
+   "line": "SL-12204-150/200",
+   "lineSeg": 3,
+   "lineAt": 0.5
+  },
+  {
+   "from": "PP-12201A",
+   "to": "OUT-112",
+   "medium": "sulfur",
+   "points": [
+    [
+     819,
+     594
+    ],
+    [
+     819,
+     515
+    ],
+    [
+     1234,
+     515
+    ]
+   ],
+   "valves": [],
+   "jacket": true,
+   "line": "SL-12209-80/125",
+   "by": "PP-12201A",
+   "lineSeg": 1,
+   "lineAt": 0.5
+  },
+  {
+   "from": "PP-12201B",
+   "to": "",
+   "medium": "sulfur",
+   "points": [
+    [
+     959,
+     594
+    ],
+    [
+     959,
+     515
+    ]
+   ],
+   "valves": [],
+   "jacket": true,
+   "by": "PP-12201B",
+   "tee": true
+  },
+  {
+   "from": "",
+   "to": "VE-12202",
+   "medium": "sulfur",
+   "points": [
+    [
+     884,
+     515
+    ],
+    [
+     884,
+     634
+    ]
+   ],
+   "valves": [],
+   "jacket": true,
+   "line": "SL-12207-50/80",
+   "dashed": true,
+   "idle": true,
+   "aux": true,
+   "lineSeg": 0,
+   "lineAt": 0.5
+  },
+  {
+   "from": "VE-12202",
+   "to": "OUT-VT",
+   "medium": "gas",
+   "points": [
+    [
+     1044,
+     634
+    ],
+    [
+     1044,
+     556
+    ],
+    [
+     1045,
+     556
+    ]
+   ],
+   "valves": [],
+   "line": "VT-12201",
+   "dashed": true,
+   "lineSeg": 0,
+   "lineAt": 0.5
+  },
+  {
+   "from": "IN-ST",
+   "to": "VE-12201",
+   "medium": "steamlp",
+   "points": [
+    [
+     156,
+     295
+    ],
+    [
+     464,
+     295
+    ],
+    [
+     464,
+     294
+    ]
+   ],
+   "valves": [
+    {
+     "tag": "TV-12203",
+     "at": 0.45,
+     "keep": true
+    }
+   ],
+   "line": "LS-12201",
+   "lineSeg": 0,
+   "lineAt": 0.1
+  },
+  {
+   "from": "",
+   "to": "VE-12202",
+   "medium": "steamlp",
+   "points": [
+    [
+     334,
+     295
+    ],
+    [
+     334,
+     699
+    ],
+    [
+     564,
+     699
+    ]
+   ],
+   "valves": [],
+   "line": "LS-12201-80",
+   "lineSeg": 1,
+   "lineAt": 0.5
+  },
+  {
+   "from": "VE-12201",
+   "to": "VE-12203",
+   "medium": "condensate",
+   "points": [
+    [
+     504,
+     424
+    ],
+    [
+     504,
+     814
+    ],
+    [
+     1204,
+     814
+    ],
+    [
+     1204,
+     712
+    ],
+    [
+     1264,
+     712
+    ]
+   ],
+   "valves": [],
+   "line": "SC-12206-50",
+   "lineSeg": 1,
+   "lineAt": 0.5
+  },
+  {
+   "from": "VE-12202",
+   "to": "",
+   "medium": "condensate",
+   "points": [
+    [
+     724,
+     764
+    ],
+    [
+     724,
+     814
+    ]
+   ],
+   "valves": [],
+   "line": "SC-12215",
+   "tee": true,
+   "lineHidden": true
+  },
+  {
+   "from": "PP-12202A",
+   "to": "OUT-K111",
+   "medium": "condensate",
+   "points": [
+    [
+     1399,
+     594
+    ],
+    [
+     1399,
+     455
+    ],
+    [
+     1804,
+     455
+    ]
+   ],
+   "valves": [
+    {
+     "tag": "CSV-12203",
+     "at": 0.86,
+     "keep": true
+    }
+   ],
+   "line": "SC-12220-32",
+   "by": "PP-12202A",
+   "lineSeg": 1,
+   "lineAt": 0.5
+  },
+  {
+   "from": "PP-12202B",
+   "to": "",
+   "medium": "condensate",
+   "points": [
+    [
+     1489,
+     594
+    ],
+    [
+     1489,
+     455
+    ]
+   ],
+   "valves": [],
+   "by": "PP-12202B",
+   "tee": true
+  },
+  {
+   "from": "",
+   "to": "OUT-U111",
+   "medium": "condensate",
+   "points": [
+    [
+     1744,
+     455
+    ],
+    [
+     1744,
+     495
+    ],
+    [
+     1804,
+     495
+    ]
+   ],
+   "valves": [],
+   "line": "SC-12221",
+   "dashed": true,
+   "idle": true,
+   "lineHidden": true
+  }
+ ],
+ "hybrid": true,
+ "jumps": true
+}

@@ -38,13 +38,29 @@
   }
   nav.tabs button .ic{font-size:19px;line-height:1}
   nav.tabs button[aria-selected="true"]{color:#3FC1B3}
+  body.fs-mode header,body.fs-mode nav.tabs{display:none}
+
+  @media (max-width: 700px){
+    /* на телефоне вкладки переносятся, а не прокручиваются: так видны все сразу */
+    nav.tabs{flex-wrap:wrap;overflow-x:visible;row-gap:0}
+    nav.tabs button{flex:0 0 auto;min-width:58px;padding:6px 3px 5px;font-size:10px;gap:2px}
+    nav.tabs button .lbl{font-size:9.5px;line-height:1.15}
+    nav.tabs .ic{font-size:15px}
+    header.top{padding:6px 10px}
+    header.top .brand{font-size:13px}
+  }
+  @media (max-height: 430px) and (orientation: landscape){
+    /* телефон в горизонтали: вкладки в одну строку, компактно */
+    nav.tabs{flex-wrap:nowrap;overflow-x:auto}
+    nav.tabs button{min-width:52px;padding:4px 2px}
+    nav.tabs .ic{font-size:14px}
+  }
   #offline{
     position:fixed;left:50%;bottom:64px;transform:translateX(-50%);
     background:#3FC1B3;color:#06201C;font:600 12px system-ui,sans-serif;
     padding:6px 12px;border-radius:999px;display:none;z-index:20;white-space:nowrap;
   }
   #offline.show{display:block}
-  body.fs-mode header,body.fs-mode nav.tabs{display:none}
 </style>
 </head>
 <body>
@@ -61,14 +77,20 @@
   <iframe id="f-anl" src="analyses.html" title="Анализы"></iframe>
   <iframe id="f-kip" src="kip.html" title="КИП"></iframe>
   <iframe id="f-docs" src="docs.html" title="Документы"></iframe>
+  <iframe id="f-process" src="process.html" title="Процесс" allow="fullscreen" allowfullscreen></iframe>
+  <iframe id="f-scheme" src="scheme.html" title="Схемы" allow="fullscreen" allowfullscreen></iframe>
+  <iframe id="f-twin" src="twin.html" title="Двойник"></iframe>
   <iframe id="f-settings" src="settings.html" title="Настройки"></iframe>
   <iframe id="f-help" src="help.html" title="Помощь"></iframe>
 </main>
 
-<div id="offline">Автономный режим — часть данных может не загрузиться</div>
 
+<div id="offline">Автономный режим — часть данных может не загрузиться</div>
 <nav class="tabs" role="tablist" aria-label="Разделы приложения" id="tabs">
   <button data-t="model" role="tab" aria-selected="true"><span class="ic">◧</span><span class="lbl">3D-модель</span></button>
+  <button data-t="scheme" role="tab" aria-selected="false"><span class="ic">⌗</span><span class="lbl">Схемы</span></button>
+  <button data-t="twin" role="tab" aria-selected="false"><span class="ic">⧉</span><span class="lbl">Двойник</span></button>
+  <button data-t="process" role="tab" aria-selected="false"><span class="ic">⌬</span><span class="lbl">Процесс</span></button>
   <button data-t="flow" role="tab" aria-selected="false"><span class="ic">⌁</span><span class="lbl">Схема потоков</span></button>
   <button data-t="pfd" role="tab" aria-selected="false"><span class="ic">▦</span><span class="lbl">PFD</span></button>
   <button data-t="interlocks" role="tab" aria-selected="false"><span class="ic">⛨</span><span class="lbl">Блокировки</span></button>
@@ -82,41 +104,65 @@
 <script src="lang.js"></script>
 <script src="theme.js"></script>
 <script>
+// Показанные вкладки: первая из них открывается при запуске. «Процесс» скрыта, как в tmk-plant-next.
+const ONLY_TABS = ['model', 'scheme', 'twin', 'flow', 'pfd', 'interlocks', 'analyses', 'kip', 'docs', 'settings', 'help'];
+// Сразу грузится только 3D-модель, остальные — при первом открытии. «Двойник» и «Схемы» находят друг друга, когда открыты обе
+const EAGER_TABS = ['model'];
+
 const btns = document.querySelectorAll('nav.tabs button');
-const frames = { model: document.getElementById('f-model'), flow: document.getElementById('f-flow'), pfd: document.getElementById('f-pfd'), interlocks: document.getElementById('f-ilk'), analyses: document.getElementById('f-anl'), kip: document.getElementById('f-kip'), docs: document.getElementById('f-docs'), settings: document.getElementById('f-settings'), help: document.getElementById('f-help') };
+const frames = { process: document.getElementById('f-process'), model: document.getElementById('f-model'), flow: document.getElementById('f-flow'), pfd: document.getElementById('f-pfd'), interlocks: document.getElementById('f-ilk'), analyses: document.getElementById('f-anl'), kip: document.getElementById('f-kip'), docs: document.getElementById('f-docs'), scheme: document.getElementById('f-scheme'), process: document.getElementById('f-process'), twin: document.getElementById('f-twin'), settings: document.getElementById('f-settings'), help: document.getElementById('f-help') };
 function showTab(t){
+  wakeTab(t);
   btns.forEach(x=>x.setAttribute('aria-selected', x.dataset.t===t ? 'true':'false'));
   Object.entries(frames).forEach(([k,f])=>f.classList.toggle('on', k===t));
   const sel=document.querySelector('nav.tabs button[aria-selected="true"]');if(sel&&sel.scrollIntoView){try{sel.scrollIntoView({inline:'nearest',block:'nearest'})}catch(e){}}
 }
 btns.forEach(b=>b.addEventListener('click',()=>showTab(b.dataset.t)));
 
+// Прячем лишние вкладки и не загружаем их содержимое: экономим память на планшете.
+if (ONLY_TABS.length) {
+  btns.forEach(b => { if (!ONLY_TABS.includes(b.dataset.t)) b.style.display = 'none'; });
+  Object.entries(frames).forEach(([k, f]) => {
+    if (!ONLY_TABS.includes(k)) {
+      f.removeAttribute('src');           // кадр не начнёт грузиться
+      f.classList.remove('on');
+      f.dataset.off = '1';
+    }
+  });
+}
 if(!navigator.onLine){document.getElementById('offline').classList.add('show')}
 window.addEventListener('online',()=>document.getElementById('offline').classList.remove('show'));
 window.addEventListener('offline',()=>document.getElementById('offline').classList.add('show'));
+function wakeTab(t){ const f=frames[t]; if(f && f.dataset.lazy){ f.src=f.dataset.lazy; delete f.dataset.lazy; } }
+Object.entries(frames).forEach(([k, f]) => {
+  if (EAGER_TABS.includes(k) || !f.getAttribute('src')) return;      // в офлайн-сборке src нет, страницы вставляет она сама
+  f.dataset.lazy = f.getAttribute('src'); f.removeAttribute('src');
+});
+const firstVisible = [...btns].find(b => b.dataset.t === ONLY_TABS[0]);
+if (firstVisible) showTab(firstVisible.dataset.t);
+
 
 // Язык интерфейса (RU ⇄ UZ): этот документ — "родитель" для всех 4 вкладок,
 // хранит выбранный язык и рассылает его в каждую <iframe> (см. lang.js).
 const UI = {
   ru: {
     logo: 'Сернокислотный завод <b>TMK Chemicals</b>',
-    offline: 'Автономный режим — часть данных может не загрузиться',
     tabs: 'Разделы приложения',
-    model: '3D-модель', flow: 'Схема потоков', pfd: 'PFD', ilk: 'Блокировки', anl: 'Анализы', kip: 'КИП', docs: 'Документы', settings: 'Настройки', help: 'Помощь',
+    offline: 'Автономный режим — часть данных может не загрузиться',
+    model: '3D-модель', flow: 'Схема потоков', pfd: 'PFD', ilk: 'Блокировки', anl: 'Анализы', kip: 'КИП', docs: 'Документы', scheme: 'Схемы', process: 'Процесс', twin: 'Двойник', settings: 'Настройки', help: 'Помощь',
     helpTitle: 'Помощь',
   },
   uz: {
     logo: 'Oltingugurt kislotasi zavodi «<b>TMK Chemicals</b>»',
-    offline: 'Oflayn rejim — ba’zi ma’lumotlar yuklanmasligi mumkin',
     tabs: 'Ilova bo‘limlari',
-    model: '3D-model', flow: 'Oqim sxemasi', pfd: 'PFD', ilk: 'Blokirovkalar', anl: 'Tahlillar', kip: 'KIPiA', docs: 'Hujjatlar', settings: 'Sozlamalar', help: 'Yordam',
+    offline: 'Oflayn rejim — ba’zi ma’lumotlar yuklanmasligi mumkin',
+    model: '3D-model', flow: 'Oqim sxemasi', pfd: 'PFD', ilk: 'Blokirovkalar', anl: 'Tahlillar', kip: 'KIPiA', docs: 'Hujjatlar', scheme: 'Sxemalar', process: 'Jarayon', twin: 'Egizak', settings: 'Sozlamalar', help: 'Yordam',
     helpTitle: 'Yordam',
   }
 };
 function paintUI(lang){
   const L = UI[lang] || UI.ru;
   document.getElementById('tLogo').innerHTML = L.logo;
-  document.getElementById('offline').textContent = L.offline;
   document.getElementById('tabs').setAttribute('aria-label', L.tabs);
   document.querySelector('[data-t="model"] .lbl').textContent = L.model;
   document.querySelector('[data-t="flow"] .lbl').textContent = L.flow;
@@ -128,6 +174,13 @@ function paintUI(lang){
   document.querySelector('[data-t="kip"] .lbl').textContent = L.kip;
   document.getElementById('f-kip').title = L.kip;
   document.querySelector('[data-t="docs"] .lbl').textContent = L.docs;
+  document.getElementById('offline').textContent = L.offline;
+  document.querySelector('[data-t="process"] .lbl').textContent = L.process;
+  document.querySelector('[data-t="twin"] .lbl').textContent = L.twin;
+  document.querySelector('[data-t="scheme"] .lbl').textContent = L.scheme;
+  document.getElementById('f-scheme').title = L.scheme;
+document.getElementById('f-process').title = L.process;
+document.getElementById('f-twin').title = L.twin;
   document.querySelector('[data-t="settings"] .lbl').textContent = L.settings;
   document.querySelector('[data-t="help"] .lbl').textContent = L.help;
   document.getElementById('f-model').title = L.model;
@@ -208,6 +261,7 @@ window.addEventListener('message', e=>{
   const helpBtn = document.querySelector('[data-t="help"]');
   if(!helpBtn) return;
   btns.forEach(x=>x.setAttribute('aria-selected', x===helpBtn ? 'true':'false'));
+  wakeTab('help');
   Object.entries(frames).forEach(([k,f])=>f.classList.toggle('on', k==='help'));
 });
 
@@ -231,9 +285,17 @@ window.addEventListener('message', e=>{
     const g = d.__tmkGoto;
     showTab(g.to);
     const msg = {tag:g.tag}; if(g.stream!==undefined) msg.stream = g.stream;
-    if(g.kip) msg.kip = 1; if(g.anl!==undefined) msg.anl = g.anl; if(g.anlAll) msg.anlAll = 1;
+    if(g.kip) msg.kip = 1; if(g.anl!==undefined) msg.anl = g.anl; if(g.anlAll) msg.anlAll = 1; if(g.dept) msg.dept = g.dept;
     if(tabReady[g.to]) setTimeout(()=>sendFocus(g.to, msg), 60); else tabPending[g.to] = msg;
   }
+});
+
+// Один завод на «Схемах» и в «Двойнике»: состояние идёт из «Схем» (там модель во времени),
+// команды оператора из «Двойника» — обратно в неё.
+window.addEventListener('message', e=>{
+  const d=e.data; if(!d) return;
+  const to = d.__tmkPlant && e.source===frames.scheme.contentWindow ? 'twin' : d.__tmkPlantSet && e.source===frames.twin.contentWindow ? 'scheme' : null;
+  if(to && frames[to].contentWindow) frames[to].contentWindow.postMessage(d, '*');
 });
 
 if('serviceWorker' in navigator){

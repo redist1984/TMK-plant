@@ -41,10 +41,10 @@ const OUT = path.resolve(arg('--out', P('dist-offline')));
 const NAME = arg('--name', 'TMK-plant-offline.html');
 const WITH_PDF = flag('--with-pdf');
 
-const PAGES = ['model', 'flow', 'pfd', 'interlocks', 'analyses', 'kip', 'docs', 'settings', 'help'];
+const PAGES = ['model', 'flow', 'pfd', 'interlocks', 'analyses', 'kip', 'docs', 'process', 'scheme', 'twin', 'settings', 'help'];
 const IDS = {
   model: 'f-model', flow: 'f-flow', pfd: 'f-pfd', interlocks: 'f-ilk', analyses: 'f-anl',
-  kip: 'f-kip', docs: 'f-docs', settings: 'f-settings', help: 'f-help',
+  kip: 'f-kip', docs: 'f-docs', process: 'f-process', scheme: 'f-scheme', twin: 'f-twin', settings: 'f-settings', help: 'f-help',
 };
 
 // --- шрифты -> data URI ------------------------------------------------
@@ -106,7 +106,7 @@ async function optimizeJpeg(buf) {
 }
 
 async function collectAssets() {
-  for (const dir of ['sec_img', 'pfd/scan']) {
+  for (const dir of ['sec_img', 'pfd/scan', 'mnemo']) {
     const abs = P(dir);
     if (!fs.existsSync(abs)) continue;
     for (const f of fs.readdirSync(abs).sort()) {
@@ -116,6 +116,17 @@ async function collectAssets() {
       let data = read(rel, null);
       if (!isPng) data = await optimizeJpeg(data);
       assets.set(rel, { mime: isPng ? 'image/png' : 'image/jpeg', data });
+    }
+  }
+  // горячие точки мнемосхем: небольшой JSON, нужен офлайн
+  if (fs.existsSync(P('mnemo/screens.json'))) {
+    assets.set('mnemo/screens.json', { mime: 'application/json', data: read('mnemo/screens.json', null) });
+  }
+  // схемы отделений: страница «Схемы» читает их через fetch, вложены как активы
+  if (fs.existsSync(P('scheme'))) {
+    for (const f of fs.readdirSync(P('scheme')).sort()) {
+      if (!/\.json$/i.test(f)) continue;
+      assets.set('scheme/' + f, { mime: 'application/json', data: read('scheme/' + f, null) });
     }
   }
   if (WITH_PDF) {
@@ -177,7 +188,9 @@ const LOADER = [
   '  if(typeof orig==="function"){',
   '    window.showTab=function(t){window.__tmkFill(t);return orig(t)};',
   '  }',
-  '  window.__tmkFill("model");',
+  // стартовая вкладка — та, что выбрал index.html (первая видимая по ONLY_TABS, сейчас «Схемы»), а не всегда 3D-модель
+  '  var sel=document.querySelector(\'nav.tabs button[aria-selected="true"]\');',
+  '  window.__tmkFill(sel&&sel.dataset.t?sel.dataset.t:"model");',
   '});',
   '})();',
   '</script>',
@@ -194,6 +207,10 @@ async function build() {
     h = h.replace('src="sec_img/${esc(f)}"', 'src="${A(\'sec_img/\'+f)}"');
     h = h.replace("src='sec_img/'+f", "src=A('sec_img/'+f)");
     h = h.replace("const u='pfd/scan/sheet'+sheet+'.jpg'", "const u=A('pfd/scan/sheet'+sheet+'.jpg')");
+    if (name === 'scheme') {
+      h = h.replace(/fetch\(('scheme\/[^)]*)\)/g, 'fetch(A($1))');       // схемы отделений, список, сводный холст
+      if (/fetch\('scheme\//.test(h)) throw new Error('в scheme.html остался fetch без A()');
+    }
     if (WITH_PDF && name === 'docs') h = h.replace('</body>', PDF_CLICK + '</body>');
     if (!WITH_PDF && name === 'docs') h = h.replace('</body>', PDF_MISSING + '</body>');
     h = h.replace('<head>', '<head>' + SHIM);

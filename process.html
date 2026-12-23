@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Процесс — TMK</title>
+<link rel="stylesheet" href="fonts/fonts.css">
+<style>
+  :root{
+    --bg:#EEF2F1; --panel:#FFFFFF; --panel2:#F6F8F8; --ink:#14201D; --ink2:#4A5A55; --ink3:#72827D;
+    --line:#CBD5D2; --frame:#9FB0AB; --accent:#0B6E66; --accent-ink:#FFFFFF; --bad:#C9302A; --warn:#C79A00;
+    --mono:'JetBrains Mono',ui-monospace,monospace; --head:'Unbounded',system-ui,sans-serif; --text:'Golos Text',system-ui,sans-serif;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){ color-scheme:dark; --bg:#0F1614; --panel:#16201D; --panel2:#1B2623; --ink:#E3ECE9; --ink2:#A9B8B3;
+      --ink3:#7F908B; --line:#2C3A36; --frame:#4A5A55; --accent:#3FC1B3; --accent-ink:#0F1614; --bad:#F0665C; --warn:#E0B32E; }
+  }
+  :root[data-theme="dark"]{ color-scheme:dark; --bg:#0F1614; --panel:#16201D; --panel2:#1B2623; --ink:#E3ECE9; --ink2:#A9B8B3;
+    --ink3:#7F908B; --line:#2C3A36; --frame:#4A5A55; --accent:#3FC1B3; --accent-ink:#0F1614; --bad:#F0665C; --warn:#E0B32E; }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--text);font-size:14px;line-height:1.45}
+  .wrap{max-width:1280px;margin:0 auto;padding:20px 18px 40px}
+  .eyebrow{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink3)}
+  h1{font-family:var(--head);font-size:26px;margin:6px 0 4px;letter-spacing:-.01em}
+  .sub{color:var(--ink2);max-width:760px;margin:0 0 16px}
+  .bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:0 0 16px}
+  .bar a,.bar span.tag{font-size:12px;padding:5px 10px;border:1px solid var(--line);border-radius:8px;
+    background:var(--panel);color:var(--ink2);text-decoration:none}
+  .bar a:hover{border-color:var(--frame)}
+  .chain{display:grid;gap:10px}
+  .step{display:grid;grid-template-columns:44px 1fr auto;gap:12px;align-items:center;
+    background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+  .step .n{width:32px;height:32px;border-radius:50%;background:var(--panel2);border:1px solid var(--line);
+    display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:13px;color:var(--ink2)}
+  .step h3{margin:0 0 2px;font-size:15px;font-family:var(--head);font-weight:600}
+  .step p{margin:0;color:var(--ink3);font-size:12.5px}
+  .vals{display:flex;gap:14px;flex-wrap:wrap;justify-content:flex-end}
+  .val{text-align:right}
+  .val b{display:block;font-family:var(--mono);font-size:14px;color:var(--ink)}
+  .val span{font-size:11px;color:var(--ink3)}
+  .step a{font-size:12px;color:var(--accent);text-decoration:none;border-bottom:1px dashed currentColor}
+  .note{margin-top:18px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;
+    background:var(--panel2);color:var(--ink2);font-size:12.5px}
+  .legend{display:flex;gap:14px;flex-wrap:wrap;margin:12px 0 0;font-size:11.5px;color:var(--ink3)}
+  @media (max-width:620px){.step{grid-template-columns:36px 1fr}.vals{grid-column:1/-1;justify-content:flex-start}.val{text-align:left}}
+  .legend i{width:10px;height:10px;border-radius:2px;display:inline-block;margin-right:5px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="eyebrow">Проект 3147 · TMK Chemical LLC · АСУТП</div>
+  <h1>Процесс: от серы до кислоты</h1>
+  <p class="sub">Технологическая цепочка завода по отделениям. Числа отделений 112–115 и 123 — проектная
+    точка PFD WZ-POT-262 (режим 1), в скобках номер потока; остальные — из перечня оборудования и регламента.
+    Живые значения считаются в двойнике и открываются по ссылке на отделение.</p>
+
+  <div class="bar">
+    <a href="scheme.html?dept=121">121 · склад и подача</a>
+    <a href="scheme.html?dept=111">111 · плавление</a>
+    <a href="scheme.html?dept=112">112 · сжигание</a>
+    <a href="scheme.html?dept=113">113 · сушка и абсорбция</a>
+    <a href="scheme.html?dept=114">114 · котёл и деаэрация</a>
+    <a href="scheme.html?dept=115">115 · турбина</a>
+    <a href="scheme.html?dept=123">123 · склад кислоты</a>
+    <a href="scheme.html?dept=136">136 · компрессорная</a>
+  </div>
+
+  <div class="chain">
+    <div class="step">
+      <div class="n">1</div>
+      <div>
+        <h3>Склад и подача серы</h3>
+        <p>Бункеры, вибраторы, ленточные конвейеры с весами · <a href="scheme.html?dept=121">отделение 121</a></p>
+      </div>
+      <div class="vals">
+        <div class="val"><b>0…80 т/ч</b><span>весы WT-12101A/B</span></div>
+        <div class="val"><b>0,16 м/с</b><span>лента 650 мм</span></div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="n">2</div>
+      <div>
+        <h3>Плавление и фильтрация серы</h3>
+        <p>Ванны, мешалки, фильтры, баки, насосы · <a href="scheme.html?dept=111">отделение 111</a></p>
+      </div>
+      <div class="vals">
+        <div class="val"><b>135…145 °C</b><span>рабочая температура</span></div>
+        <div class="val"><b>0,8 МПа</b><span>пар на плавление</span></div>
+        <div class="val"><b>0,05 МПа</b><span>ΔP фильтра</span></div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="n">3</div>
+      <div>
+        <h3>Сжигание серы и конверсия</h3>
+        <p>Печь, котёл-утилизатор, конвертер, теплообменники · <a href="scheme.html?dept=112">отделение 112</a></p>
+      </div>
+      <!-- PFD лист 1: сера 50, газ 5 (печь), 8 (после котла), 9/10 (1-й слой конвертера) -->
+      <div class="vals">
+        <div class="val"><b>20,48 т/ч</b><span>сера в печь (50)</span></div>
+        <div class="val"><b>1080 °C</b><span>газ из печи (5)</span></div>
+        <div class="val"><b>374 °C</b><span>газ после котла (8)</span></div>
+        <div class="val"><b>410 → 608 °C</b><span>1-й слой конвертера (9 → 10)</span></div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="n">4</div>
+      <div>
+        <h3>Сушка воздуха и двойная абсорбция</h3>
+        <p>Сушильная башня, две абсорбции, кислотные холодильники, баки · <a href="scheme.html?dept=113">отделение 113</a></p>
+      </div>
+      <!-- PFD листы 1–2: воздух 4, орошение башен 52/57/66, готовая кислота 69, труба 24.
+           В «Основных пояснениях» (twin/balance.json) крепость продукта 93 %, в PFD — 94 %:
+           здесь число PFD, по нему считается модель. Норма SO₂ — 300 мг/нм³ (balance.json). -->
+      <div class="vals">
+        <div class="val"><b>130 220 нм³/ч</b><span>воздух от BO-11301 (4)</span></div>
+        <div class="val"><b>98,5 %</b><span>кислота орошения башен (52, 57, 66)</span></div>
+        <div class="val"><b>66,3 т/ч · 94 %</b><span>готовая кислота (69)</span></div>
+        <div class="val"><b>&lt; 300 мг/нм³</b><span>SO₂ в трубе, норма (24)</span></div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="n">5</div>
+      <div>
+        <h3>Утилизация тепла и деаэрация</h3>
+        <p>Деаэратор, питательные насосы, экономайзеры 3A/4A, барабан котла-утилизатора, пароперегреватели 4A и 1B · <a href="scheme.html?dept=114">отделение 114</a></p>
+      </div>
+      <!-- PFD лист 3: питательная вода 103, барабан 109, пар на турбину 111, пар на деаэратор 116.
+           Паспорт котла (SOPO CERE) — 82 т/ч; PFD режима 1 — 85,1 т/ч, модель считает от PFD. -->
+      <div class="vals">
+        <div class="val"><b>87,75 т/ч · 135 °C</b><span>питательная вода (103)</span></div>
+        <div class="val"><b>6,6 МПа · 283 °C</b><span>барабан котла (109)</span></div>
+        <div class="val"><b>85,1 т/ч · 6,4 МПа · 450 °C</b><span>пар ВД на турбину (111)</span></div>
+        <div class="val"><b>9,5 т/ч · 0,25 МПа</b><span>пар на деаэратор (116)</span></div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="n">6</div>
+      <div>
+        <h3>Выработка электроэнергии</h3>
+        <p>Паровая турбина и генератор · <a href="scheme.html?dept=115">отделение 115</a></p>
+      </div>
+      <div class="vals">
+        <div class="val"><b>85,1 т/ч</b><span>пар ВД на входе (111)</span></div>
+        <div class="val"><b>8,69 т/ч · 0,49 МПа · 158 °C</b><span>отбор пара НД (115)</span></div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="n">7</div>
+      <div>
+        <h3>Склад серной кислоты</h3>
+        <p>Резервуары, насосы, узлы налива · <a href="scheme.html?dept=123">отделение 123</a></p>
+      </div>
+      <div class="vals">
+        <div class="val"><b>66,3 т/ч · 40 °C</b><span>кислота 94 % из 113 (69)</span></div>
+        <div class="val"><b>500 тыс. т/год</b><span>кислота</span></div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="n">8</div>
+      <div>
+        <h3>Компрессорная</h3>
+        <p>Воздух КИП и технологический воздух · <a href="scheme.html?dept=136">отделение 136</a></p>
+      </div>
+      <div class="vals">
+        <div class="val"><b>0,7 МПа</b><span>воздух КИП</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="legend">
+    <span><i style="background:#5b6b66"></i>твёрдая сера</span>
+    <span><i style="background:#c79a00"></i>жидкая сера</span>
+    <span><i style="background:#3f7fbf"></i>воздух</span>
+    <span><i style="background:#6fae4f"></i>газ SO₂/SO₃</span>
+    <span><i style="background:#9a6fb0"></i>кислота</span>
+    <span><i style="background:#3fa3a0"></i>вода, конденсат</span>
+    <span><i style="background:#c0552a"></i>пар ВД</span>
+  </div>
+
+  <div class="note">
+    Отделения 111, 112, 113 и 114: схема, приборы и модель сверены с PFD, перечнем оборудования
+    и таблицей DCS; приборы 112–114 показывают модель линии, а где источника нет — «—».
+    Схемы 115, 123, 136 есть, но с PFD ещё не сверены.
+  </div>
+</div>
+<script src="theme.js"></script>
+<script>
+TmkTheme.initChild();
+// отделение открывается на вкладке «Схемы»; страница сама по себе — обычная ссылка
+document.addEventListener('click', (e) => {
+  const a = e.target.closest('a[href^="scheme.html?dept="]');
+  if (!a || window.parent === window) return;
+  e.preventDefault();
+  window.parent.postMessage({ __tmkGoto: { to: 'scheme', tag: '', dept: a.getAttribute('href').split('dept=')[1] } }, '*');
+});
+</script>
+</body>
+</html>

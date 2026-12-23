@@ -1,0 +1,2173 @@
+{
+ "id": "112",
+ "title": "Сжигание серы и конверсия",
+ "width": 3032,
+ "height": 1201,
+ "equipment": [
+  {
+   "tag": "SM-11201A",
+   "kind": "motor",
+   "label": "форсунка серы A",
+   "note": "Распыление давлением, Q = 4 м³/ч; паровая рубашка 0,6 МПа",
+   "x": 454,
+   "y": 232,
+   "w": 40,
+   "h": 40,
+   "tagSide": "b"
+  },
+  {
+   "tag": "SM-11201B",
+   "kind": "motor",
+   "label": "форсунка серы B",
+   "note": "Распыление давлением, Q = 4 м³/ч; паровая рубашка 0,6 МПа",
+   "x": 454,
+   "y": 302,
+   "w": 40,
+   "h": 40,
+   "tagSide": "b"
+  },
+  {
+   "tag": "SM-11201C",
+   "kind": "motor",
+   "label": "форсунка серы C",
+   "note": "Распыление давлением, Q = 4 м³/ч; паровая рубашка 0,6 МПа",
+   "x": 454,
+   "y": 372,
+   "w": 40,
+   "h": 40,
+   "tagSide": "b"
+  },
+  {
+   "tag": "SM-11202",
+   "kind": "motor",
+   "label": "пусковая горелка",
+   "note": "Природный газ, пуск; XCC XRQ-QEF-8.2",
+   "x": 454,
+   "y": 522,
+   "w": 40,
+   "h": 40,
+   "tagSide": "b"
+  },
+  {
+   "tag": "FU-11201",
+   "kind": "vessel",
+   "label": "печь сжигания серы",
+   "note": "Корпус Ø5,78 м, L = 19,02 м; PFD: газ 1080 °C, 46 кПа (поток 5)",
+   "x": 564,
+   "y": 222,
+   "w": 320,
+   "h": 200,
+   "shape": "furnace"
+  },
+  {
+   "tag": "EX-11201",
+   "kind": "vessel",
+   "label": "котёл-утилизатор",
+   "note": "PFD: газ 1080 → 374 °C (потоки 6 → 8), пар 85,1 т/ч; паспорт 82 т/ч",
+   "x": 984,
+   "y": 267,
+   "w": 200,
+   "h": 110,
+   "shape": "drum"
+  },
+  {
+   "tag": "XX-11201",
+   "kind": "vessel",
+   "label": "раструбный клапан",
+   "note": "Смешивает обвод котла (поток 7) с газом после котла (8): 410 °C на 1-й слой (9); привод TV-11207",
+   "x": 1304,
+   "y": 297,
+   "w": 60,
+   "h": 50
+  },
+  {
+   "tag": "RE-11201",
+   "kind": "vessel",
+   "label": "конвертер 3+1",
+   "note": "Ø10 600 мм, 4 слоя; PFD: слои 410→608, 445→518, 435→457, 415→435 °C",
+   "x": 1504,
+   "y": 102,
+   "w": 240,
+   "h": 860,
+   "shape": "converter",
+   "bedY": [
+    0.1,
+    0.33,
+    0.56,
+    0.79
+   ],
+   "bedNo": [
+    4,
+    3,
+    2,
+    1
+   ]
+  },
+  {
+   "tag": "EX-11202",
+   "kind": "vessel",
+   "label": "пароперегреватель 1B",
+   "note": "Газ 608 → 445 °C (10 → 11); пар 316 → 450 °C (110 → 111)",
+   "x": 1184,
+   "y": 842,
+   "w": 150,
+   "h": 110,
+   "shape": "hx"
+  },
+  {
+   "tag": "EX-11203",
+   "kind": "vessel",
+   "label": "т/о горячих сред",
+   "note": "Трубное: газ 518 → 435 °C (12 → 13); межтрубное: 311 → 415 °C (18 → 19)",
+   "x": 2064,
+   "y": 392,
+   "w": 140,
+   "h": 320,
+   "shape": "hx"
+  },
+  {
+   "tag": "EX-11204",
+   "kind": "vessel",
+   "label": "т/о холодных сред",
+   "note": "Трубное: газ 457 → 275 °C (14 → 15); межтрубное: 71 → 311 °C (17 → 18)",
+   "x": 2284,
+   "y": 832,
+   "w": 150,
+   "h": 220,
+   "shape": "hx"
+  },
+  {
+   "tag": "EX-11205",
+   "kind": "vessel",
+   "label": "экономайзер 3A",
+   "note": "Газ 275 → 165 °C (15 → 16); вода 135 → 261 °C (107 → 108)",
+   "x": 2064,
+   "y": 982,
+   "w": 120,
+   "h": 90,
+   "shape": "hx"
+  },
+  {
+   "tag": "EX-11206",
+   "kind": "vessel",
+   "label": "пароперегреватель 4A",
+   "note": "Газ 435 → 368 °C (20 → 21); пар 283 → 316 °C (109 → 110)",
+   "x": 2504,
+   "y": 482,
+   "w": 130,
+   "h": 200,
+   "shape": "hx"
+  },
+  {
+   "tag": "EX-11207",
+   "kind": "vessel",
+   "label": "экономайзер 4A",
+   "note": "Газ 368 → 150 °C (21 → 22); вода 135 → 261 °C (105 → 106)",
+   "x": 2504,
+   "y": 742,
+   "w": 130,
+   "h": 180,
+   "shape": "hx"
+  },
+  {
+   "tag": "SM-11203",
+   "kind": "motor",
+   "label": "косвенный нагрев",
+   "note": "Пуск: 10 млн ккал/ч, вентиляторы G-11213/11214",
+   "x": 564,
+   "y": 832,
+   "w": 40,
+   "h": 40,
+   "tagSide": "b"
+  },
+  {
+   "tag": "EX-11208",
+   "kind": "vessel",
+   "label": "воздухоподогреватель",
+   "note": "Пуск: дымовые газы SM-11203 в трубах (A1 → A2), воздух в межтрубном (B1 → B2)",
+   "x": 764,
+   "y": 642,
+   "w": 150,
+   "h": 240,
+   "shape": "hx"
+  },
+  {
+   "tag": "A112-AIR",
+   "kind": "anchor",
+   "x": 183,
+   "y": 81,
+   "w": 2,
+   "h": 2
+  },
+  {
+   "tag": "A112-LPS",
+   "kind": "anchor",
+   "x": 253,
+   "y": 151,
+   "w": 2,
+   "h": 2
+  },
+  {
+   "tag": "A112-S",
+   "kind": "anchor",
+   "x": 253,
+   "y": 321,
+   "w": 2,
+   "h": 2
+  },
+  {
+   "tag": "A112-IA",
+   "kind": "anchor",
+   "x": 253,
+   "y": 471,
+   "w": 2,
+   "h": 2
+  },
+  {
+   "tag": "OUT-IA",
+   "kind": "anchor",
+   "x": 503,
+   "y": 471,
+   "w": 2,
+   "h": 2
+  },
+  {
+   "tag": "A112-NG",
+   "kind": "anchor",
+   "x": 253,
+   "y": 541,
+   "w": 2,
+   "h": 2
+  },
+  {
+   "tag": "OUT-VT",
+   "kind": "anchor",
+   "x": 1413,
+   "y": 211,
+   "w": 2,
+   "h": 2
+  },
+  {
+   "tag": "OUT-STK",
+   "kind": "anchor",
+   "x": 838,
+   "y": 601,
+   "w": 2,
+   "h": 2
+  },
+  {
+   "tag": "A112-TW3IN",
+   "kind": "anchor",
+   "x": 2723,
+   "y": 881,
+   "w": 2,
+   "h": 2
+  },
+  {
+   "tag": "A112-TW2OUT",
+   "kind": "anchor",
+   "x": 2723,
+   "y": 1001,
+   "w": 2,
+   "h": 2
+  },
+  {
+   "tag": "A112-TW2IN",
+   "kind": "anchor",
+   "x": 2723,
+   "y": 1111,
+   "w": 2,
+   "h": 2
+  },
+  {
+   "tag": "воздух BO-11301 →",
+   "kind": "note",
+   "x": 44,
+   "y": 78
+  },
+  {
+   "tag": "пар НД →",
+   "kind": "note",
+   "x": 104,
+   "y": 148
+  },
+  {
+   "tag": "сера из отд. 122 →",
+   "kind": "note",
+   "x": 104,
+   "y": 318
+  },
+  {
+   "tag": "воздух КИП →",
+   "kind": "note",
+   "x": 104,
+   "y": 468
+  },
+  {
+   "tag": "к приборам печи",
+   "kind": "note",
+   "x": 512,
+   "y": 468
+  },
+  {
+   "tag": "природный газ →",
+   "kind": "note",
+   "x": 104,
+   "y": 538
+  },
+  {
+   "tag": "в атмосферу (пуск)",
+   "kind": "note",
+   "x": 1354,
+   "y": 198
+  },
+  {
+   "tag": "дымовые газы в атмосферу",
+   "kind": "note",
+   "x": 764,
+   "y": 588
+  },
+  {
+   "tag": "пуск: разогрев конвертера",
+   "kind": "note",
+   "x": 444,
+   "y": 654
+  },
+  {
+   "tag": "→ TW-11303 (113), 2-я абсорбция",
+   "kind": "note",
+   "x": 2740,
+   "y": 878
+  },
+  {
+   "tag": "← из TW-11302 (113)",
+   "kind": "note",
+   "x": 2740,
+   "y": 998
+  },
+  {
+   "tag": "→ TW-11302 (113), 1-я абсорбция",
+   "kind": "note",
+   "x": 2740,
+   "y": 1108
+  }
+ ],
+ "instr": [
+  {
+   "tag": "PT-11201",
+   "label": "сухой воздух от воздуходувки",
+   "unit": "кПа",
+   "value": "tag:PT-11201",
+   "bind": {
+    "type": "pipe",
+    "ref": 0,
+    "at": 0.45
+   },
+   "fixed": true,
+   "x": 286,
+   "y": 92
+  },
+  {
+   "tag": "FT-11201",
+   "label": "пар НД из наружной трубы",
+   "unit": "кг/ч",
+   "value": "tag:FT-11201",
+   "bind": {
+    "type": "pipe",
+    "ref": 1,
+    "at": 0.25
+   },
+   "fixed": true,
+   "x": 246,
+   "y": 163
+  },
+  {
+   "tag": "PT-11227",
+   "label": "давление пара",
+   "unit": "МПа",
+   "value": "tag:PT-11227",
+   "bind": {
+    "type": "pipe",
+    "ref": 1,
+    "at": 0.6
+   },
+   "pair": "FT-11201"
+  },
+  {
+   "tag": "PT-11228",
+   "label": "давление жидкой серы",
+   "unit": "МПа",
+   "value": "tag:PT-11228",
+   "bind": {
+    "type": "pipe",
+    "ref": 2,
+    "at": 0.2
+   },
+   "fixed": true,
+   "x": 241,
+   "y": 359
+  },
+  {
+   "tag": "FT-11202",
+   "label": "жидкая сера из наружной трубы",
+   "unit": "м³/ч",
+   "value": "tag:FT-11202",
+   "bind": {
+    "type": "pipe",
+    "ref": 2,
+    "at": 0.45
+   },
+   "pair": "PT-11228"
+  },
+  {
+   "tag": "PT-11229",
+   "label": "давление приборного воздуха",
+   "unit": "МПа",
+   "value": "tag:PT-11229",
+   "bind": {
+    "type": "pipe",
+    "ref": 8,
+    "at": 0.4
+   },
+   "fixed": true,
+   "x": 244,
+   "y": 486
+  },
+  {
+   "tag": "FT-11203",
+   "label": "природный газ из наружной трубы",
+   "unit": "нм³/ч",
+   "value": "tag:FT-11203",
+   "bind": {
+    "type": "pipe",
+    "ref": 9,
+    "at": 0.25
+   },
+   "fixed": true,
+   "x": 61,
+   "y": 589
+  },
+  {
+   "tag": "PT-11230",
+   "label": "давление природного газа",
+   "unit": "кПа",
+   "value": "tag:PT-11230",
+   "bind": {
+    "type": "pipe",
+    "ref": 9,
+    "at": 0.75
+   },
+   "pair": "FT-11203"
+  },
+  {
+   "tag": "TE-11201",
+   "label": "газ в печи, передняя часть",
+   "unit": "°C",
+   "value": "tag:TE-11201",
+   "bind": {
+    "type": "unit",
+    "ref": "FU-11201",
+    "side": "top",
+    "at": 0.3
+   },
+   "fixed": true,
+   "x": 607,
+   "y": 186
+  },
+  {
+   "tag": "TE-11202",
+   "label": "футеровка печи",
+   "unit": "°C",
+   "value": "tag:TE-11202",
+   "bind": {
+    "type": "unit",
+    "ref": "FU-11201",
+    "side": "top",
+    "at": 0.5
+   },
+   "fixed": true,
+   "x": 671,
+   "y": 156
+  },
+  {
+   "tag": "TE-11203",
+   "label": "газ в печи, средняя часть",
+   "unit": "°C",
+   "value": "tag:TE-11203",
+   "bind": {
+    "type": "unit",
+    "ref": "FU-11201",
+    "side": "top",
+    "at": 0.7
+   },
+   "fixed": true,
+   "x": 759,
+   "y": 186
+  },
+  {
+   "tag": "TE-11204",
+   "label": "газ в печи, задняя часть",
+   "unit": "°C",
+   "value": "tag:TE-11204",
+   "bind": {
+    "type": "unit",
+    "ref": "FU-11201",
+    "side": "top",
+    "at": 0.9
+   },
+   "fixed": true,
+   "x": 823,
+   "y": 156
+  },
+  {
+   "tag": "TE-11205A/B",
+   "label": "выход печи",
+   "unit": "°C",
+   "value": "tag:TE-11205A/B",
+   "bind": {
+    "type": "pipe",
+    "ref": 11,
+    "at": 0.25
+   },
+   "fixed": true,
+   "x": 895,
+   "y": 408
+  },
+  {
+   "tag": "PT-11202",
+   "label": "газ на выходе печи",
+   "unit": "кПа",
+   "value": "tag:PT-11202",
+   "bind": {
+    "type": "pipe",
+    "ref": 11,
+    "at": 0.75
+   },
+   "pair": "TE-11205A/B"
+  },
+  {
+   "tag": "TE-11206",
+   "label": "газ на выходе котла",
+   "unit": "°C",
+   "value": "tag:TE-11206",
+   "bind": {
+    "type": "pipe",
+    "ref": 13,
+    "at": 0.3
+   },
+   "fixed": true,
+   "x": 1194,
+   "y": 381
+  },
+  {
+   "tag": "PT-11203",
+   "label": "газ на выходе котла",
+   "unit": "кПа",
+   "value": "tag:PT-11203",
+   "bind": {
+    "type": "pipe",
+    "ref": 13,
+    "at": 0.7
+   },
+   "pair": "TE-11206"
+  },
+  {
+   "tag": "TE-11207",
+   "label": "вход 1-го слоя",
+   "unit": "°C",
+   "value": "tag:TE-11207",
+   "bind": {
+    "type": "pipe",
+    "ref": 14,
+    "at": 0.45
+   },
+   "fixed": true,
+   "x": 1284,
+   "y": 432
+  },
+  {
+   "tag": "PT-11204",
+   "label": "вход 1-го слоя",
+   "unit": "кПа",
+   "value": "tag:PT-11204",
+   "bind": {
+    "type": "pipe",
+    "ref": 14,
+    "at": 0.6
+   },
+   "pair": "TE-11207"
+  },
+  {
+   "tag": "PT-11221",
+   "label": "над катализатором 4-го слоя",
+   "unit": "кПа",
+   "value": "tag:PT-11221",
+   "bind": {
+    "type": "unit",
+    "ref": "RE-11201",
+    "side": "right",
+    "at": 0.13
+   },
+   "pair": "TE-11229A/B"
+  },
+  {
+   "tag": "TE-11229A/B",
+   "label": "над катализатором 4-го слоя",
+   "unit": "°C",
+   "value": "tag:TE-11229A/B",
+   "bind": {
+    "type": "unit",
+    "ref": "RE-11201",
+    "side": "right",
+    "at": 0.13
+   },
+   "fixed": true,
+   "x": 1756,
+   "y": 174
+  },
+  {
+   "tag": "TE-11230A/B",
+   "label": "под катализатором 4-го слоя",
+   "unit": "°C",
+   "value": "tag:TE-11230A/B",
+   "bind": {
+    "type": "unit",
+    "ref": "RE-11201",
+    "side": "right",
+    "at": 0.13
+   },
+   "pair": "TE-11229A/B"
+  },
+  {
+   "tag": "PT-11222",
+   "label": "под катализатором 4-го слоя",
+   "unit": "кПа",
+   "value": "tag:PT-11222",
+   "bind": {
+    "type": "unit",
+    "ref": "RE-11201",
+    "side": "right",
+    "at": 0.13
+   },
+   "pair": "TE-11229A/B"
+  },
+  {
+   "tag": "PT-11213",
+   "label": "над катализатором 3-го слоя",
+   "unit": "кПа",
+   "value": "tag:PT-11213",
+   "bind": {
+    "type": "unit",
+    "ref": "RE-11201",
+    "side": "right",
+    "at": 0.36
+   },
+   "pair": "TE-11227A/B"
+  },
+  {
+   "tag": "TE-11227A/B",
+   "label": "над катализатором 3-го слоя",
+   "unit": "°C",
+   "value": "tag:TE-11227A/B",
+   "bind": {
+    "type": "unit",
+    "ref": "RE-11201",
+    "side": "right",
+    "at": 0.36
+   },
+   "fixed": true,
+   "x": 1756,
+   "y": 374
+  },
+  {
+   "tag": "TE-11228A/B",
+   "label": "под катализатором 3-го слоя",
+   "unit": "°C",
+   "value": "tag:TE-11228A/B",
+   "bind": {
+    "type": "unit",
+    "ref": "RE-11201",
+    "side": "right",
+    "at": 0.36
+   },
+   "pair": "TE-11227A/B"
+  },
+  {
+   "tag": "PT-11214",
+   "label": "под катализатором 3-го слоя",
+   "unit": "кПа",
+   "value": "tag:PT-11214",
+   "bind": {
+    "type": "unit",
+    "ref": "RE-11201",
+    "side": "right",
+    "at": 0.36
+   },
+   "pair": "TE-11227A/B"
+  },
+  {
+   "tag": "PT-11209",
+   "label": "над катализатором 2-го слоя",
+   "unit": "кПа",
+   "value": "tag:PT-11209",
+   "bind": {
+    "type": "unit",
+    "ref": "RE-11201",
+    "side": "right",
+    "at": 0.59
+   },
+   "pair": "TE-11225A/B"
+  },
+  {
+   "tag": "TE-11225A/B",
+   "label": "над катализатором 2-го слоя",
+   "unit": "°C",
+   "value": "tag:TE-11225A/B",
+   "bind": {
+    "type": "unit",
+    "ref": "RE-11201",
+    "side": "right",
+    "at": 0.59
+   },
+   "fixed": true,
+   "x": 1756,
+   "y": 574
+  },
+  {
+   "tag": "TE-11226A/B",
+   "label": "под катализатором 2-го слоя",
+   "unit": "°C",
+   "value": "tag:TE-11226A/B",
+   "bind": {
+    "type": "unit",
+    "ref": "RE-11201",
+    "side": "right",
+    "at": 0.59
+   },
+   "pair": "TE-11225A/B"
+  },
+  {
+   "tag": "PT-11210",
+   "label": "под катализатором 2-го слоя",
+   "unit": "кПа",
+   "value": "tag:PT-11210",
+   "bind": {
+    "type": "unit",
+    "ref": "RE-11201",
+    "side": "right",
+    "at": 0.59
+   },
+   "pair": "TE-11225A/B"
+  },
+  {
+   "tag": "PT-11205",
+   "label": "над катализатором 1-го слоя",
+   "unit": "кПа",
+   "value": "tag:PT-11205",
+   "bind": {
+    "type": "unit",
+    "ref": "RE-11201",
+    "side": "right",
+    "at": 0.82
+   },
+   "pair": "TE-11223A/B"
+  },
+  {
+   "tag": "TE-11223A/B",
+   "label": "над катализатором 1-го слоя",
+   "unit": "°C",
+   "value": "tag:TE-11223A/B",
+   "bind": {
+    "type": "unit",
+    "ref": "RE-11201",
+    "side": "right",
+    "at": 0.82
+   },
+   "fixed": true,
+   "x": 1756,
+   "y": 792
+  },
+  {
+   "tag": "TE-11224A/B",
+   "label": "под катализатором 1-го слоя",
+   "unit": "°C",
+   "value": "tag:TE-11224A/B",
+   "bind": {
+    "type": "unit",
+    "ref": "RE-11201",
+    "side": "right",
+    "at": 0.82
+   },
+   "pair": "TE-11223A/B"
+  },
+  {
+   "tag": "PT-11206",
+   "label": "под катализатором 1-го слоя",
+   "unit": "кПа",
+   "value": "tag:PT-11206",
+   "bind": {
+    "type": "unit",
+    "ref": "RE-11201",
+    "side": "right",
+    "at": 0.82
+   },
+   "pair": "TE-11223A/B"
+  },
+  {
+   "tag": "TE-11208",
+   "label": "выход 1-го слоя",
+   "unit": "°C",
+   "value": "tag:TE-11208",
+   "bind": {
+    "type": "pipe",
+    "ref": 16,
+    "at": 0.25
+   },
+   "fixed": true,
+   "x": 1315,
+   "y": 772
+  },
+  {
+   "tag": "PT-11207",
+   "label": "выход 1-го слоя",
+   "unit": "кПа",
+   "value": "tag:PT-11207",
+   "bind": {
+    "type": "pipe",
+    "ref": 16,
+    "at": 0.65
+   },
+   "pair": "TE-11208"
+  },
+  {
+   "tag": "TE-11209",
+   "label": "вход 2-го слоя",
+   "unit": "°C",
+   "value": "tag:TE-11209",
+   "bind": {
+    "type": "pipe",
+    "ref": 17,
+    "at": 0.25
+   },
+   "fixed": true,
+   "x": 1101,
+   "y": 664
+  },
+  {
+   "tag": "PT-11208",
+   "label": "вход 2-го слоя",
+   "unit": "кПа",
+   "value": "tag:PT-11208",
+   "bind": {
+    "type": "pipe",
+    "ref": 17,
+    "at": 0.45
+   },
+   "pair": "TE-11209"
+  },
+  {
+   "tag": "TE-11210",
+   "label": "выход 2-го слоя",
+   "unit": "°C",
+   "value": "tag:TE-11210",
+   "bind": {
+    "type": "pipe",
+    "ref": 18,
+    "at": 0.45
+   },
+   "fixed": true,
+   "x": 1927,
+   "y": 811
+  },
+  {
+   "tag": "PT-11211",
+   "label": "выход 2-го слоя",
+   "unit": "кПа",
+   "value": "tag:PT-11211",
+   "bind": {
+    "type": "pipe",
+    "ref": 18,
+    "at": 0.6
+   },
+   "pair": "TE-11210"
+  },
+  {
+   "tag": "TE-11211",
+   "label": "вход 3-го слоя",
+   "unit": "°C",
+   "value": "tag:TE-11211",
+   "bind": {
+    "type": "pipe",
+    "ref": 19,
+    "at": 0.7
+   },
+   "fixed": true,
+   "x": 1754,
+   "y": 513
+  },
+  {
+   "tag": "PT-11212",
+   "label": "вход 3-го слоя",
+   "unit": "кПа",
+   "value": "tag:PT-11212",
+   "bind": {
+    "type": "pipe",
+    "ref": 19,
+    "at": 0.85
+   },
+   "pair": "TE-11211"
+  },
+  {
+   "tag": "TE-11212",
+   "label": "выход 3-го слоя",
+   "unit": "°C",
+   "value": "tag:TE-11212",
+   "bind": {
+    "type": "pipe",
+    "ref": 20,
+    "at": 0.45
+   },
+   "fixed": true,
+   "x": 1816,
+   "y": 660
+  },
+  {
+   "tag": "PT-11215",
+   "label": "выход 3-го слоя",
+   "unit": "кПа",
+   "value": "tag:PT-11215",
+   "bind": {
+    "type": "pipe",
+    "ref": 20,
+    "at": 0.6
+   },
+   "pair": "TE-11212"
+  },
+  {
+   "tag": "TE-11213",
+   "label": "вход экономайзера 3A",
+   "unit": "°C",
+   "value": "tag:TE-11213",
+   "bind": {
+    "type": "pipe",
+    "ref": 21,
+    "at": 0.5
+   },
+   "fixed": true,
+   "x": 2088,
+   "y": 931
+  },
+  {
+   "tag": "PT-11216",
+   "label": "вход экономайзера 3A",
+   "unit": "кПа",
+   "value": "tag:PT-11216",
+   "bind": {
+    "type": "pipe",
+    "ref": 21,
+    "at": 0.5
+   },
+   "pair": "TE-11213"
+  },
+  {
+   "tag": "TE-11214",
+   "label": "выход экономайзера 3A",
+   "unit": "°C",
+   "value": "tag:TE-11214",
+   "bind": {
+    "type": "pipe",
+    "ref": 22,
+    "at": 0.3
+   },
+   "fixed": true,
+   "x": 2129,
+   "y": 1123
+  },
+  {
+   "tag": "PT-11217",
+   "label": "выход экономайзера 3A",
+   "unit": "кПа",
+   "value": "tag:PT-11217",
+   "bind": {
+    "type": "pipe",
+    "ref": 22,
+    "at": 0.3
+   },
+   "pair": "TE-11214"
+  },
+  {
+   "tag": "TE-11215",
+   "label": "газ из TW-11302 в межтрубное EX-11204",
+   "unit": "°C",
+   "value": "tag:TE-11215",
+   "bind": {
+    "type": "pipe",
+    "ref": 23,
+    "at": 0.3
+   },
+   "fixed": true,
+   "x": 2490,
+   "y": 1013
+  },
+  {
+   "tag": "PT-11218",
+   "label": "газ из TW-11302 в межтрубное EX-11204",
+   "unit": "кПа",
+   "value": "tag:PT-11218",
+   "bind": {
+    "type": "pipe",
+    "ref": 23,
+    "at": 0.3
+   },
+   "pair": "TE-11215"
+  },
+  {
+   "tag": "TE-11216",
+   "label": "выход межтрубного EX-11204",
+   "unit": "°C",
+   "value": "tag:TE-11216",
+   "bind": {
+    "type": "pipe",
+    "ref": 25,
+    "at": 0.6
+   },
+   "fixed": true,
+   "x": 2246,
+   "y": 441
+  },
+  {
+   "tag": "PT-11219",
+   "label": "вход межтрубного EX-11203",
+   "unit": "кПа",
+   "value": "tag:PT-11219",
+   "bind": {
+    "type": "pipe",
+    "ref": 25,
+    "at": 0.6
+   },
+   "pair": "TE-11216"
+  },
+  {
+   "tag": "TE-11217",
+   "label": "выход межтрубного EX-11203",
+   "unit": "°C",
+   "value": "tag:TE-11217",
+   "bind": {
+    "type": "pipe",
+    "ref": 26,
+    "at": 0.05
+   },
+   "fixed": true,
+   "x": 1820,
+   "y": 706
+  },
+  {
+   "tag": "TE-11218",
+   "label": "вход 4-го слоя",
+   "unit": "°C",
+   "value": "tag:TE-11218",
+   "bind": {
+    "type": "pipe",
+    "ref": 26,
+    "at": 0.93
+   },
+   "fixed": true,
+   "x": 1758,
+   "y": 81
+  },
+  {
+   "tag": "PT-11220",
+   "label": "вход 4-го слоя",
+   "unit": "кПа",
+   "value": "tag:PT-11220",
+   "bind": {
+    "type": "pipe",
+    "ref": 26,
+    "at": 0.93
+   },
+   "pair": "TE-11218"
+  },
+  {
+   "tag": "TE-11219",
+   "label": "выход 4-го слоя",
+   "unit": "°C",
+   "value": "tag:TE-11219",
+   "bind": {
+    "type": "pipe",
+    "ref": 28,
+    "at": 0.4
+   },
+   "fixed": true,
+   "x": 2114,
+   "y": 315
+  },
+  {
+   "tag": "PT-11223",
+   "label": "выход 4-го слоя",
+   "unit": "кПа",
+   "value": "tag:PT-11223",
+   "bind": {
+    "type": "pipe",
+    "ref": 28,
+    "at": 0.4
+   },
+   "pair": "TE-11219"
+  },
+  {
+   "tag": "TE-11220",
+   "label": "выход экономайзера 4A",
+   "unit": "°C",
+   "value": "tag:TE-11220",
+   "bind": {
+    "type": "pipe",
+    "ref": 30,
+    "at": 0.5
+   },
+   "fixed": true,
+   "x": 2646,
+   "y": 893
+  },
+  {
+   "tag": "PT-11224",
+   "label": "выход экономайзера 4A",
+   "unit": "кПа",
+   "value": "tag:PT-11224",
+   "bind": {
+    "type": "pipe",
+    "ref": 30,
+    "at": 0.5
+   },
+   "pair": "TE-11220"
+  },
+  {
+   "tag": "TE-11221A/B",
+   "label": "дымовой газ на входе воздухоподогревателя",
+   "unit": "°C",
+   "value": "tag:TE-11221A/B",
+   "bind": {
+    "type": "pipe",
+    "ref": 33,
+    "at": 0.5
+   },
+   "fixed": true,
+   "x": 526,
+   "y": 788
+  },
+  {
+   "tag": "PT-11225",
+   "label": "воздух на входе воздухоподогревателя",
+   "unit": "кПа",
+   "value": "tag:PT-11225",
+   "bind": {
+    "type": "pipe",
+    "ref": 31,
+    "at": 0.92
+   },
+   "fixed": true,
+   "x": 527,
+   "y": 696
+  },
+  {
+   "tag": "TE-11231",
+   "label": "воздух на выходе воздухоподогревателя",
+   "unit": "°C",
+   "value": "tag:TE-11231",
+   "bind": {
+    "type": "pipe",
+    "ref": 34,
+    "at": 0.5
+   },
+   "fixed": true,
+   "x": 684,
+   "y": 607
+  },
+  {
+   "tag": "PT-11226",
+   "label": "воздух на выходе воздухоподогревателя",
+   "unit": "кПа",
+   "value": "tag:PT-11226",
+   "bind": {
+    "type": "pipe",
+    "ref": 35,
+    "at": 0.03
+   },
+   "pair": "TE-11232"
+  },
+  {
+   "tag": "TE-11232",
+   "label": "воздух на выходе воздухоподогревателя",
+   "unit": "°C",
+   "value": "tag:TE-11232",
+   "bind": {
+    "type": "pipe",
+    "ref": 35,
+    "at": 0.03
+   },
+   "pair": "PT-11226"
+  },
+  {
+   "tag": "LS-11201",
+   "label": "уровень кислоты в трубном узле G-11210",
+   "unit": "мм",
+   "value": "tag:LS-11201",
+   "bind": {
+    "type": "unit",
+    "ref": "EX-11205",
+    "side": "left",
+    "at": 0.5
+   },
+   "fixed": true,
+   "x": 1907,
+   "y": 1011
+  }
+ ],
+ "pipes": [
+  {
+   "from": "A112-AIR",
+   "to": "FU-11201",
+   "medium": "air",
+   "points": [
+    [
+     185,
+     82
+    ],
+    [
+     596,
+     82
+    ],
+    [
+     596,
+     222
+    ]
+   ],
+   "valves": [
+    {
+     "tag": "HV-11201",
+     "at": 0.9,
+     "keep": true
+    }
+   ],
+   "line": "PA-11201-1600",
+   "lineSeg": 0,
+   "lineAt": 0.5
+  },
+  {
+   "from": "A112-LPS",
+   "to": "SM-11201A",
+   "medium": "steamlp",
+   "points": [
+    [
+     255,
+     152
+    ],
+    [
+     474,
+     152
+    ],
+    [
+     474,
+     232
+    ]
+   ],
+   "valves": [],
+   "line": "LS-11201-50",
+   "lineSeg": 0,
+   "lineAt": 0.5
+  },
+  {
+   "from": "A112-S",
+   "to": "SM-11201B",
+   "medium": "sulfur",
+   "points": [
+    [
+     255,
+     322
+    ],
+    [
+     454,
+     322
+    ]
+   ],
+   "valves": [
+    {
+     "tag": "FV-11202",
+     "at": 0.5,
+     "keep": true
+    }
+   ],
+   "jacket": true,
+   "line": "SL-11201",
+   "lineHidden": true
+  },
+  {
+   "from": "",
+   "to": "SM-11201A",
+   "medium": "sulfur",
+   "points": [
+    [
+     414,
+     322
+    ],
+    [
+     414,
+     252
+    ],
+    [
+     454,
+     252
+    ]
+   ],
+   "valves": [],
+   "jacket": true,
+   "line": "SL-11202",
+   "tee": true,
+   "lineHidden": true
+  },
+  {
+   "from": "",
+   "to": "SM-11201C",
+   "medium": "sulfur",
+   "points": [
+    [
+     414,
+     322
+    ],
+    [
+     414,
+     392
+    ],
+    [
+     454,
+     392
+    ]
+   ],
+   "valves": [],
+   "jacket": true,
+   "line": "SL-11204",
+   "tee": true,
+   "lineHidden": true
+  },
+  {
+   "from": "SM-11201A",
+   "to": "FU-11201",
+   "medium": "sulfur",
+   "points": [
+    [
+     494,
+     252
+    ],
+    [
+     564,
+     252
+    ]
+   ],
+   "valves": [
+    {
+     "tag": "",
+     "at": 0.5,
+     "keep": true,
+     "type": "sov",
+     "name": "отсечной клапан FC подачи серы на форсунку A (P&ID 3147-5G112-03; на листе перед форсункой, без позиции; концевики XZSO/XZSC)"
+    }
+   ],
+   "jacket": true,
+   "by": "SM-11201A"
+  },
+  {
+   "from": "SM-11201B",
+   "to": "FU-11201",
+   "medium": "sulfur",
+   "points": [
+    [
+     494,
+     322
+    ],
+    [
+     564,
+     322
+    ]
+   ],
+   "valves": [
+    {
+     "tag": "",
+     "at": 0.5,
+     "keep": true,
+     "type": "sov",
+     "name": "отсечной клапан FC подачи серы на форсунку B (P&ID 3147-5G112-03; на листе перед форсункой, без позиции; концевики XZSO/XZSC)"
+    }
+   ],
+   "jacket": true,
+   "by": "SM-11201B"
+  },
+  {
+   "from": "SM-11201C",
+   "to": "FU-11201",
+   "medium": "sulfur",
+   "points": [
+    [
+     494,
+     392
+    ],
+    [
+     564,
+     392
+    ]
+   ],
+   "valves": [
+    {
+     "tag": "",
+     "at": 0.5,
+     "keep": true,
+     "type": "sov",
+     "name": "отсечной клапан FC подачи серы на форсунку C (P&ID 3147-5G112-03; на листе перед форсункой, без позиции; концевики XZSO/XZSC)"
+    }
+   ],
+   "jacket": true,
+   "by": "SM-11201C"
+  },
+  {
+   "from": "A112-IA",
+   "to": "OUT-IA",
+   "medium": "air",
+   "points": [
+    [
+     255,
+     472
+    ],
+    [
+     503,
+     472
+    ]
+   ],
+   "valves": [],
+   "line": "IA-11201-50",
+   "lineSeg": 0,
+   "lineAt": 0.5
+  },
+  {
+   "from": "A112-NG",
+   "to": "SM-11202",
+   "medium": "gas",
+   "points": [
+    [
+     255,
+     542
+    ],
+    [
+     454,
+     542
+    ]
+   ],
+   "valves": [],
+   "dashed": true,
+   "idle": true,
+   "line": "NG-11201-80",
+   "lineSeg": 0,
+   "lineAt": 0.5
+  },
+  {
+   "from": "SM-11202",
+   "to": "FU-11201",
+   "medium": "gas",
+   "points": [
+    [
+     494,
+     542
+    ],
+    [
+     622,
+     542
+    ],
+    [
+     622,
+     422
+    ]
+   ],
+   "valves": [],
+   "dashed": true,
+   "idle": true
+  },
+  {
+   "from": "FU-11201",
+   "to": "EX-11201",
+   "medium": "gas",
+   "points": [
+    [
+     884,
+     322
+    ],
+    [
+     984,
+     322
+    ]
+   ],
+   "valves": [],
+   "line": "PG-11201",
+   "by": "FU-11201",
+   "lineHidden": true
+  },
+  {
+   "from": "",
+   "to": "XX-11201",
+   "medium": "gas",
+   "points": [
+    [
+     934,
+     322
+    ],
+    [
+     934,
+     202
+    ],
+    [
+     1334,
+     202
+    ],
+    [
+     1334,
+     297
+    ]
+   ],
+   "valves": [
+    {
+     "tag": "TV-11207",
+     "at": 0.9,
+     "keep": true
+    }
+   ],
+   "line": "PG-11202-1000/2220",
+   "tee": true,
+   "by": "FU-11201",
+   "lineSeg": 1,
+   "lineAt": 0.5
+  },
+  {
+   "from": "EX-11201",
+   "to": "XX-11201",
+   "medium": "gas",
+   "points": [
+    [
+     1184,
+     322
+    ],
+    [
+     1304,
+     322
+    ]
+   ],
+   "valves": [],
+   "line": "PG-11203-2000",
+   "by": "FU-11201",
+   "lineSeg": 0,
+   "lineAt": 0.5
+  },
+  {
+   "from": "XX-11201",
+   "to": "RE-11201",
+   "medium": "gas",
+   "points": [
+    [
+     1364,
+     322
+    ],
+    [
+     1454,
+     322
+    ],
+    [
+     1454,
+     742
+    ],
+    [
+     1504,
+     742
+    ]
+   ],
+   "valves": [
+    {
+     "tag": "HV-11203",
+     "at": 0.88,
+     "keep": true
+    }
+   ],
+   "line": "PG-11204-2000",
+   "by": "FU-11201",
+   "lineSeg": 1,
+   "lineAt": 0.35
+  },
+  {
+   "from": "",
+   "to": "OUT-VT",
+   "medium": "gas",
+   "points": [
+    [
+     1414,
+     322
+    ],
+    [
+     1414,
+     213
+    ]
+   ],
+   "valves": [
+    {
+     "tag": "HV-11202",
+     "at": 0.5,
+     "keep": true
+    }
+   ],
+   "dashed": true,
+   "idle": true,
+   "line": "VT-11203",
+   "tee": true,
+   "lineHidden": true
+  },
+  {
+   "from": "RE-11201",
+   "to": "EX-11202",
+   "medium": "gas",
+   "points": [
+    [
+     1504,
+     902
+    ],
+    [
+     1334,
+     902
+    ]
+   ],
+   "valves": [],
+   "line": "PG-11205-2000",
+   "by": "FU-11201",
+   "lineSeg": 0,
+   "lineAt": 0.5
+  },
+  {
+   "from": "EX-11202",
+   "to": "RE-11201",
+   "medium": "gas",
+   "points": [
+    [
+     1259,
+     842
+    ],
+    [
+     1259,
+     542
+    ],
+    [
+     1504,
+     542
+    ]
+   ],
+   "valves": [],
+   "line": "PG-11206-2000",
+   "by": "FU-11201",
+   "lineSeg": 1,
+   "lineAt": 0.5
+  },
+  {
+   "from": "RE-11201",
+   "to": "EX-11203",
+   "medium": "gas",
+   "points": [
+    [
+     1744,
+     762
+    ],
+    [
+     2106,
+     762
+    ],
+    [
+     2106,
+     712
+    ]
+   ],
+   "valves": [],
+   "line": "PG-11207-2000",
+   "by": "FU-11201",
+   "lineSeg": 0,
+   "lineAt": 0.5
+  },
+  {
+   "from": "EX-11203",
+   "to": "RE-11201",
+   "medium": "gas",
+   "points": [
+    [
+     2106,
+     392
+    ],
+    [
+     2106,
+     352
+    ],
+    [
+     1744,
+     352
+    ]
+   ],
+   "valves": [],
+   "line": "PG-11208-2000",
+   "by": "FU-11201",
+   "lineSeg": 1,
+   "lineAt": 0.5
+  },
+  {
+   "from": "RE-11201",
+   "to": "EX-11204",
+   "medium": "gas",
+   "points": [
+    [
+     1744,
+     502
+    ],
+    [
+     1974,
+     502
+    ],
+    [
+     1974,
+     802
+    ],
+    [
+     2359,
+     802
+    ],
+    [
+     2359,
+     832
+    ]
+   ],
+   "valves": [],
+   "line": "PG-11209-2000",
+   "by": "FU-11201",
+   "lineSeg": 2,
+   "lineAt": 0.5
+  },
+  {
+   "from": "EX-11204",
+   "to": "EX-11205",
+   "medium": "gas",
+   "points": [
+    [
+     2284,
+     1022
+    ],
+    [
+     2184,
+     1022
+    ]
+   ],
+   "valves": [],
+   "line": "PG-11210-1800",
+   "by": "FU-11201",
+   "lineSeg": 0,
+   "lineAt": 0.5
+  },
+  {
+   "from": "EX-11205",
+   "to": "A112-TW2IN",
+   "medium": "gas",
+   "points": [
+    [
+     2124,
+     1072
+    ],
+    [
+     2124,
+     1112
+    ],
+    [
+     2723,
+     1112
+    ]
+   ],
+   "valves": [],
+   "line": "PG-11211-1600",
+   "by": "FU-11201",
+   "lineSeg": 1,
+   "lineAt": 0.5
+  },
+  {
+   "from": "A112-TW2OUT",
+   "to": "EX-11204",
+   "medium": "gas",
+   "points": [
+    [
+     2723,
+     1002
+    ],
+    [
+     2434,
+     1002
+    ]
+   ],
+   "valves": [],
+   "line": "PG-11212-1500",
+   "by": "FU-11201",
+   "lineSeg": 0,
+   "lineAt": 0.5
+  },
+  {
+   "from": "",
+   "to": "EX-11204",
+   "medium": "gas",
+   "points": [
+    [
+     2484,
+     1002
+    ],
+    [
+     2484,
+     882
+    ],
+    [
+     2434,
+     882
+    ]
+   ],
+   "valves": [
+    {
+     "tag": "TV-11218",
+     "at": 0.5,
+     "keep": true
+    }
+   ],
+   "line": "PG-11213",
+   "tee": true,
+   "dashed": true,
+   "idle": true,
+   "lineHidden": true
+  },
+  {
+   "from": "EX-11204",
+   "to": "EX-11203",
+   "medium": "gas",
+   "points": [
+    [
+     2404,
+     832
+    ],
+    [
+     2404,
+     432
+    ],
+    [
+     2204,
+     432
+    ]
+   ],
+   "valves": [],
+   "line": "PG-11214-1800",
+   "by": "FU-11201",
+   "lineSeg": 1,
+   "lineAt": 0.5
+  },
+  {
+   "from": "EX-11203",
+   "to": "RE-11201",
+   "medium": "gas",
+   "points": [
+    [
+     2064,
+     662
+    ],
+    [
+     2004,
+     662
+    ],
+    [
+     2004,
+     152
+    ],
+    [
+     1744,
+     152
+    ]
+   ],
+   "valves": [],
+   "line": "PG-11216-2000",
+   "by": "FU-11201",
+   "lineSeg": 2,
+   "lineAt": 0.5
+  },
+  {
+   "from": "EX-11203",
+   "to": "",
+   "medium": "gas",
+   "points": [
+    [
+     2064,
+     452
+    ],
+    [
+     2004,
+     452
+    ]
+   ],
+   "valves": [
+    {
+     "tag": "TV-11211",
+     "at": 0.5,
+     "keep": true
+    }
+   ],
+   "line": "PG-11215",
+   "tee": true,
+   "dashed": true,
+   "idle": true,
+   "lineHidden": true
+  },
+  {
+   "from": "RE-11201",
+   "to": "EX-11206",
+   "medium": "gas",
+   "points": [
+    [
+     1744,
+     302
+    ],
+    [
+     2569,
+     302
+    ],
+    [
+     2569,
+     482
+    ]
+   ],
+   "valves": [],
+   "line": "PG-11217-2000",
+   "by": "FU-11201",
+   "lineSeg": 0,
+   "lineAt": 0.5
+  },
+  {
+   "from": "EX-11206",
+   "to": "EX-11207",
+   "medium": "gas",
+   "points": [
+    [
+     2569,
+     682
+    ],
+    [
+     2569,
+     742
+    ]
+   ],
+   "valves": [],
+   "by": "FU-11201"
+  },
+  {
+   "from": "EX-11207",
+   "to": "A112-TW3IN",
+   "medium": "gas",
+   "points": [
+    [
+     2634,
+     882
+    ],
+    [
+     2723,
+     882
+    ]
+   ],
+   "valves": [],
+   "line": "PG-11218-1600",
+   "by": "FU-11201",
+   "lineSeg": 0,
+   "lineAt": 0.5
+  },
+  {
+   "from": "",
+   "to": "EX-11208",
+   "medium": "air",
+   "points": [
+    [
+     234,
+     82
+    ],
+    [
+     234,
+     682
+    ],
+    [
+     764,
+     682
+    ]
+   ],
+   "valves": [],
+   "dashed": true,
+   "idle": true,
+   "line": "PA-11202-1100",
+   "tee": true,
+   "lineSeg": 1,
+   "lineAt": 0.5
+  },
+  {
+   "from": "",
+   "to": "SM-11203",
+   "medium": "gas",
+   "points": [
+    [
+     384,
+     542
+    ],
+    [
+     384,
+     852
+    ],
+    [
+     564,
+     852
+    ]
+   ],
+   "valves": [],
+   "dashed": true,
+   "idle": true,
+   "line": "NG-11203-125",
+   "tee": true,
+   "lineSeg": 1,
+   "lineAt": 0.5
+  },
+  {
+   "from": "SM-11203",
+   "to": "EX-11208",
+   "medium": "gas",
+   "points": [
+    [
+     604,
+     852
+    ],
+    [
+     764,
+     852
+    ]
+   ],
+   "valves": [],
+   "dashed": true,
+   "idle": true,
+   "line": "PG-11220-1722/2228",
+   "lineSeg": 0,
+   "lineAt": 0.5
+  },
+  {
+   "from": "EX-11208",
+   "to": "OUT-STK",
+   "medium": "gas",
+   "points": [
+    [
+     839,
+     642
+    ],
+    [
+     839,
+     603
+    ]
+   ],
+   "valves": [],
+   "dashed": true,
+   "idle": true
+  },
+  {
+   "from": "EX-11208",
+   "to": "RE-11201",
+   "medium": "air",
+   "points": [
+    [
+     914,
+     842
+    ],
+    [
+     924,
+     842
+    ],
+    [
+     924,
+     1002
+    ],
+    [
+     1479,
+     1002
+    ],
+    [
+     1479,
+     167
+    ],
+    [
+     1504,
+     167
+    ]
+   ],
+   "valves": [],
+   "dashed": true,
+   "idle": true,
+   "line": "PA-11203-1500",
+   "lineSeg": 2,
+   "lineAt": 0.5
+  },
+  {
+   "from": "",
+   "to": "RE-11201",
+   "medium": "air",
+   "points": [
+    [
+     1479,
+     367
+    ],
+    [
+     1504,
+     367
+    ]
+   ],
+   "valves": [],
+   "dashed": true,
+   "idle": true,
+   "tee": true
+  },
+  {
+   "from": "",
+   "to": "RE-11201",
+   "medium": "air",
+   "points": [
+    [
+     1479,
+     562
+    ],
+    [
+     1504,
+     562
+    ]
+   ],
+   "valves": [],
+   "dashed": true,
+   "idle": true,
+   "tee": true
+  },
+  {
+   "from": "",
+   "to": "RE-11201",
+   "medium": "air",
+   "points": [
+    [
+     1479,
+     767
+    ],
+    [
+     1504,
+     767
+    ]
+   ],
+   "valves": [],
+   "dashed": true,
+   "idle": true,
+   "tee": true
+  }
+ ],
+ "status": "ready",
+ "hybrid": true,
+ "jumps": true
+}

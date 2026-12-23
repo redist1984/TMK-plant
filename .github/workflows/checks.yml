@@ -33,3 +33,140 @@ jobs:
 
       - name: Проверки целостности
         run: node tools/ci-check.js
+
+      # Модель двойника обязана воспроизводить проектный баланс: если разойдётся,
+      # значит в расчётах ошибка, и на таких цифрах строить прогноз нельзя.
+      - name: Сверка модели с проектным балансом
+        run: node twin/selftest.js
+
+      # Логика блокировок: условия, связки or/and/2oo3, латчи, BYPASS.
+      - name: Проверка вычислителя блокировок
+        run: node twin/interlocks.selftest.js
+
+      # Тепловой блок: пар и питательная вода должны совпасть с листом 2.
+      - name: Проверка теплового блока
+        run: node twin/heat.selftest.js
+
+      # Температуры газа из теплового расчёта должны сходиться с проектом.
+      - name: Проверка температур газа
+        run: node twin/temps.selftest.js
+
+      # Плавление серы и уровни: тепло, пар, зольность, динамика ёмкости.
+      - name: Проверка плавления и уровней
+        run: node twin/melt.selftest.js
+
+      # Нормы технологического режима (регламент, табл. 8.1): модель в норме или расхождение объяснено.
+      - name: Сверка с регламентом
+        run: node twin/reglament.selftest.js
+
+      # Уровни по аппаратам: уставки из DCS, ручная установка, покрытие блокировок.
+      - name: Проверка уровней аппаратов
+        run: node twin/vessels.selftest.js
+
+      # Тревоги: появление, квитирование, снятие.
+      - name: Проверка тревог
+        run: node twin/alarms.selftest.js
+
+      # Водоподготовка, циркуляция и выработка электроэнергии.
+      - name: Проверка воды и генерации
+        run: node twin/water.selftest.js
+
+      # Движок времени: шаг, ускорение, история, таймеры, тревоги.
+      - name: Проверка движка времени
+        run: node twin/engine.selftest.js
+
+      # Проигрывание последствий: сценарии и выводы.
+      - name: Проверка сценариев
+        run: node twin/scenario.selftest.js
+
+      # Тепловой и материальный баланс аппаратов.
+      - name: Проверка теплового баланса
+        run: node twin/thermal.selftest.js
+
+      # Гидравлика: клапан → расход → давление.
+      - name: Проверка гидравлики
+        run: node twin/physics.selftest.js
+
+      # ПИД-регуляторы контуров.
+      - name: Проверка ПИД-контуров
+        run: node twin/pid.selftest.js
+
+      # Аварийные уставки и блокировки.
+      - name: Проверка уставок и блокировок
+        run: node twin/limits.selftest.js
+
+      # Обогрев трубопроводов серы паром 0,5 МПа и вязкость.
+      - name: Проверка обогрева серы
+        run: node twin/tracing.selftest.js
+
+      # Установившийся режим без тревог на любой скорости времени щита.
+      - name: Проверка установившегося режима
+        run: node twin/steady.selftest.js
+
+      # Журнал событий и квитирование.
+      - name: Проверка журнала событий
+        run: node twin/journal.selftest.js
+
+      # Электрика механизмов: мощность, ток, обратный сигнал.
+      - name: Проверка электрики механизмов
+        run: node twin/motors.selftest.js
+      - run: node twin/process.selftest.js
+
+      - name: Склад серы VE-12201
+        run: node twin/feed.selftest.js
+
+      - name: Граф процесса
+        run: node twin/graph.selftest.js
+
+      - name: Динамика линии 112-113
+        run: node twin/plant.selftest.js
+
+      - name: Тепловая сеть котла, теплообменников и экономайзеров
+        run: node twin/heatnet.selftest.js
+
+      - name: Живые значения «Процесса»
+        run: node process/live.selftest.js
+
+      # Приборы DCS 112/113 на «Схемах»: тег → поток PFD, значения из модели линии
+      - name: Привязка приборов к потокам PFD
+        run: node twin/points.selftest.js
+      - name: Сигналы блокировок и уровень барабана
+        run: node twin/ilk-signals.selftest.js
+      - name: Бассейны воды 131, 133, 134 (баланс и подпитка)
+        run: node twin/basins.selftest.js
+      - name: Компрессорная 136 (баланс воздуха, ресиверы)
+        run: node twin/air.selftest.js
+      - name: Пусковой котёл 135 (растопка, уровень, защиты)
+        run: node twin/startboiler.selftest.js
+      - name: Учебные аварии (порядок срабатывания)
+        run: node twin/drills.selftest.js
+      - name: Тепловой запас печи, катализатора и котла, порог зажигания
+        run: node twin/warm.selftest.js
+      - name: Отказы оборудования
+        run: node twin/faults.selftest.js
+      - name: Пуск и останов завода (порядок и темп регламента)
+        run: node twin/startup.selftest.js
+      - name: Ручной ввод (роль прибора, цепочка до пара)
+        run: node twin/manual.selftest.js
+      - name: Допущения вместо «нет данных» (основание, уставки, отклик)
+        run: node twin/assume.selftest.js
+      - name: Источники чисел у приборов
+        run: node twin/origins.selftest.js
+      - name: Модель 112 на «Схемах» (сжигание, конверсия)
+        run: node twin/combustion.selftest.js
+      - name: Модель 113 на «Схемах» (сушка, абсорбция)
+        run: node twin/absorption.selftest.js
+      - name: Связь отделений (конвейеры → печь → склады, турбина)
+        run: node twin/chain.selftest.js
+      - name: Константы двойника против первоисточников (NIST, регламент, PFD)
+        run: node twin/sources.selftest.js
+      - name: Щит DCS на «Схемах» (экраны тренажёра)
+        run: node scheme/shield.selftest.js
+      - name: Всплывающие окна «Схем» (DCS, регламент, блокировки, тренд)
+        run: node scheme/popup.selftest.js
+      - name: Вид «Ход процесса» на «Схемах»
+        run: node scheme/process-map.selftest.js
+      - name: Узбекский словарь «Схем»
+        run: node scheme/uz.selftest.js
+      - name: Блокировки проекта на щите DCS (срабатывают по модели)
+        run: node scheme/shield-ilk.selftest.js
