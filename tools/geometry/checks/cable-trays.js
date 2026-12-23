@@ -2,7 +2,7 @@
 
 // Кабельные лотки слоя «Кабели»: лоток не должен проходить сквозь трубу или аппарат.
 // Ось лотка берётся из cables.js; труба — по оси и радиусу, аппарат — луч вдоль лотка,
-// который входит в тело аппарата и выходит из него.
+// который входит в тело аппарата и выходит из него; балка и колонна эстакады — лучи по оси, бортам, дну и верху.
 module.exports = {
   name: 'cable-trays',
   title: 'Кабельные лотки сквозь трубы и оборудование',
@@ -23,6 +23,9 @@ module.exports = {
       const p = T.ptsOf(fo);
       for (let i = 1; i < p.length; i++) pipes.push({ a: p[i - 1], b: p[i], r: T.rOf(fo), n: fo.f.code || fo.f.s });
     });
+    // стойки и балки эстакад (RACKS) — материал бетона эстакады, своей позиции у них нет
+    const rack = [];
+    T.scene.traverse((o) => { if (o.isMesh && o.material && o.material.color && o.material.color.getHexString() === '85837d') rack.push(o); });
     const seen = [];
     Object.keys(T.byTag).forEach((tag) => T.byTag[tag].forEach((o) => o.traverse((m) => {
       if (m.isMesh && m.geometry && !(m.userData && m.userData.flow)) seen.push({ m, tag });
@@ -35,11 +38,23 @@ module.exports = {
         if (len < 0.05) continue;
         dir.divideScalar(len);
         pipes.forEach((q) => {
+          // трасса в земле идёт в этих же трубах 0,4 кВ (LV_NET в pipes-net.js)
+          if (/в земле/.test(sheet) && /^Кабели 0,4 кВ/.test(q.n)) return;
           const r = segDist(a, b, q.a, q.b);
           if (r.d > q.r + w) return;
           const dv = Math.abs(r.v.y), dh = Math.hypot(r.v.x, r.v.z), vert = Math.abs(dir.y) > 0.9;
           const hit = vert ? r.d < q.r + h / 2 : dv < q.r + h / 2 - 0.01 && dh < q.r + w / 2 - 0.01;
           if (hit) out[`${sheet}|труба ${q.n}|${r.p.toArray().map((v) => v.toFixed(1))}`] = 1;
+        });
+        const up = Math.abs(dir.y) > 0.9;
+        // у стояка ширина та же, что у соседнего горизонтального участка
+        const near = up ? pts.slice(1).map((q, j) => T.P(...q).sub(T.P(...pts[j])).normalize()).map((d, j) => [Math.abs(j - i + 1), d]).filter((q) => Math.abs(q[1].y) < 0.9).sort((x, y) => x[0] - y[0])[0] : null;
+        const d0 = up ? (near ? near[1] : new THREE.Vector3(1, 0, 0)) : dir, side = new THREE.Vector3(-d0.z, 0, d0.x).normalize();
+        [[0, 0], [1, 0], [-1, 0], [0, 1], [0, -1]].forEach(([s, v]) => {
+          const o = a.clone().addScaledVector(side, s * (w / 2 - 0.01));
+          if (!up) o.y += v * (h / 2 - 0.01);
+          rc.set(o, dir); rc.far = len;
+          rc.intersectObjects(rack, false).forEach((x) => { out[`${sheet}|эстакада|${x.point.toArray().map((q) => q.toFixed(0))}`] = 1; });
         });
         rc.set(a, dir); rc.far = len;
         rc.intersectObjects(meshes, false).forEach((x) => {
