@@ -32,6 +32,25 @@ module.exports = {
       }
       return false;
     });
+    // конец трубы внутри полого патрубка или фланца: стенка есть с двух противоположных сторон
+    const inRing = (e, lim) => eq.some(({ o, box }) => {
+      if (box.distanceToPoint(e) > 0.03) return false;
+      const P = o.geometry.attributes.position;
+      const I = o.geometry.index;
+      const n = I ? I.count : P.count;
+      const at = (v, k) => v.fromBufferAttribute(P, I ? I.getX(k) : k).applyMatrix4(o.matrixWorld);
+      const dirs = [];
+      for (let i = 0; i < n; i += 3) {
+        at(tri.a, i); at(tri.b, i + 1); at(tri.c, i + 2);
+        tri.closestPointToPoint(e, q).sub(e);
+        const l = q.length();
+        if (l > lim || l < 1e-6) continue;
+        const v = q.clone().divideScalar(l);
+        if (dirs.some((d) => d.dot(v) < -0.9)) return true;
+        if (dirs.length < 200) dirs.push(v);
+      }
+      return false;
+    });
     const pipes = T.flowObjs.filter((o) => o.s !== 'solid').map((o) => {
       const pts = T.ptsOf(o);
       const r = T.rOf(o);
@@ -46,7 +65,7 @@ module.exports = {
         const b = k ? p.pts[p.pts.length - 2] : p.pts[1];
         const tee = pipes.some((g) => g !== p && g.box.containsPoint(e)
           && g.pts.some((v, i) => i && seg.set(g.pts[i - 1], v).closestPointToPoint(e, true, q).distanceTo(e) < g.r + 0.03));
-        if (tee || nearEq(e, Math.max(0.03, p.r * 0.5))) continue;
+        if (tee || nearEq(e, Math.max(0.03, p.r * 0.5)) || inRing(e, p.r * 1.1)) continue;
         // конец внутри аппарата: последний участок проходит через его поверхность
         const d = b.clone().sub(e);
         rc.set(e, d.clone().normalize());
