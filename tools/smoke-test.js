@@ -64,6 +64,7 @@ const TABS = [
   { name: 'interlocks', iframe: 'f-ilk', expr: "document.querySelectorAll('.card').length", min: 20, what: 'карточек блокировок' },
   { name: 'analyses', iframe: 'f-anl', expr: "document.querySelectorAll('li, tr').length", min: 15, what: 'точек анализов' },
   { name: 'kip', iframe: 'f-kip', expr: "document.querySelectorAll('li, tr').length", min: 100, what: 'строк КИП' },
+  { name: 'montage', iframe: 'f-montage', expr: "document.querySelectorAll('#sum tbody tr').length", min: 16, what: 'строк сводки монтажа' },
   { name: 'docs', iframe: 'f-docs', expr: "document.querySelectorAll('a[href^=\"docs_pdf/\"]').length", min: 100, what: 'ссылок на PDF' },
   { name: 'scheme', iframe: 'f-scheme', expr: "document.querySelectorAll('#svg *').length", min: 100, what: 'элементов схемы' },
   { name: 'process', iframe: 'f-process', expr: "document.querySelectorAll('.chain .step').length", min: 5, what: 'шагов цепочки «Процесс»' },
