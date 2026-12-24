@@ -41,10 +41,10 @@ const OUT = path.resolve(arg('--out', P('dist-offline')));
 const NAME = arg('--name', 'TMK-plant-offline.html');
 const WITH_PDF = flag('--with-pdf');
 
-const PAGES = ['model', 'flow', 'pfd', 'interlocks', 'analyses', 'kip', 'docs', 'process', 'scheme', 'twin', 'settings', 'help'];
+const PAGES = ['model', 'flow', 'pfd', 'interlocks', 'analyses', 'kip', 'montage', 'docs', 'process', 'scheme', 'twin', 'settings', 'help'];
 const IDS = {
   model: 'f-model', flow: 'f-flow', pfd: 'f-pfd', interlocks: 'f-ilk', analyses: 'f-anl',
-  kip: 'f-kip', docs: 'f-docs', process: 'f-process', scheme: 'f-scheme', twin: 'f-twin', settings: 'f-settings', help: 'f-help',
+  kip: 'f-kip', montage: 'f-montage', docs: 'f-docs', process: 'f-process', scheme: 'f-scheme', twin: 'f-twin', settings: 'f-settings', help: 'f-help',
 };
 
 // --- шрифты -> data URI ------------------------------------------------
