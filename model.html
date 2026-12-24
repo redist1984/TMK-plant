@@ -272,6 +272,12 @@ body.fs-mode.fs-panel-open .stage:has(aside.detail:not(.closed)) .cbltbl{right:6
 .suside .sc b{display:block;color:#B86E00;font-size:12.5px;margin-bottom:2px}
 @media (max-width:760px){.suside .sc{padding:5px 8px;font-size:11px}.suside .sc b{font-size:11.5px}}
 @media (max-width:760px){.suinfo{width:min(250px,calc(100% - 84px));padding:7px 9px;font-size:11.5px}.suinfo .si-nm{font-size:13px}body.fs-mode .suinfo{width:min(250px,calc(100% - 80px))}}
+/* панели «Монтаж» и «Фильтр КИП» не ложатся под ☰, меню, поиск и карточку объекта (замечание владельца 24.12.2026) */
+body.fs-mode .suinfo.kflt{right:64px}
+body.fs-mode.fs-panel-open .suinfo.kflt{right:274px}
+.stage:has(aside.detail:not(.closed)) .suinfo.kflt{display:none}
+@media (max-width:960px){body.fs-mode.fs-panel-open .suinfo.kflt{display:none}}
+@media (max-width:760px){.suinfo.kflt{top:58px}body.fs-mode .suinfo.kflt{top:64px;right:12px}body.fs-mode .gsearch{width:min(340px,calc(100% - 80px))}}
 .su-ev i{flex:none;width:8px;height:8px;border-radius:50%;border:1.5px solid var(--ink3)}
 .su-list li[data-s="1"]>button .su-n{background:#E3A008;color:#1b1300}
 .su-list li[data-s="2"]>button .su-n{background:var(--accent);color:var(--panel)}
