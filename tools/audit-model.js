@@ -79,7 +79,7 @@ for (const r of DATA.reg) for (const t of r.t || []) regTags.add(t);
 // «Есть ли аппарат в 3D» определяется не полем m в DATA.eq, а тем, попал ли тег
 // в массив геометрии: модель при построении регистрирует объекты через reg() и
 // показывает «не показан в 3D» только если byTag[tag] пуст. Поэтому ищем
-// определения вида {t:'DM-01', k:"ptank", ...} во всём файле вне блока DATA.
+// определения вида {t:'TK-13201', k:"ptank", ...} во всём файле вне блока DATA.
 const dataSpan = html.slice(html.indexOf('const DATA = '), html.indexOf('const IMGS = '));
 const outsideData = html.replace(dataSpan, '');
 const inScene = new Set();

@@ -80,10 +80,12 @@ td{padding:7px 10px;border-top:1px solid var(--line);vertical-align:top}
 <script src="lang.js"></script>
 <script src="theme.js"></script>
 <script src="montage-data.js"></script>
+<script src="montage-source.js"></script>
+<script src="montage-parse.js"></script>
 <script src="montage.js"></script>
 <script>
 (function(){
-const M=window.MONTAGE,D=M.D,app=document.getElementById('app'),sc=document.getElementById('sc');
+const M=window.MONTAGE,live=M.live,app=document.getElementById('app'),sc=document.getElementById('sc');
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let lang='ru',dep='',tab='eq',st='',q='';
 const li=()=>lang==='uz'?1:0;
@@ -94,38 +96,48 @@ const DEPS={'100':['Общезаводская часть и эстакада 11
   '135':['Пусковой котёл','Ishga tushirish qozoni'],'136':['Компрессорная станция','Kompressor stansiyasi']};
 const DISC=[['Оборудование','Uskunalar'],['Трубопроводы','Quvurlar'],['Электрика','Elektr'],['КИПиА','KIPiA'],['Футеровка','Futerovka'],['ВКиПТ','Suv, kanalizatsiya, yong‘in'],['ОВК','Isitish, ventilyatsiya'],['АКЗ','Korroziyadan himoya']];
 const T={ru:{h:'Ход монтажа',src:d=>`Данные таблицы «Статус монтажа и график» на ${d}. Нажмите на отделение: откроются его работы, оборудование, линии и кабели.`,
+    upd:'Обновить',busy:'Читаю таблицу…',auto:'Обновляется само раз в 10 минут.',err:'Таблица сейчас не читается, показаны последние данные.',conn:'Подключить таблицу',ph:'Ссылка на Google-таблицу',save:'Подключить',off:'Отключить таблицу',
+    hint:'Вставьте ссылку на таблицу «Статус монтажа и график». Она сохранится только на этом устройстве, данные будут обновляться сами.',bad:'Это не ссылка на Google-таблицу. Скопируйте её через «Настройки доступа».',
     dep:'Отделение',all:'Весь завод',tot:'Готовность',back:'← Все отделения',works:'Работы',eq:'Оборудование',pipe:'Трубопроводы',cab:'Кабели',any:'Все статусы',find:'Поиск: позиция, линия, кабель',
     n:(a,b)=>`Показано ${a} из ${b}. Нажмите на строку, чтобы открыть её на 3D-модели.`,none:'Ничего не найдено. Измените поиск или статус.',nodata:'По этому отделению таких позиций в отчёте нет.',
     H:{eq:['Позиция','Название','Кол-во','Готовность','Статус'],pipe:['Линия','Среда','Аппарат / группа','Ø, мм','Длина, м','Готовность','Статус'],cab:['Кабель','Сеть','Откуда','Куда','Марка и сечение','Длина, м','Готовность','Статус']},
     e:'0,4 / 10 кВ',k:'КИП',pct:'Проценты — как в отчёте: в них входят и испытания, поэтому смонтированная линия — это 60 %, проложенный кабель — 50 %.'},
   uz:{h:'Montaj jarayoni',src:d=>`«Montaj holati va jadvali» jadvali ma’lumotlari, ${d}. Bo‘limni bosing: uning ishlari, uskunalari, liniyalari va kabellari ochiladi.`,
+    upd:'Yangilash',busy:'Jadval o‘qilmoqda…',auto:'Har 10 daqiqada o‘zi yangilanadi.',err:'Jadval hozir o‘qilmayapti, oxirgi ma’lumotlar ko‘rsatilgan.',conn:'Jadvalni ulash',ph:'Google-jadval havolasi',save:'Ulash',off:'Jadvalni uzish',
+    hint:'«Montaj holati va jadvali» jadvaliga havolani qo‘ying. U faqat shu qurilmada saqlanadi, ma’lumotlar o‘zi yangilanadi.',bad:'Bu Google-jadval havolasi emas. Uni ruxsat sozlamalari orqali nusxalang.',
     dep:'Bo‘lim',all:'Butun zavod',tot:'Tayyorlik',back:'← Barcha bo‘limlar',works:'Ishlar',eq:'Uskunalar',pipe:'Quvurlar',cab:'Kabellar',any:'Barcha holatlar',find:'Qidiruv: pozitsiya, liniya, kabel',
     n:(a,b)=>`${b} tadan ${a} tasi ko‘rsatilgan. 3D-modelda ochish uchun qatorni bosing.`,none:'Hech narsa topilmadi. Qidiruv yoki holatni o‘zgartiring.',nodata:'Hisobotda bu bo‘lim bo‘yicha bunday pozitsiyalar yo‘q.',
     H:{eq:['Pozitsiya','Nomi','Soni','Tayyorlik','Holati'],pipe:['Liniya','Muhit','Apparat / guruh','Ø, mm','Uzunlik, m','Tayyorlik','Holati'],cab:['Kabel','Tarmoq','Qayerdan','Qayerga','Marka va kesim','Uzunlik, m','Tayyorlik','Holati']},
     e:'0,4 / 10 kV',k:'KIPiA',pct:'Foizlar hisobotdagidek: ularga sinovlar ham kiradi, shuning uchun montaj qilingan liniya 60 %, yotqizilgan kabel 50 %.'}};
+let D=M.D,link=false,bad=false;
 const L=()=>T[lang],nf=(v,d)=>v==null?'':v.toLocaleString('ru-RU',{maximumFractionDigits:d==null?1:d});
 const bar=v=>v==null?'<span class="p no">—</span>':`<span class="p">${nf(v)} %<i><b style="width:${Math.max(0,Math.min(100,v))}%"></b></i></span>`;
-const SRC={eq:[D.eq,M.stEq],pipe:[D.pipe,M.stPipe],cab:[D.cab,M.stCab]};
-const rowsOf=k=>SRC[k][0].filter(r=>M.home(r[0])===dep);
+const ST={eq:M.stEq,pipe:M.stPipe,cab:M.stCab};
+const rowsOf=k=>D[k].filter(r=>M.home(r[0])===dep);
 const stCell=(s,date,word)=>`<td class="st"><span class="dot" style="background:${M.STATE[s].c}"></span>${esc(M.STATE[s].n[li()])}${date||word?`<small>${esc([word,date].filter(Boolean).join(' · '))}</small>`:''}</td>`;
 const cells={
   eq:r=>`<td class="k">${esc(r[1])}</td><td>${esc(r[2])}${r[6]?`<small class="nt">${esc(r[6])}</small>`:''}</td><td>${esc(r[3])}</td><td>${bar(r[4])}</td>${stCell(M.stEq(r))}`,
   pipe:r=>`<td class="k">${esc(r[2])}</td><td>${esc(r[3])}</td><td>${esc(r[1])}</td><td class="n">${nf(r[4])}</td><td class="n">${nf(r[5])}</td><td>${bar(r[8])}</td>${stCell(M.stPipe(r),r[7],/изготовлено/i.test(r[6])?r[6]:'')}`,
   cab:r=>`<td class="k">${esc(r[2])}</td><td>${L()[r[1]]}</td><td>${esc(r[3])}</td><td>${esc(r[4])}</td><td>${esc([r[5],r[6]].filter(Boolean).join(' '))}</td><td class="n">${nf(r[7])}</td><td>${bar(r[10])}</td>${stCell(M.stCab(r),r[9])}`};
 const NUM={eq:[],pipe:[3,4],cab:[5]};
+// Строка обновления: кнопка, состояние, ввод ссылки (в открытом репозитории ссылки на таблицу нет)
+function liveBar(){if(!live.can)return '';const t=L(),has=!!live.id();
+  if(!has&&!link)return `<div class="tools"><button class="btn" type="button" data-link>${esc(t.conn)}</button></div>`;
+  if(!has)return `<form class="tools" id="lf"><input id="lnk" type="url" autocomplete="off" placeholder="${esc(t.ph)}" aria-label="${esc(t.ph)}"><button class="btn" type="submit">${esc(t.save)}</button></form><p class="note" role="status">${esc(bad?t.bad:t.hint)}</p>`;
+  return `<div class="tools"><button class="btn" type="button" data-upd${live.state==='busy'?' disabled':''}>${esc(t.upd)}</button><span class="cnt" role="status">${esc(live.state==='busy'?t.busy:live.state==='err'?t.err+(live.err?' ('+live.err+')':''):t.auto)}</span>${live.own()?`<button class="btn" type="button" data-off>${esc(t.off)}</button>`:''}</div>`}
 function overview(){const t=L(),u=li(),tr=(d,c)=>`<tr ${c?'class="all"':`tabindex="0" data-dep="${esc(d.k)}"`}><td>${c?esc(t.all):`<b>${esc(d.k)}</b> <span class="d">${esc((DEPS[d.k]||[''])[u]||'')}</span>`}</td><td>${bar(d.t)}</td>${d.p.map(v=>`<td>${bar(v)}</td>`).join('')}</tr>`;
-  app.innerHTML=`<div class="head"><h1>${esc(t.h)}</h1><span class="big">${nf(D.all.t)} %</span></div><p class="note">${esc(t.src(D.date))}</p>
+  app.innerHTML=`<div class="head"><h1>${esc(t.h)}</h1><span class="big">${nf(D.all.t)} %</span></div><p class="note">${esc(t.src(D.date))}</p><div id="live">${liveBar()}</div>
   <div class="tw"><table id="sum"><thead><tr><th>${esc(t.dep)}</th><th>${esc(t.tot)}</th>${DISC.map(d=>`<th>${esc(d[u])}</th>`).join('')}</tr></thead><tbody>${D.dep.map(d=>tr(d)).join('')}${tr(D.all,1)}</tbody></table></div>`}
 function works(){const u=li(),d=D.dep.find(x=>x.k===dep);
   return DISC.map((n,i)=>{const w=D.work.filter(r=>r[1]===i&&M.home(r[0])===dep);if(!w.length)return '';const many=new Set(w.map(r=>r[0])).size>1;
     return `<section><h3><span>${esc(n[u])}</span><span>${d&&d.p[i]!=null?nf(d.p[i])+' %':'—'}</span></h3>${w.map(r=>`<div><span>${many?`<b>${esc(r[0])}</b> `:''}${esc(r[2].replace(/ — всего по отделению$/,'').replace(/ \(вес по ГТД.*\)$/,''))}${r[4]!=null?`<small>${nf(r[4])} ${esc(r[3])}</small>`:''}</span>${bar(r[5])}</div>`).join('')}</section>`}).join('')}
-function list(){const t=L(),all=rowsOf(tab),f=SRC[tab][1],s=q.trim().toLowerCase(),box=document.getElementById('rows');
+function list(){const t=L(),all=rowsOf(tab),f=ST[tab],s=q.trim().toLowerCase(),box=document.getElementById('rows');
   const R=all.filter(r=>(!st||f(r)===st)&&(!s||r.join(' ').toLowerCase().includes(s)));
   document.getElementById('cnt').textContent=all.length?t.n(R.length,all.length):'';
   box.className='tw '+tab;
-  box.innerHTML=!R.length?`<div class="empty">${esc(all.length?t.none:t.nodata)}</div>`:`<table><thead><tr>${t.H[tab].map((h,i)=>`<th${NUM[tab].includes(i)?' class="n"':''}>${esc(h)}</th>`).join('')}</tr></thead><tbody>${R.map(r=>`<tr tabindex="0" data-go="${SRC[tab][0].indexOf(r)}">${cells[tab](r)}</tr>`).join('')}</tbody></table>`}
+  box.innerHTML=!R.length?`<div class="empty">${esc(all.length?t.none:t.nodata)}</div>`:`<table><thead><tr>${t.H[tab].map((h,i)=>`<th${NUM[tab].includes(i)?' class="n"':''}>${esc(h)}</th>`).join('')}</tr></thead><tbody>${R.map(r=>`<tr tabindex="0" data-go="${D[tab].indexOf(r)}">${cells[tab](r)}</tr>`).join('')}</tbody></table>`}
 function detail(){const t=L(),u=li(),d=D.dep.find(x=>x.k===dep),n=k=>rowsOf(k).length;
-  const f=SRC[tab][1],c={};rowsOf(tab).forEach(r=>{const s=f(r);c[s]=(c[s]||0)+1});
+  const f=ST[tab],c={};rowsOf(tab).forEach(r=>{const s=f(r);c[s]=(c[s]||0)+1});
   app.innerHTML=`<div class="head"><button class="btn" type="button" data-back>${esc(t.back)}</button><select id="dep" aria-label="${esc(t.dep)}">${D.dep.map(x=>`<option value="${esc(x.k)}"${x.k===dep?' selected':''}>${esc(x.k)} · ${esc((DEPS[x.k]||[''])[u]||'')}</option>`).join('')}</select><span class="big">${nf(d.t)} %</span></div>
   <div class="tools" role="group">${['eq','pipe','cab'].map(k=>`<button class="btn" type="button" data-tab="${k}" aria-pressed="${tab===k}">${esc(t[k])} · ${n(k)}</button>`).join('')}
     <select id="st" aria-label="${esc(t.any)}"><option value="">${esc(t.any)}</option>${['done','test','part','none'].filter(s=>c[s]).map(s=>`<option value="${s}"${st===s?' selected':''}>${esc(M.STATE[s].n[u])} · ${c[s]}</option>`).join('')}</select>
@@ -134,13 +146,17 @@ function detail(){const t=L(),u=li(),d=D.dep.find(x=>x.k===dep),n=k=>rowsOf(k).l
   <h2>${esc(t.works)}</h2><div class="works">${works()}</div>`;list()}
 function render(){document.documentElement.lang=lang;dep?detail():overview()}
 function open(d){dep=d;st='';q='';tab=['eq','pipe','cab'].find(k=>rowsOf(k).length)||'eq';render();sc.scrollTop=0}
-function go(i){const r=SRC[tab][0][i],tag=tab==='eq'?r[1]:r[2];
-  try{window.parent.postMessage({__tmkGoto:{to:'model',tag,from:'montage',mnt:tab,net:tab==='cab'?r[1]:'',ctl:tab!=='cab'||r[1]==='k'?0:/Местный щит управления/i.test(r[4])?1:/ввода-вывода/i.test(r[4])?2:0}},'*')}catch(e){}}
+function go(i){const r=D[tab][i],tag=tab==='eq'?r[1]:r[2];
+  try{window.parent.postMessage({__tmkGoto:{to:'model',tag,from:'montage',mnt:tab,name:tab==='eq'?r[2]:'',net:tab==='cab'?r[1]:'',ctl:tab!=='cab'||r[1]==='k'?0:/Местный щит управления/i.test(r[4])?1:/ввода-вывода/i.test(r[4])?2:0}},'*')}catch(e){}}
 app.addEventListener('click',e=>{const b=e.target.closest('button,tr');if(!b)return;const s=b.dataset;
-  if('back' in s){dep='';render();sc.scrollTop=0}else if(s.tab){tab=s.tab;st='';render()}else if(s.dep)open(s.dep);else if(s.go!=null)go(+s.go)});
+  if('back' in s){dep='';render();sc.scrollTop=0}else if('upd' in s)live.refresh();else if('off' in s)live.clearSource();else if('link' in s){link=true;bad=false;render();document.getElementById('lnk').focus()}else if(s.tab){tab=s.tab;st='';render()}else if(s.dep)open(s.dep);else if(s.go!=null)go(+s.go)});
 app.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches('tr')){e.preventDefault();e.target.click()}});
 app.addEventListener('change',e=>{if(e.target.id==='dep')open(e.target.value);if(e.target.id==='st'){st=e.target.value;list()}});
 app.addEventListener('input',e=>{if(e.target.id==='q'){q=e.target.value;list()}});
+app.addEventListener('submit',e=>{if(e.target.id!=='lf')return;e.preventDefault();bad=!live.setSource(document.getElementById('lnk').value);if(bad){render();document.getElementById('lnk').focus()}else link=false});
+// новые данные: таблицы перерисовать на месте, набранный поиск и прокрутку не сбивать
+live.on(ch=>{D=M.D;const box=document.getElementById('live');if(!ch&&dep)return;if(!ch&&box){if(!document.getElementById('lnk')||live.id())box.innerHTML=liveBar();const n=app.querySelector('.note');if(n)n.textContent=L().src(D.date);return}
+  const y=sc.scrollTop,f=document.activeElement&&document.activeElement.id==='q';if(dep&&f)list();else render();sc.scrollTop=y});
 try{window.parent.postMessage({__tmkReady:'montage'},'*')}catch(e){}
 function paint(l){lang=l==='uz'?'uz':'ru';render()}
 TmkLang.initChild(paint);TmkTheme.initChild(function(){});

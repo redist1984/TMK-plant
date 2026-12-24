@@ -1,9 +1,12 @@
-# Публикация браузерной версии на GitHub Pages после каждого слияния в main
+# Публикация браузерной версии на GitHub Pages после каждого слияния в main и раз в час, если изменился отчёт о монтаже
+# (docs/montazh.md). Ссылка на таблицу — секрет репозитория MONTAGE_SHEET; без него сайт берёт montage-data.js из репозитория.
 name: Публикация на GitHub Pages
 
 on:
   push:
     branches: [main]
+  schedule:
+    - cron: '17 * * * *'
   workflow_dispatch:
 
 permissions:
@@ -23,14 +26,34 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Отчёт о монтаже из таблицы
+        id: montage
+        env:
+          MONTAGE_SHEET: ${{ secrets.MONTAGE_SHEET }}
+          TZ: Asia/Tashkent
+        run: |
+          go=true
+          if [ -n "$MONTAGE_SHEET" ] && node tools/build-montage.js "$MONTAGE_SHEET" --no-notes; then
+            # по расписанию публиковать только изменившийся отчёт (и раз в сутки — дату)
+            if [ "$GITHUB_EVENT_NAME" = schedule ] && curl -sf "https://${GITHUB_REPOSITORY_OWNER}.github.io/${GITHUB_REPOSITORY#*/}/montage-data.js" -o /tmp/site.js \
+              && [ "$(grep -v '^ts:' /tmp/site.js)" = "$(grep -v '^ts:' montage-data.js)" ]; then go=false; fi
+          else
+            git checkout -- montage-data.js
+            if [ "$GITHUB_EVENT_NAME" = schedule ]; then go=false; fi
+          fi
+          echo "go=$go" >> "$GITHUB_OUTPUT"
       - name: Подготовка файлов сайта
+        if: steps.montage.outputs.go == 'true'
         run: |
           mkdir -p _site
           rsync -a --exclude '.git' --exclude '.github' --exclude '_site' ./ _site/
           touch _site/.nojekyll
       - uses: actions/configure-pages@v5
+        if: steps.montage.outputs.go == 'true'
       - uses: actions/upload-pages-artifact@v3
+        if: steps.montage.outputs.go == 'true'
         with:
           path: _site
       - id: deployment
+        if: steps.montage.outputs.go == 'true'
         uses: actions/deploy-pages@v4

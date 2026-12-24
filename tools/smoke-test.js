@@ -106,6 +106,7 @@ const TABS = [
     args: ['--use-gl=swiftshader', '--enable-unsafe-swiftshader'],
   });
   const page = await browser.newPage();
+  await page.route(/docs\.google\.com/, (r) => r.abort()); // проверка не зависит от сети и таблицы монтажа
   const errors = [];
   const IGN = /WebGL|shader|GL_INVALID|WebGLProgram|WebGLShader|THREE\.WebGLRenderer/i;
   page.on('pageerror', (e) => {
@@ -115,6 +116,7 @@ const TABS = [
   page.on('console', (m) => {
     if (m.type() !== 'error') return;
     const t = m.text();
+    if (/docs\.google\.com/.test(m.location().url)) return; // таблица монтажа: без сети приложение показывает запасные данные
     if (!IGN.test(t)) errors.push(t.slice(0, 200));
   });
 
@@ -184,7 +186,7 @@ const TABS = [
     const q = doc.getElementById('gq');
     if (!q) return -2;
     const fire = () => q.dispatchEvent(new f.contentWindow.Event('input', { bubbles: true }));
-    q.value = 'DM-11';
+    q.value = 'SM-13205A/B';
     fire();
     const n = doc.querySelectorAll('#gres button').length;
     q.value = '';
@@ -193,8 +195,8 @@ const TABS = [
   });
   const searchOk = found >= 1;
   if (!modelShown) console.log('  – поиск       вкладка модели скрыта (ONLY_TABS), пропуск');
-  else console.log('  ' + (searchOk ? '✔' : '✖') + ' ' + 'поиск'.padEnd(11) + ' результатов по «DM-11»: ' + found + ' (минимум 1)');
-  if (!searchOk) failures.push('поиск по модели не находит DM-11: ' + found);
+  else console.log('  ' + (searchOk ? '✔' : '✖') + ' ' + 'поиск'.padEnd(11) + ' результатов по «SM-13205A/B»: ' + found + ' (минимум 1)');
+  if (!searchOk) failures.push('поиск по модели не находит SM-13205A/B: ' + found);
 
   await browser.close();
   if (server) server.close();

@@ -23,7 +23,7 @@
 | Блокировки | `interlocks.html` | 42 блокировки по 10 листам логических схем |
 | Анализы | `analyses.html` | 25 точек аналитического контроля по регламенту п. 9.3 |
 | КИП | `kip.html` | 384 прибора |
-| Монтаж | `montage.html` | готовность по отделениям, статусы оборудования, линий и кабелей; кнопка «Монтаж» красит по ним 3D-модель ([docs/montazh.md](docs/montazh.md)) |
+| Монтаж | `montage.html` | готовность по отделениям, обновляется из Google-таблицы, статусы оборудования, линий и кабелей; кнопка «Монтаж» красит по ним 3D-модель ([docs/montazh.md](docs/montazh.md)) |
 | Документы | `docs.html` | 151 PDF (планы, паспорта, ГА, ППР) |
 | Настройки | `settings.html` | язык, тема, производительность |
 | Помощь | `help.html` | справка по приложению |
@@ -45,7 +45,7 @@ docs.html             индекс PDF: путь -> заголовок (RU/UZ)
 analyses-data.js      данные: приборы, анализы и т. п.
 interlocks-data.js
 kip-data.js
-montage.html          + montage-data.js (данные отчёта, генерирует tools/build-montage.py), montage.js (правила статусов)
+montage.html          + montage-data.js (запасные данные, генерирует tools/build-montage.js), montage-source.js (номер таблицы, здесь пустой), montage-parse.js (чтение таблицы), montage.js (обновление и правила статусов)
 eq-uz.js              переводы описаний оборудования на узбекский
 lang.js  theme.js     язык и тема; родитель рассылает их в iframe-ы
 service-worker.js     precache + network-first (кэш только для офлайна)
