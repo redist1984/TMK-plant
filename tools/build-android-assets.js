@@ -72,6 +72,9 @@ function main() {
     fs.copyFileSync(P(name), path.join(DEST, name));
     count++;
   }
+  // APK раздают: номера таблицы монтажа в нём быть не должно, в сеть он не ходит
+  const src = path.join(DEST, 'montage-source.js');
+  fs.writeFileSync(src, fs.readFileSync(src, 'utf8').replace(/id:'[^']*'/, "id:''"));
 
   for (const d of DIRS) {
     const dst = path.join(DEST, d);

@@ -866,7 +866,7 @@
   {
    "medium": "water",
    "from": "PP-13102A/B",
-   "to": "DM-01",
+   "to": "TK-13201",
    "dashed": false,
    "label": "техвода на ХВО"
   },
@@ -893,77 +893,77 @@
   },
   {
    "medium": "water",
-   "from": "DM-01",
-   "to": "DM-02",
+   "from": "TK-13201",
+   "to": "PP-13201A/B/C",
    "dashed": false,
    "label": ""
   },
   {
    "medium": "water",
-   "from": "DM-02",
-   "to": "DM-03",
+   "from": "PP-13201A/B/C",
+   "to": "SM-13201A-D",
    "dashed": false,
    "label": ""
   },
   {
    "medium": "water",
-   "from": "DM-03",
-   "to": "DM-05",
+   "from": "SM-13201A-D",
+   "to": "SM-13203A/B",
    "dashed": false,
    "label": ""
   },
   {
    "medium": "water",
-   "from": "DM-05",
-   "to": "DM-06",
+   "from": "SM-13203A/B",
+   "to": "TK-13202",
    "dashed": false,
    "label": ""
   },
   {
    "medium": "water",
-   "from": "DM-06",
-   "to": "DM-07",
+   "from": "TK-13202",
+   "to": "PP-13203A/B/C",
    "dashed": false,
    "label": ""
   },
   {
    "medium": "water",
-   "from": "DM-07",
-   "to": "DM-11",
+   "from": "PP-13203A/B/C",
+   "to": "SM-13205A/B",
    "dashed": false,
    "label": ""
   },
   {
    "medium": "water",
-   "from": "DM-11",
-   "to": "DM-13",
+   "from": "SM-13205A/B",
+   "to": "SM-13206A/B",
    "dashed": false,
    "label": ""
   },
   {
    "medium": "water",
-   "from": "DM-13",
-   "to": "DM-38",
+   "from": "SM-13206A/B",
+   "to": "TK-13203",
    "dashed": false,
    "label": ""
   },
   {
    "medium": "water",
-   "from": "DM-38",
-   "to": "DM-14",
+   "from": "TK-13203",
+   "to": "PP-13206A/B/C",
    "dashed": false,
    "label": ""
   },
   {
    "medium": "water",
-   "from": "DM-14",
-   "to": "DM-15",
+   "from": "PP-13206A/B/C",
+   "to": "SM-13207A/B/C",
    "dashed": false,
    "label": ""
   },
   {
    "medium": "water",
-   "from": "DM-15",
+   "from": "SM-13207A/B/C",
    "to": "TK-13205",
    "dashed": false,
    "label": ""
@@ -977,7 +977,7 @@
   },
   {
    "medium": "water",
-   "from": "DM-18",
+   "from": "SM-13211/13212",
    "to": "TK-13205",
    "dashed": false,
    "label": ""

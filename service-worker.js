@@ -1,4 +1,4 @@
-const CACHE = 'tmk-plant-v150';
+const CACHE = 'tmk-plant-v151';
 const ASSETS = [
   "twin.html",
   "twin/model.js",
@@ -168,6 +168,8 @@ const ASSETS = [
   "montage.html",
   "montage.js",
   "montage-data.js",
+  "montage-source.js",
+  "montage-parse.js",
   "analyses-data.js",
   "anl-card.js",
   "cables.js",
@@ -221,9 +223,9 @@ const ASSETS = [
   "sec_img/demin_3.jpg",
   "sec_img/eq_BO-11301_1.jpg",
   "sec_img/eq_CO-13601AB_1.jpg",
-  "sec_img/eq_DM-11_1.jpg",
-  "sec_img/eq_DM-13_1.jpg",
-  "sec_img/eq_DM-15_1.jpg",
+  "sec_img/eq_SM-13205AB_1.jpg",
+  "sec_img/eq_SM-13206AB_1.jpg",
+  "sec_img/eq_SM-13207ABC_1.jpg",
   "sec_img/eq_EX-11201_1.jpg",
   "sec_img/eq_EX-11201_2.jpg",
   "sec_img/eq_EX-11203_1.jpg",

@@ -290,7 +290,7 @@ window.addEventListener('message', e=>{
     showTab(g.to);
     const msg = {tag:g.tag}; if(g.stream!==undefined) msg.stream = g.stream;
     if(g.kip) msg.kip = 1; if(g.anl!==undefined) msg.anl = g.anl; if(g.anlAll) msg.anlAll = 1; if(g.dept) msg.dept = g.dept;
-    if(g.mnt){ msg.mnt = g.mnt; msg.net = g.net; msg.ctl = g.ctl; }
+    if(g.mnt){ msg.mnt = g.mnt; msg.net = g.net; msg.ctl = g.ctl; msg.name = g.name; }
     if(tabReady[g.to]) setTimeout(()=>sendFocus(g.to, msg), 60); else tabPending[g.to] = msg;
   }
 });

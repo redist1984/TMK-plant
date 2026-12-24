@@ -58,7 +58,8 @@ const FONT_STYLE = (() => {
 
 function inlineScripts(html) {
   return html.replace(/<script src="([^":]+\.js)"><\/script>/g, (_, src) => {
-    const js = read(src);
+    // файл раздают: номера таблицы монтажа в нём быть не должно, в сеть он не ходит
+    const js = src === 'montage-source.js' ? read(src).replace(/id:'[^']*'/, "id:''") : read(src);
     if (js.toLowerCase().includes('</script')) throw new Error('</script внутри ' + src);
     return '<script>' + js + '</script>';
   });
