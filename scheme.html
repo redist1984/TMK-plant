@@ -112,7 +112,7 @@
   body.fs-mode .depttabs{position:fixed;left:0;right:0;bottom:0;z-index:58;
     padding:6px 10px calc(env(safe-area-inset-bottom,0px) + 6px);background:color-mix(in srgb,var(--panel) 95%,transparent);
     border-top:1px solid var(--line)}
-  body.fs-mode .zoombar{position:fixed;bottom:62px}
+  body.fs-mode .zoombar{position:fixed;bottom:calc(var(--dtH,50px) + 12px)}
   body.fs-mode .wrap{padding-bottom:50px}
   body.fs-mode .wrap{max-width:none}
   body.fs-mode .stage{border-radius:0;border:0}
@@ -715,6 +715,8 @@ try { if (localStorage.getItem('tmk.scheme.theme') === 'dark') document.document
   <span class="grp"><button type="button" id="pmNow">К настоящему</button></span>
 </div>
 <nav class="depttabs" id="deptNav" aria-label="Отделения"></nav>
+<script>/* высота нижних вкладок (в узком окне — две строки): панель масштаба встаёт над ними */
+if(window.ResizeObserver)new ResizeObserver(function(e){document.documentElement.style.setProperty('--dtH',e[0].target.offsetHeight+'px')}).observe(document.getElementById('deptNav'))</script>
 <div class="wrap">
   <div class="alarmbar" id="alm" hidden></div>
   <div class="shield-grid n1" id="shieldGrid" hidden></div>
