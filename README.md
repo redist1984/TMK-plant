@@ -6,6 +6,8 @@
 
 **Живая версия:** https://redist1984.github.io/TMK-plant/
 
+Закрытый вариант сайта со входом по почте (Cloudflare Access) — [docs/cloudflare.md](docs/cloudflare.md).
+
 Объект — сернокислотный завод ООО «TMK Chemicals», 500 000 т/год, проект 3147.
 Интерфейс двуязычный (RU / UZ), тема светлая/тёмная/системная.
 

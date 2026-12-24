@@ -1,0 +1,13 @@
+// Закрытый сайт завода на Cloudflare Workers (docs/cloudflare.md). Сборка: node cloudflare/build.js → dist/.
+// В мастере Cloudflare: Build command — node cloudflare/build.js, Deploy command — npx wrangler deploy.
+// Переменные задаются только в панели Cloudflare, не здесь: ACCESS_TEAM (команда Access), секрет MONTAGE_SHEET.
+{
+  "name": "tmk-plant",
+  "main": "cloudflare/worker.mjs",
+  "compatibility_date": "2026-11-01",
+  // Worker стоит перед всеми файлами: без входа не отдаётся ничего. Без переадресаций — иначе не работает офлайн-кэш.
+  "assets": { "directory": "./dist", "binding": "ASSETS", "html_handling": "none", "run_worker_first": true },
+  "keep_vars": true,
+  "preview_urls": false,
+  "observability": { "enabled": true }
+}

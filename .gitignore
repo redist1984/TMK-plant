@@ -15,3 +15,5 @@ model_test.html
 .DS_Store
 Thumbs.db
 *.log
+dist/
+.wrangler/
