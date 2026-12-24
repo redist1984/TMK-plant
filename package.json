@@ -13,6 +13,8 @@
     "geometry:baseline": "node tools/geometry/run.js --update-baseline",
     "startup": "node tools/startup-check.js",
     "montage": "node montage.selftest.js",
+    "cloudflare": "node cloudflare/selftest.mjs",
+    "site": "node cloudflare/build.js",
     "audit": "node tools/audit-model.js",
     "flow-labels": "node tools/check-flow-labels.js",
     "twin": "node twin/selftest.js",

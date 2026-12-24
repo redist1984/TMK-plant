@@ -113,6 +113,9 @@ jobs:
       # Электрика механизмов: мощность, ток, обратный сигнал.
       - name: Проверка электрики механизмов
         run: node twin/motors.selftest.js
+      - name: Закрытый сайт (вход через Cloudflare Access)
+        run: node cloudflare/selftest.mjs
+
       - run: node twin/process.selftest.js
 
       - name: Склад серы VE-12201
