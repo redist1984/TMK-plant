@@ -12,6 +12,7 @@
  *   3. docs.html: все ссылки docs_pdf/* существуют, и каждый PDF на диске проиндексирован.
  *   4. Атрибуты src/href во всех .html указывают на существующие файлы.
  *   5. Галереи IMGS в model.html/flow.html ссылаются на существующие sec_img/*.
+ *   6. Кабельные колодцы (LV_WELL в pipes-net.js) не стоят на дорогах (SITE.roads в model.html).
  *
  * Зависимостей нет — только stdlib Node.
  */
@@ -544,7 +545,23 @@ function checkDeptRegistry() {
   if (extra.length) errors.push('[dept] нет файла данных: ' + extra.join(', '));
 }
 
-const checks = ['syntax', 'scope', 'sw', 'precache', 'docs', 'links', 'img', 'ruleset', 'secret', 'android', 'readme', 'scheme', 'dept'];
+// колодец (полуразмер до 0,6 м) не должен заходить на полосу дороги 6 м
+{
+  const w = fs.readFileSync(P('pipes-net.js'), 'utf8').match(/window\.LV_WELL=(\{[^;]*\});/);
+  const r = fs.readFileSync(P('model.html'), 'utf8').match(/"roads": (\{[^}]*\})/);
+  if (!w || !r) fail('wells', 'не найдены LV_WELL или SITE.roads');
+  else {
+    const wells = vm.runInNewContext('(' + w[1] + ')'), roads = JSON.parse(r[1]);
+    for (const [kind, list] of Object.entries(wells)) for (const [x, y] of list) for (const [id, pl] of Object.entries(roads)) for (let i = 1; i < pl.length; i++) {
+      const [ax, ay] = pl[i - 1], [bx, by] = pl[i], dx = bx - ax, dy = by - ay;
+      const t = Math.max(0, Math.min(1, ((x - ax) * dx + (y - ay) * dy) / (dx * dx + dy * dy)));
+      const d = Math.hypot(x - ax - t * dx, y - ay - t * dy), need = kind === 'comm' ? 3.65 : 3.4;
+      if (d < need) fail('wells', `колодец ${kind} [${x}, ${y}] на дороге ${id}: ${d.toFixed(2)} м до оси, нужно ${need}`);
+    }
+  }
+}
+
+const checks = ['wells', 'syntax', 'scope', 'sw', 'precache', 'docs', 'links', 'img', 'ruleset', 'secret', 'android', 'readme', 'scheme', 'dept'];
 const byCheck = Object.fromEntries(checks.map((c) => [c, 0]));
 for (const e of errors) {
   const key = e.slice(1, e.indexOf(']'));
