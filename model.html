@@ -587,7 +587,7 @@ const BLD = [
  {id:'b121',plinth:3.0,noWin:1,noDoor:1,glassy:1,gapX:[5360.28,5370.28],sec:'Hg121',code:'121',name:'Склад серы и подача сырья',nameu:"Oltingugurt ombori va xomashyo uzatish",x:[5337.18,5373.18],y:[2240.6,2315.6],h:16.0,approxH:true,info:'Склад гранулированной серы 75 × 36 м, категория В. Штабель высотой до 7 м, грейферный мостовой кран LR-12101 на отметке 12,0 м, приёмные бункеры VE-12101A/B у восточной стены (план 3147-5Hg121-05).',infou:"Donador oltingugurt ombori 75 × 36 m, V toifasi. Balandligi 7 m gacha bo‘lgan uyum, 12,0 belgisida greyfer ko‘prikli kran LR-12101, sharqiy devor yonida VE-12101A/B qabul bunkerlari (3147-5Hg121-05 rejasi).",
   parts:[{x:[5337.18,5373.18],y:[2240.6,2315.6],roof:'gable',along:'y',eaves:12.5,ridge:13.5,crane:12.0,noBridge:1}]},
  {id:'b111',flights:[[5356.87,2375.3,0,5356.87,2371.4,2.75,1.2],[5355.34,2371.4,2.75,5355.34,2375.2,5.5,1.2],[5334.7,2375.3,0,5334.7,2371.4,2.75,1.2],[5336.27,2371.4,2.75,5336.27,2375.2,5.5,1.2]],lands:[[5354.7,5357.5,2370.2,2371.4,2.75],[5334.1,5336.9,2370.2,2371.4,2.75]],sec:'G111',code:'111',name:'Здание фильтрации жидкой серы',nameu:"Suyuq oltingugurtni filtrlash binosi",x:[5333.98,5357.68],y:[2357.45,2376.95],h:6.7,arch:'UZLS-3147-5J111 Rev.B',
-  parts:[{open:1,x:[5333.98,5357.68],y:[2357.45,2376.95],slabs:[5.5],holes:[[5354.65,5357.5,2371.3,2375.2],[5334.15,5336.95,2371.3,2375.2]],rail:1.2,cx:[0,3.3,9.9,18.3,23.7],cy:[0,4.5,12,19.5]}],
+  parts:[{open:1,x:[5333.98,5357.68],y:[2357.45,2376.95],slabs:[5.5],holes:[[5354.65,5357.5,2371.3,2375.2],[5334.15,5336.95,2371.3,2375.2],[5349.31,5350.57,2363.25,2367.11],[5345.51,5346.77,2363.25,2367.11],[5340.90,5342.16,2363.25,2367.11]],rail:1.2,cx:[0,3.3,9.9,18.3,23.7],cy:[0,4.5,12,19.5]}],
   info:'Открытый ж/б каркас без наружных стен, 23,7 × 19,5 м по осям. На ж/б площадке отм. 5,500 стоят фильтры жидкой серы FR-11101A/B и FR-11102, ограждение до 6,700, стальные площадки обслуживания 6,300. Внизу — зона тяжёлого покрытия с подпорной стенкой 2,5 м, два пандуса 1:8 и две открытые лестницы.',infou:"Tashqi devorlarsiz ochiq t/b karkas, o‘qlar bo‘yicha 23,7 × 19,5 m. 5,500 belgisidagi t/b maydonchada FR-11101A/B va FR-11102 suyuq oltingugurt filtrlari, 6,700 gacha to‘siq, 6,300 po‘lat xizmat ko‘rsatish maydonchalari. Pastda — 2,5 m tayanch devorli og‘ir qoplama zonasi, ikkita 1:8 pandus va ikkita ochiq zina."},
  {id:'b113',sec:'G113',code:'113-1',name:'Вентиляторная (воздуходувка)',nameu:"Ventilyator xonasi (puflagich)",x:[5281.67,5297.07],y:[2317.59,2338.89],h:14.25,arch:'UZLS-3147-5J113 Rev.B',
   parts:[{x:[5281.67,5297.07],y:[2317.59,2338.89],roof:'gable',along:'y',eaves:13.5,ridge:14.25,crane:10.5,noBridge:1},{room:1,x:[5289.17,5297.07],y:[2317.59,2323.9],h:5.2}],
@@ -1044,9 +1044,9 @@ const E = [
  {t:'SM-13401A/B',k:'sandf',X:5311.86,Y:2430.54,d:1.65,gap:1.67,h:2.4,plan:'3147-5S133_134-05/-06/-09'},
  {t:'SM-13401A/B',k:'sandf',X:5309.59,Y:2430.54,d:1.65,gap:1.67,h:2.4,plan:'3147-5S133_134-05/-06/-09'},
  // chemical dosing skids in the dosing room 133.1 (2 tanks + 2 metering pumps each)
- {t:'MZ-13401A',k:'dose',X:5311.8,Y:2410.64,sx:2.5,sz:2.2,td:1.1,th:1.5,plan:'3147-4S133/134-03'},
- {t:'MZ-13401B',k:'dose',X:5311.8,Y:2413.99,sx:2.5,sz:2.2,td:1.1,th:1.5,plan:'3147-4S133/134-03'},
- {t:'MZ-13401C',k:'dose',X:5311.8,Y:2417.32,sx:2.5,sz:2.2,td:1.1,th:1.5,plan:'3147-4S133/134-03'},
+ {t:'MZ-13401A',k:'dose',X:5311.8,Y:2410.64,sx:2.5,sz:2.2,td:1.1,th:2.9,dims:'2,5 × 2,2 м; высота 3,06 м — из модели проектировщика, чертежа поставщика нет',plan:'3147-4S133/134-03'},
+ {t:'MZ-13401B',k:'dose',X:5311.8,Y:2413.99,sx:2.5,sz:2.2,td:1.1,th:2.9,dims:'2,5 × 2,2 м; высота 3,06 м — из модели проектировщика, чертежа поставщика нет',plan:'3147-4S133/134-03'},
+ {t:'MZ-13401C',k:'dose',X:5311.8,Y:2417.32,sx:2.5,sz:2.2,td:1.1,th:2.9,dims:'2,5 × 2,2 м; высота 3,06 м — из модели проектировщика, чертежа поставщика нет',plan:'3147-4S133/134-03'},
  {t:'PP-11307AB',k:'hpump2',X:5306.36,Y:2329.75,L:2.34,W:0.75,H:1.01,plan:'3147-5D112_113_114',vend:'Shanghai Shuyuan UHB-ZK250/600-25'},
  {t:'PP-11308AB',k:'hpump2',X:5310.66,Y:2336.95,L:1.03,W:0.4,H:0.45,plan:'3147-5D112_113_114',vend:'Wolong IH50-32-125'},
  {t:'PP-11309AB',k:'hpump2',X:5306.76,Y:2333.35,L:1.03,W:0.4,H:0.45,plan:'3147-5D112_113_114',vend:'Wolong IH65-50-125'},
@@ -3907,8 +3907,8 @@ function start(){
        g.position.copy(P(o.X,o.Y,0))}
      else if(o.k==='slagbin'){
        // XX-11101A/B/C slag hopper, 3147-5H111-07-01 Rev.1: open top 3800×1200 with an L75 rim, straight part 1000,
-       // tapered part 500 to a 3400×1000 outlet; 6 lug supports (3 per long side at 0/±1150) 500 below the rim, hung on the EL+5.500 deck
-       const top=-.26;
+       // tapered part 500 to a 3400×1000 outlet; 6 lug supports (3 per long side at 0/±1150) 500 below the rim, standing on the EL+5.500 deck
+       const top=.5;   // борт на +6,000, лапы на +5,500, низ +4,500 (3147-5G111-09, -10)
        // открытый верх: четыре стенки и конус без крышек
        [-.59,.59].forEach(z=>B(3.8,1.0,.02,0,top-.5,z,mat));[-1.89,1.89].forEach(x=>B(.02,1.0,1.2,x,top-.5,0,mat));
        const sg=new THREE.CylinderGeometry(Math.SQRT1_2,Math.SQRT1_2,.5,4,1,true);sg.rotateY(Math.PI/4);
@@ -4113,13 +4113,13 @@ function start(){
      g.position.copy(P(o.X,o.Y,0))}
    else if(o.k==='leaf'){
      // Horizontal leaf filter 80 m² WYB-YL-TY80-F (vendor DWG "Исполнительные чертежи фильтра жидкой серы"),
-     // closed state: skid 10.5 m with 5 support pairs on a 0.5 m concrete plinth, sliding shell Ø1700
+     // closed state: 10.5 m rails starting at the head support (axis 2, 3147-5G111-08/-09), 5 support pairs on 0.5 m concrete pads, sliding shell Ø1700
      // (jacket Ø1800, cylinder 3925) closed against the fixed head, hydraulic station 850×800.
      // Built in the vendor frame (x along the skid, fixed head at +x), then turned 180° so the head faces
      // plant −Y as on 3147-5G111-08 / isometrics LS-111141…149 (x_l = −x − 0.4, z_l = −z).
      const ax=1.46, pl=.5, fg=new THREE.Group();fg.rotation.y=Math.PI;fg.position.set(-.4,pl,0);g.add(fg);
-     [-1,1].forEach(sg=>{const b=new THREE.Mesh(new THREE.BoxGeometry(10.5,pl,.65),M.conc);b.position.set(0,pl/2-pl,sg*.7);fg.add(b)});
-     [-.85,.85].forEach(z=>{const b=new THREE.Mesh(new THREE.BoxGeometry(10.5,.25,.2),M.steelDark);b.position.set(0,.55,z);fg.add(b)});
+     [0,2.425,3.905,7.18,8.83].forEach(x0=>[-.85,.85].forEach(z=>{const b=new THREE.Mesh(new THREE.BoxGeometry(.45,pl,.45),M.conc);b.position.set(x0-4.415,-pl/2,z);fg.add(b)}));   // фундаменты под опорами, верх +6,000
+     [-.85,.85].forEach(z=>{const b=new THREE.Mesh(new THREE.BoxGeometry(10.5,.25,.2),M.steelDark);b.position.set(-.71,.55,z);fg.add(b)});
      [0,2.425,3.905,7.18,8.83].forEach(x0=>[-.85,.85].forEach(z=>{const l=new THREE.Mesh(new THREE.BoxGeometry(.25,.45,.25),M.steelDark);l.position.set(x0-4.415,.22,z);fg.add(l)}));
      const sh=cyl(1.8,1.8,3.925,mat,32);sh.rotation.z=Math.PI/2;sh.position.set(1.0675,ax,0);fg.add(sh);
      const dish=new THREE.Mesh(new THREE.SphereGeometry(.9,24,12,0,Math.PI*2,0,Math.PI/2),mat);dish.rotation.z=Math.PI/2;dish.scale.set(1,.5,1);dish.position.set(-.895,ax,0);fg.add(dish);
@@ -4137,7 +4137,7 @@ function start(){
      nz(-5.0,.295,1.35,.07,.4,'x');
      const hs=new THREE.Mesh(new THREE.BoxGeometry(.8,.85,.8),M.steelDark);hs.position.set(4.26,.43,1.47);fg.add(hs);
      // slag receiving hopper under the shell through the EL+5.500 deck into XX-11101 (5G111-09/10)
-     {const cg=new THREE.CylinderGeometry(.5,.36,1.66,4,1);cg.rotateY(Math.PI/4);const ch=new THREE.Mesh(cg,M.steelDark);ch.position.set(1.17,ax-.9-.83+.05,0);fg.add(ch)}
+     {const cg=new THREE.CylinderGeometry(.5,.42,.66,4,1);cg.rotateY(Math.PI/4);const ch=new THREE.Mesh(cg,M.steelDark);ch.position.set(1.17,.28,0);fg.add(ch)}
      g.position.copy(P(o.X,o.Y,0))}
    else if(o.k==='sgun'){
      // Sulfur gun XHQ-1: Ø89 barrel 2500 inside the furnace, 400 mm steam-jacketed head outside
@@ -4369,7 +4369,7 @@ function start(){
      const ff=cyl(.18,.18,.04,M.steelDark,16);ff.rotation.z=Math.PI/2;ff.position.set(-2.22,cy,0);g.add(ff);
      [-1,1].forEach(z=>{const u=cyl(.05,.05,.3,M.steel,10);u.rotation.z=Math.PI/2;u.position.set(-2.03,cy-.42,z*.4);g.add(u)});
      b(3.2,.04,1.1,-.05,PT-.05,0,M.steelDark);                                                             // cake chute edge / tray between piers
-     g.position.copy(P(o.X,o.Y,0))}
+     g.position.copy(P(o.X,o.Y,-.3))}   // тумбы 1,0 м от земли −0,300, рама на +0,700 (3147-5G111-07)
    else if(o.k==='wpur'){
      // Integrated auto water purifier 200 m³/h (SJY-GY-08): steel body 14000 × 4580 × 4250 on a +0,200 base.
      // West part (2800): tube-settler sedimentation with hopper bottom, 6 cells 2025 + 300; east part (1780):
