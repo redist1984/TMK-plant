@@ -723,11 +723,11 @@ const E = [
  {t:'TW-11303',k:'tw113',X:5287.36,Y:2358.04,base:3.4,plan:'3147-5G113-05…08',nso:'3147-5H113-03-01',D:5.868,Ds:6.15,SRb:5.84,SRh:5.84,segs:[[0,10.4,5.868],[10.42,12.42,5.86]],hd:12.436,n1:{b:198,h:2.63,ds:2.176,d:1.62,r:3.9},m1b:18,m3:[270,11.42],n2:{d:1.52,top:13.636},mr:1.67,mb:[45,225],mh:1.2,ts:10.41,pl:[[8.1,3.034,4.234,0,360,{gap:[0,90,270]}],[10.75,3.034,4.18,247.5,292.5,{gap:[270]}],[13.5,1.52,2.93,0,360,{cut:[45,225],cw:15,posts:1,gap:[90,270]}]],br:[[5287.4,2361.734,5287.4,2362.266,8.1,1]],fl:[[5287.4,2360.0,13.5,5287.4,2362.25,15.75]],dims:'корпус Ø5868 (внутр. Ø5598), 8 лап на Ø6150 EL 3,400, днище SR5840 с N4 до EL 2,360, верх N2 EL 17,036; площадки EL 4,2 / 11,5 / 14,15 / 16,9'},
  {t:'SK-11301',k:'chimney',X:5305.96,Y:2337.25,plan:'3147-5G113-05',vend:'Hunan Jisheng SBJS-ZT-01-01-001'},
  {t:'VE-11301',k:'ctank',X:5304.95,Y:2355.75,d:3.0,L:15.0,yc:4.19,pumps:[1.615,-1.605,-6.905],dims:'Ø3000 × L 15000 (16270 по днищам), низ EL 2,400, футеровка кислотоупорным кирпичом',plan:'3147-5G113-05',nso:'3147-5H113-04-01 Rev.1'},
- {t:'EX-11301',k:'acool',dw:.5,da:.5,X:5301.16,Y:2349.05,d:1.1,L:8.4,yc:2.05,plan:'3147-5G113-05',vend:'Lanzhou Xingye HR2508-0'},
- {t:'EX-11302',k:'acool',dw:.45,da:.45,X:5301.16,Y:2368.35,d:0.9,L:8.2,yc:1.95,plan:'3147-5G113-05',vend:'Lanzhou Xingye HR2509-0'},
- {t:'EX-11303',k:'acool',dw:.15,da:.3,X:5301.16,Y:2371.35,d:1,L:7.6,yc:2.00,plan:'3147-5G113-05',vend:'Lanzhou Xingye HR2510-0'},
- {t:'EX-11304',k:'acool',dw:.3,da:.5,ts:4.494,ag:2.7,X:5300.71,Y:2361.85,d:1,L:6.4,yc:2.00,plan:'3147-5G113-05',vend:'Lanzhou Xingye HR2511-0'},
- {t:'EX-11305',k:'acool',dw:.25,da:.2,X:5301.16,Y:2365.35,d:0.9,L:7.8,yc:1.95,plan:'3147-5G113-05',vend:'Lanzhou Xingye HR2512-0'},
+ {t:'EX-11301',k:'acool',dw:.5,da:.5,X:5301.16,Y:2349.05,d:1.1,L:8.4,yc:2.30,sj:[1.02,.4],plan:'3147-5G113-05',vend:'Lanzhou Xingye HR2508-0'},
+ {t:'EX-11302',k:'acool',dw:.45,da:.45,X:5301.16,Y:2368.35,d:0.9,L:8.2,yc:2.20,sj:[1.02,.4],plan:'3147-5G113-05',vend:'Lanzhou Xingye HR2509-0'},
+ {t:'EX-11303',k:'acool',dw:.15,da:.3,X:5301.16,Y:2371.35,d:1,L:7.6,yc:2.25,sj:[.96,.37],kx:-1,hz:.31,plan:'3147-5G113-05',vend:'Lanzhou Xingye HR2510-0'},
+ {t:'EX-11304',k:'acool',dw:.3,da:.5,ts:4.494,ag:2.7,X:5300.71,Y:2361.85,d:1,L:6.4,yc:2.25,sj:[.96,.37],hz:-.5,plan:'3147-5G113-05',vend:'Lanzhou Xingye HR2511-0'},
+ {t:'EX-11305',k:'acool',dw:.25,da:.2,X:5301.16,Y:2365.35,d:0.9,L:7.8,yc:2.20,sj:[1.02,.4],plan:'3147-5G113-05',vend:'Lanzhou Xingye HR2512-0'},
  {t:'PP-11301',k:'vpump',vp:'JHB715-27',sub:3.1,rot:Math.PI/2,dims:'вертикальный погружной JHB715-27: плита 1710 × 1180 × 35, стойка двигателя 685, двигатель 160 кВт-6 (1490), погружение 3100, выход DN300 на юг',X:5306.57,Y:2355.75,y0:6.36,plan:'3147-5G113-05',vend:'Kunming Jiahe JHB715-27 (ГА M-14-30.033-02)'},
  {t:'PP-11302',k:'vpump',vp:'JHB900-27',sub:3.1,rot:-Math.PI/2,dims:'вертикальный погружной JHB900-27: плита 1710 × 1180 × 35, стойка двигателя 685, двигатель 185 кВт-6 (1490), погружение 3100, выход с отводом R914 на юг',X:5303.35,Y:2355.75,y0:6.36,plan:'3147-5G113-05',vend:'Kunming Jiahe JHB900-27 (ГА M-14-30.034-03)'},
  {t:'PP-11303',k:'vpump',dz:0,vp:'JHB715-27',sub:3.1,rot:-Math.PI/2,dims:'вертикальный погружной JHB715-27: плита 1710 × 1180 × 35, стойка двигателя 685, двигатель 160 кВт-6 (1490), погружение 3100, выход DN300 на юг',X:5298.05,Y:2355.75,y0:6.36,plan:'3147-5G113-05',vend:'Kunming Jiahe JHB715-27 (ГА M-14-30.033-02)'},
@@ -3640,30 +3640,29 @@ function start(){
      const yc=o.yc, r=o.d/2;
      if(o.k==='acool'){
        // anodically protected shell-and-tube acid cooler, vendor GA Lanzhou Xingye HR2508…2512 (2025-10-29): shell Ød with
-       // elliptical heads, overall ≈L, tubesheets 5994 apart (4494 for EX-11304) with body flanges and a middle girth flange;
-       // a/d (water) and b/c (acid) on top (ends of the isometrics and the designer's 3D model), vents g/k and h DN80 on top, two anode glands 250 high
-       // 3600 apart (2700), cathode lead on the east head; saddles under both ends on concrete piers, shell bottom EL 1.5.
+       // elliptical heads, overall ≈L, tubesheets 5994 apart (4494 for EX-11304) with body flanges and an expansion joint;
+       // a/d (water) and b/c (acid) on top (ends of the isometrics and the designer's 3D model), drains k, g, h DN80 underneath (to EL 1.650);
+       // two saddles 250 high 3600 apart (2700 for EX-11304) on concrete piers SJ-A1…A5 with top EL 1.500 (3147-5Jg113-06, -12, -13 Rev.D), cathode lead on one head (kx).
        const ts=(o.ts||5.994)/2, ag=(o.ag||3.6)/2, hd=r*.5, Ls=o.L-2*hd;
+       const dr=z=>{const n=cyl(.09,.09,.12,M.steelDark,12);n.position.set(0,yc-r-.04,z);g.add(n);const f=cyl(.2,.2,.02,M.steelDark,14);f.position.set(0,yc-r-.09,z);g.add(f)};   // слив DN80, фланец на EL 1,650
        edges(CZ(o.d,Ls,0,yc));
        [-1,1].forEach(sg=>{const h=new THREE.Mesh(new THREE.SphereGeometry(r,32,16),mat);h.scale.set(1,1,hd/r);h.position.set(0,yc,sg*Ls/2);g.add(h);
          CZ(o.d*1.16,.09,sg*ts,yc,M.steelDark);CZ(o.d*1.12,.06,sg*(ts+.08),yc,M.steelDark);                 // tubesheet + body flanges
          const [zi,zo,yn]=({'EX-11301':[2.55,3.46,2.85,3.05],'EX-11302':[2.595,3.41,2.85],'EX-11303':[2.675,3.26,2.95],'EX-11304':[1.815,2.59,2.95],'EX-11305':[2.715,3.315,2.85]})[o.t];
          nzT(0,sg*zo,o.dw||.3,yc+r-.04,(o.t==='EX-11301'?3.05:yn)-yc-r+.04);nzT(0,sg*zi,o.da||.3,yc+r-.04,yn-yc-r+.04);   // вода (камеры) и кислота (межтрубное) — сверху
-         nzT(r*.55,sg*(ts+.2),.09,yc+r*.8,.2);                                                              // vents g / k
-         const an=new THREE.Mesh(new THREE.BoxGeometry(.3,.25,.3),M.steelDark);an.position.set(0,yc+r+.1,sg*ag);g.add(an);   // anode glands
-         const zs=sg*(Ls/2-.25-(o.dw||.3));B(o.d*.75,.2,.22,0,yc-r-.1,zs);B(o.d*.75+.1,yc-r-.2,.6,0,(yc-r-.2)/2,zs,M.conc);  // saddle + pier
+         dr(sg*zo);                                                                                     // сливы k / g
+         B(o.d*.74,.26+r*.33,.17,0,1.5+(.26+r*.33)/2,sg*ag);B(o.d*.74,.02,.2,0,1.51,sg*ag);B(o.sj[0],1.5,o.sj[1],0,.75,sg*ag,M.conc);   // седло 250 и фундамент, верх +1,500
        });
        CZ(o.d*1.1,.06,0,yc,M.steelDark);                                                                   // middle girth flange
-       {const n=cyl(.1,.1,yc-r-1.75+.05,M.steelDark,12);n.position.set(0,(yc-r+.05+1.75)/2,-.1);g.add(n)}   // слив DN80 снизу, EL +1,750
-       nzT(0,-.3,.09,yc+r-.02,.2);                                                                        // h
-       const cl=cyl(.14,.14,.25,M.steelDark,10);cl.rotation.x=Math.PI/2;cl.position.set(0,yc,-(o.L/2+.05));g.add(cl);   // cathode lead
+       dr(o.hz||-.095);                                                                                      // слив h
+       const cl=cyl(.14,.14,.25,M.steelDark,10);cl.rotation.x=Math.PI/2;cl.position.set(0,yc,-(o.kx||1)*(o.L/2+.05));g.add(cl);   // cathode lead
      }else{
        // VE-11301 combined circulation acid tank, 3147-5H113-04 Rev.1: Ø3000 × 15000 (16270 over 2:1 heads), acid brick
        // lining, bottom EL 2.400; three pump compartments a1–a3 on the top under the pumps PP-11301/02/03 (EL 6.300),
-       // drain outlets b1/b2 underneath, 4 concrete piers (S, S, F, S) at 1480/5280/10280/14080 from the left tangent.
+       // drain outlets b1/b2 underneath, 4 concrete piers SJ-A4/A4a 2630 × 600, top EL 2.400 (3147-5Jg113-13 Rev.D) (S, S, F, S) at 1480/5280/10280/14080 from the left tangent.
        edges(CZ(o.d,o.L,0,yc));
        [1,-1].forEach(sg=>{const hd=new THREE.Mesh(new THREE.SphereGeometry(r,32,16),mat);hd.scale.set(1,1,.42);hd.position.set(0,yc,sg*o.L/2);g.add(hd)});
-       [6.1,2.5,-2.5,-6.07].forEach(x=>{B(o.d*.82,.25,.5,0,yc-r+.05,dz(x));B(o.d*.7,yc-r-.05,.6,0,(yc-r-.05)/2,dz(x),M.conc)});
+       [6.1,2.5,-2.5,-6.07].forEach(x=>{B(2.15,.72,.36,0,2.76,dz(x));B(2.63,2.4,.6,0,1.2,dz(x),M.conc)});
        (o.pumps||[]).forEach(x=>{B(1.7,6.3-(yc+r)+.15,1.6,0,(yc+r-.15+6.3)/2,dz(x),mat);B(1.9,.06,1.8,0,6.33,dz(x))});
        [[6.91,.65],[-3.05,.65]].forEach(([x,d])=>nzT(.3,dz(x),d,yc+r-.1,.3));                           // manholes e1, e2
        [6.9,6.4,5.85,5.35,4.9,4.45,3.0,2.45,1.95,1.45].forEach((x,i)=>nzT(i%2?-.45:.45,dz(x),.16,yc+r*.93,.35));  // nozzles c…o
