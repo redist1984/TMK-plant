@@ -11,7 +11,7 @@ module.exports = {
     const eq = [];
     T.scene.traverse((o) => {
       const u = o.userData;
-      if (u && u.info && u.info.kind === 'eq' && (u.info.o || {}).f !== 'ov') eq.push(o);   // ОВК — внутренний и наружный блоки одной позицией, габарит ложный; проверка — tools/cables/hvac-check.py
+      if (u && u.info && u.info.kind === 'eq' && !['ov', 'ch', 'vw'].includes((u.info.o || {}).f)) eq.push(o);   // ch, vw — лотки и колодцы, у ломаных лотков габарит накрывает полплощадки; ОВК — внутренний и наружный блоки одной позицией, габарит ложный; проверка — tools/cables/hvac-check.py
     });
 
     const parts = [];

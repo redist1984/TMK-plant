@@ -545,7 +545,7 @@ function checkDeptRegistry() {
   if (extra.length) errors.push('[dept] нет файла данных: ' + extra.join(', '));
 }
 
-// колодец (полуразмер до 0,6 м) не должен заходить на полосу дороги 6 м
+// колодец (полуразмер до 0,6 м) не должен заходить на полосу дороги
 {
   const w = fs.readFileSync(P('pipes-net.js'), 'utf8').match(/window\.LV_WELL=(\{[^;]*\});/);
   const r = fs.readFileSync(P('model.html'), 'utf8').match(/"roads": (\{[^}]*\})/);
@@ -555,7 +555,7 @@ function checkDeptRegistry() {
     for (const [kind, list] of Object.entries(wells)) for (const [x, y] of list) for (const [id, pl] of Object.entries(roads)) for (let i = 1; i < pl.length; i++) {
       const [ax, ay] = pl[i - 1], [bx, by] = pl[i], dx = bx - ax, dy = by - ay;
       const t = Math.max(0, Math.min(1, ((x - ax) * dx + (y - ay) * dy) / (dx * dx + dy * dy)));
-      const d = Math.hypot(x - ax - t * dx, y - ay - t * dy), need = kind === 'comm' ? 3.65 : 3.4;
+      const d = Math.hypot(x - ax - t * dx, y - ay - t * dy), need = (kind === 'comm' ? 3.65 : 3.4) - (/^R(8|10|11)$/.test(id) ? 1 : 0); // проезды у 141 — 4 м
       if (d < need) fail('wells', `колодец ${kind} [${x}, ${y}] на дороге ${id}: ${d.toFixed(2)} м до оси, нужно ${need}`);
     }
   }

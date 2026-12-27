@@ -46,7 +46,7 @@ module.exports = {
           tag = t;
         }
         const ends = [fo.f.a, fo.f.b].map((e) => (Array.isArray(e) && typeof e[0] === 'string' ? e[0] : null));
-        if (ok && tag && !ends.includes(tag) && !/^b\d/.test(tag) && !/^EXT-/.test(tag)) {
+        if (ok && tag && !ends.includes(tag) && !/^b\d/.test(tag) && !/^EXT-/.test(tag) && !/^(ПК-|SD1$)/.test(tag)) {   // ПК — колодцы пожарной сети, труба и задвижка внутри
           const k = (fo.f.code || fo.f.s) + '|' + tag;
           (out[k] = out[k] || { n: 0, a: fo.f.a, b: fo.f.b, at: [+pt.x.toFixed(1), +pt.y.toFixed(1), +pt.z.toFixed(1)] }).n++;
         }

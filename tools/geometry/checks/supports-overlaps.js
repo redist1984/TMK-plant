@@ -16,7 +16,7 @@ module.exports = {
     S.traverse((o) => {
       const u = o.userData;
       if (u && u.info && u.tag && !u.info.sub) {
-        if (u.info.kind === 'eq' && (u.info.o || {}).f !== 'ov') eq.push(o);   // ОВК — см. walls-roofs.js
+        if (u.info.kind === 'eq' && !['ov', 'ch', 'vw'].includes((u.info.o || {}).f)) eq.push(o);   // ch, vw — лотки и колодцы, у ломаных лотков габарит накрывает полплощадки; ОВК — см. walls-roofs.js
         if (u.info.kind === 'bldg') bl.push(o);
       }
     });
