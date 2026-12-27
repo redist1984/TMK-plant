@@ -65,6 +65,7 @@ module.exports = {
           || [B.pts[0], B.pts[B.pts.length - 1]].some((e) => onPipe(e, A));
         if (tee) continue;
         if (A.o.f.dashed && B.o.f.dashed && inWell(best.at)) continue;
+        if (A.o.f.dashed && A.name === B.name) continue; // участки одной кабельной цепи лежат в одной траншее
         out.push(`${A.name} ↔ ${B.name}, оси ${best.d.toFixed(2)} м у [${best.at.x.toFixed(1)}, ${best.at.y.toFixed(1)}, ${best.at.z.toFixed(1)}]`);
       }
     }

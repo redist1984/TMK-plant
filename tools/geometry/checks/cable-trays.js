@@ -39,7 +39,7 @@ module.exports = {
         dir.divideScalar(len);
         pipes.forEach((q) => {
           // трасса в земле идёт в этих же трубах 0,4 кВ (LV_NET в pipes-net.js)
-          if (/в земле/.test(sheet) && /^Кабели 0,4 кВ/.test(q.n)) return;
+          if (/в земле/.test(sheet) && /^0,4 кВ/.test(q.n)) return;
           const r = segDist(a, b, q.a, q.b);
           if (r.d > q.r + w) return;
           const dv = Math.abs(r.v.y), dh = Math.hypot(r.v.x, r.v.z), vert = Math.abs(dir.y) > 0.9;

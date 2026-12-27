@@ -52,7 +52,7 @@ module.exports = {
       }
       return false;
     });
-    const pipes = T.flowObjs.filter((o) => !['solid', 'comm', 'pwr'].includes(o.s)).map((o) => {
+    const pipes = T.flowObjs.filter((o) => !['solid', 'comm', 'pwr', 'cctv'].includes(o.s)).map((o) => {
       const pts = T.ptsOf(o);
       const r = T.rOf(o);
       return { o, pts, r, box: new THREE.Box3().setFromPoints(pts).expandByScalar(r + 0.05) };
