@@ -44,6 +44,9 @@ module.exports = {
       return { o, pts, r, box, name: o.f.code || o.s };
     });
     const onPipe = (e, p) => p.pts.some((q, k) => k && segSeg(e, e, p.pts[k - 1], q).d < p.r + TEE);
+    // в камере кабельного колодца нитки защитных труб сходятся — это не пересечение
+    const wells = window.LV_WELL ? [...LV_WELL.comm, ...LV_WELL.pwr] : [];
+    const inWell = (a) => wells.some(([X, Y]) => Math.hypot(a.x - (Y - 2400), a.z + (X - 5300)) < 1);
     const out = [];
     for (let i = 0; i < pipes.length; i++) {
       for (let j = i + 1; j < pipes.length; j++) {
@@ -61,6 +64,7 @@ module.exports = {
         const tee = [A.pts[0], A.pts[A.pts.length - 1]].some((e) => onPipe(e, B))
           || [B.pts[0], B.pts[B.pts.length - 1]].some((e) => onPipe(e, A));
         if (tee) continue;
+        if (A.o.f.dashed && B.o.f.dashed && inWell(best.at)) continue;
         out.push(`${A.name} ↔ ${B.name}, оси ${best.d.toFixed(2)} м у [${best.at.x.toFixed(1)}, ${best.at.y.toFixed(1)}, ${best.at.z.toFixed(1)}]`);
       }
     }
