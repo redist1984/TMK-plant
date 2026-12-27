@@ -304,6 +304,7 @@ body.fs-mode.fs-panel-open .suinfo.kflt{right:274px}
     <button class="btn" id="bHome" type="button">Общий вид</button>
     <button class="btn" id="bBld" type="button" aria-pressed="false">Здания прозрачные</button>
     <button class="btn" id="bWall" type="button" aria-pressed="false" title="Убирает стены, окна и кровли зданий: видно и выбирается всё, что внутри. Каркас, перекрытия и оборудование остаются">Скрыть стены</button>
+    <button class="btn" id="bUnd" type="button" aria-pressed="false">Подземные сети</button>
     <button class="btn" id="bAnim" type="button" aria-pressed="false">Движение потоков</button>
     <button class="btn" id="bKip" type="button" aria-pressed="false" title="Слой КИП: датчики, регулирующие и отсечные клапаны">КИП</button>
     <button class="btn" id="bCbl" type="button" aria-pressed="false" title="Лотки и кабели КИП по трассам: путь от прибора до шкафа">Кабели</button>
@@ -444,6 +445,7 @@ body.fs-mode.fs-panel-open .suinfo.kflt{right:274px}
 <script src="montage-parse.js"></script>
 <script src="montage.js"></script>
 <script src="pipes-net.js"></script>
+<script src="pipe-fittings.js"></script>
 <script src="steel-data.js"></script>
 <script src="dcs-cabs.js"></script>
 <script src="anl-card.js"></script>
@@ -489,7 +491,7 @@ const UI = {
   ru: {
     eyebrow:'Проект 3147 · TMK Chemical LLC · 500 тыс. т/год H₂SO₄',
     h1:'Завод серной кислоты в 3D: оборудование и потоки',
-    allSec:'Все отделения', bHome:'Общий вид', bBld:'Здания прозрачные', bWall:'Скрыть стены', bWallT:'Убирает стены, окна и кровли зданий: видно и выбирается всё, что внутри. Каркас, перекрытия и оборудование остаются',
+    allSec:'Все отделения', bHome:'Общий вид', bBld:'Здания прозрачные', bWall:'Скрыть стены', bUnd:'Подземные сети', bUndT:'Земля перестаёт закрывать то, что под ней: видны подземные трубы, кабели, колодцы и приямки', bWallT:'Убирает стены, окна и кровли зданий: видно и выбирается всё, что внутри. Каркас, перекрытия и оборудование остаются',
     bAnim:'Движение потоков', bLbl:'Подписи',
     bHelpTitle:'Один палец — сдвигает камеру, кнопка ⟳ внизу включает вращение одним пальцем. Два пальца (щипок) — масштаб. Короткое касание аппарата/здания — выделяет и приближает, нажатие с удержанием — открывает карточку с характеристиками и чертежами.',
     tabModel:'Модель', tabCut:'Разрез', loading:'Загружаю 3D-сцену…',
@@ -524,7 +526,7 @@ const UI = {
   uz: {
     eyebrow:'3147-loyiha · TMK Chemical LLC · 500 ming t/yil H₂SO₄',
     h1:'3D zavod: jihozlar va oqimlar',
-    allSec:'Barcha bo‘limlar', bHome:'Umumiy ko‘rinish', bBld:'Binolar shaffof', bWall:'Devorlarni yashirish', bWallT:'Binolarning devorlari, derazalari va tomlarini olib tashlaydi: ichidagi hamma narsa ko‘rinadi va tanlanadi. Karkas, orayopmalar va jihozlar qoladi',
+    allSec:'Barcha bo‘limlar', bHome:'Umumiy ko‘rinish', bBld:'Binolar shaffof', bWall:'Devorlarni yashirish', bUnd:'Yer osti tarmoqlari', bUndT:'Yer ostidagi narsalarni yopmaydi: yer osti quvurlari, kabellar, quduqlar va priyamkalar ko‘rinadi', bWallT:'Binolarning devorlari, derazalari va tomlarini olib tashlaydi: ichidagi hamma narsa ko‘rinadi va tanlanadi. Karkas, orayopmalar va jihozlar qoladi',
     bAnim:'Oqimlar harakati', bLbl:'Yozuvlar',
     bHelpTitle:'Bitta barmoq kamerani siljitadi, pastdagi ⟳ tugmasi bitta barmoq bilan aylantirishni yoqadi. Ikki barmoq (siqish) — masshtab. Jihoz/binoga qisqa bosish — ajratadi va yaqinlashtiradi, bosib turish — tavsiflari va chizmalari bilan kartochkani ochadi.',
     tabModel:'Model', tabCut:'Kesim', loading:'3D-sahna yuklanmoqda…',
@@ -584,8 +586,9 @@ const P=(X,Y,h=0)=>new THREE.Vector3(Y-Y0,h,-(X-X0));
 
 // Buildings / areas from the general plan (corner coordinates)
 const BLD = [
- {id:'b121',plinth:3.0,noWin:1,noDoor:1,glassy:1,gapX:[5360.28,5370.28],sec:'Hg121',code:'121',name:'Склад серы и подача сырья',nameu:"Oltingugurt ombori va xomashyo uzatish",x:[5337.18,5373.18],y:[2240.6,2315.6],h:16.0,approxH:true,info:'Склад гранулированной серы 75 × 36 м, категория В. Штабель высотой до 7 м, грейферный мостовой кран LR-12101 на отметке 12,0 м, приёмные бункеры VE-12101A/B у восточной стены (план 3147-5Hg121-05).',infou:"Donador oltingugurt ombori 75 × 36 m, V toifasi. Balandligi 7 m gacha bo‘lgan uyum, 12,0 belgisida greyfer ko‘prikli kran LR-12101, sharqiy devor yonida VE-12101A/B qabul bunkerlari (3147-5Hg121-05 rejasi).",
-  parts:[{x:[5337.18,5373.18],y:[2240.6,2315.6],roof:'gable',along:'y',eaves:12.5,ridge:13.5,crane:12.0,noBridge:1}]},
+ // склад 121 — открытый: колонны, балки, крановый путь и подпорные стены; кровли и обшивки в проекте нет (3147-5Jg121-06…09 Rev.E от 23.06.2026)
+ {id:'b121',store:1,sec:'Hg121',code:'121',name:'Склад серы и подача сырья',nameu:"Oltingugurt ombori va xomashyo uzatish",x:[5337.18,5373.18],y:[2240.6,2315.6],h:12.0,info:'Открытый склад гранулированной серы 75 × 36 м по осям, категория В: 22 колонны 650 × 1300 мм, рельс грейферного крана LR-12101 на отм. 12,000. Подпорные стены: ось A (запад) и ось 1 (юг) — верх +5,000, ось B — +3,500; у оси 11, где выходят конвейеры, — только бортик 300 мм. Штабель до 7 м (3147-5Hg121-05, 3147-5Jg121-06…09 Rev.E).',infou:"Donador oltingugurt uchun ochiq ombor 75 × 36 m (o‘qlar bo‘yicha), V toifasi: 650 × 1300 mm li 22 ustun, LR-12101 greyfer krani relsi 12,000 belgida. Tirgak devorlar: A va 1-o‘qlarda yuqorisi +5,000, B o‘qida +3,500; konveyerlar chiqadigan 11-o‘qda faqat 300 mm bortik. Uyum 7 m gacha (3147-5Hg121-05, 3147-5Jg121-06…09 Rev.E).",
+  parts:[{x:[5337.18,5373.18],y:[2240.6,2315.6]}]},
  {id:'b111',flights:[[5356.87,2375.3,0,5356.87,2371.4,2.75,1.2],[5355.34,2371.4,2.75,5355.34,2375.2,5.5,1.2],[5334.7,2375.3,0,5334.7,2371.4,2.75,1.2],[5336.27,2371.4,2.75,5336.27,2375.2,5.5,1.2]],lands:[[5354.7,5357.5,2370.2,2371.4,2.75],[5334.1,5336.9,2370.2,2371.4,2.75]],sec:'G111',code:'111',name:'Здание фильтрации жидкой серы',nameu:"Suyuq oltingugurtni filtrlash binosi",x:[5333.98,5357.68],y:[2357.45,2376.95],h:6.7,arch:'UZLS-3147-5J111 Rev.B',
   parts:[{open:1,x:[5333.98,5357.68],y:[2357.45,2376.95],slabs:[5.5],holes:[[5354.65,5357.5,2371.3,2375.2],[5334.15,5336.95,2371.3,2375.2],[5349.31,5350.57,2363.25,2367.11],[5345.51,5346.77,2363.25,2367.11],[5340.90,5342.16,2363.25,2367.11]],rail:1.2,cx:[0,3.3,9.9,18.3,23.7],cy:[0,4.5,12,19.5]}],
   info:'Открытый ж/б каркас без наружных стен, 23,7 × 19,5 м по осям. На ж/б площадке отм. 5,500 стоят фильтры жидкой серы FR-11101A/B и FR-11102, ограждение до 6,700, стальные площадки обслуживания 6,300. Внизу — зона тяжёлого покрытия с подпорной стенкой 2,5 м, два пандуса 1:8 и две открытые лестницы.',infou:"Tashqi devorlarsiz ochiq t/b karkas, o‘qlar bo‘yicha 23,7 × 19,5 m. 5,500 belgisidagi t/b maydonchada FR-11101A/B va FR-11102 suyuq oltingugurt filtrlari, 6,700 gacha to‘siq, 6,300 po‘lat xizmat ko‘rsatish maydonchalari. Pastda — 2,5 m tayanch devorli og‘ir qoplama zonasi, ikkita 1:8 pandus va ikkita ochiq zina."},
@@ -608,7 +611,7 @@ const BLD = [
              [5242.41,5255.75,2408.19,2409.19,6.6,8],[5242.41,5255.75,2413.19,2414.19,6.6,8],[5241.92,5242.41,2408.69,2413.69,6.9,7.8],[5242.41,5244,2409.19,2413.19,6.9,8],[5244,5248.08,2409.19,2410.3,6.9,8],[5244,5248.08,2412.07,2413.19,6.9,8],
              [5248.08,5250.12,2409.19,2413.19,6.9,8],[5250.12,5250.79,2409.19,2413.19,7.9,8],[5251.47,5254.75,2409.19,2410.34,6.9,8],[5251.47,5253.71,2412.04,2413.19,6.9,8],[5254.75,5255.75,2409.19,2413.19,6.6,8],
              [5247.58,5248.58,2408.19,2409.19,0,6.6],[5247.58,5248.58,2413.19,2414.19,0,6.6],[5254.75,5255.75,2408.19,2409.19,0,6.6],[5254.75,5255.75,2413.19,2414.19,0,6.6],[5248.28,5248.58,2409.19,2413.19,0,6.9]]},
-         {x:[5231.255,5261.755],y:[2420.585,2429.585],roof:'flat',eaves:19.1,parapet:20.6,slabs:[5.0,8.9,14.6]}],
+         {x:[5231.255,5261.755],y:[2420.585,2429.585],roof:'flat',eaves:19.1,up:[[5255.35,5261.755,2422.58,2429.585,19.1,23.0,23.6],[5231.255,5234.66,2422.58,2429.585,19.1,22.4,23.0]],parapet:20.6,slabs:[5.0,8.9,14.6]}],
   info:'Машинный зал (оси 1–4, пролёт 21 м) и 4-этажная подстанция 137 (оси 4–5, 9 м). В зале отметка обслуживания турбины 8,000, промежуточная площадка 3,600, мостовой кран на рельсе 15,500, двускатная кровля: карниз 19,950, конёк 21,000. Подстанция: РУ ВН на 0,000, кабельный этаж 5,000, РУ НН 8,900, помещение электроники 14,600, кровля 19,100, парапет 20,600. Ворота 4,8 × 4,0 м по оси A.',infou:"Mashina zali (1–4 o‘qlar, oralig‘i 21 m) va 4 qavatli 137-kichik stansiya (4–5 o‘qlar, 9 m). Zalda turbinaga xizmat ko‘rsatish belgisi 8,000, oraliq maydoncha 3,600, ko‘prikli kran relsi 15,500, ikki qiyalikli tom: karniz 19,950, tepa 21,000. Kichik stansiya: YuK qurilmasi 0,000 da, kabel qavati 5,000, PK qurilmasi 8,900, elektronika xonasi 14,600, tom 19,100, parapet 20,600. A o‘qi bo‘yicha 4,8 × 4,0 m darvoza."},
  {id:'b131',sec:'W131',code:'131.1',name:'Станция очистки воды',nameu:"Suv tozalash stansiyasi",x:[5233.11,5261.81],y:[2452.2,2463.5],h:9.07,arch:'UZLS-3147-5J131.1 Rev.B',
   parts:[{x:[5233.11,5237.95],y:[2452.2,2463.5],roof:'flat',eaves:4.5,parapet:5.1,style:'plaster'},{x:[5238.11,5261.81],y:[2452.2,2463.5],roof:'gable',along:'x',eaves:8.5,ridge:9.065}],
@@ -649,10 +652,11 @@ const BLD = [
   info:'Цех 17,3 × 18 м с однобалочным краном 5 т (пролёт 16,5 м, рельс 8,200), двускатная кровля (карниз 10,300, конёк 11,200), ворота 4,2 × 4,5 м. Одноэтажная пристройка (оси E–F, задние помещения): хранение отработанного масла, хранение реактивов с тамбуром, физико-химическая лаборатория заводского контроля, комната отдыха.',infou:"17,3 × 18 m sex, bir bolkali 5 t kran (oralig‘i 16,5 m, relsi 8,200), ikki qiyalikli tom (karniz 10,300, tepa 11,200), 4,2 × 4,5 m darvoza. Bir qavatli qo‘shimcha bino (E–F o‘qlari, orqa xonalar): ishlatilgan moy ombori, tamburli reaktivlar ombori, zavod nazorati fizik-kimyoviy laboratoriyasi, dam olish xonasi."},
 ];
 // Low areas: bunds, pools, loading
+// обвалования: x, y — оси стен; размеры, толщина и верх — 3147-5Jg122-02 Rev.D (43,5 × 42,5 м) и 3147-5Jg123-02/-04 Rev.E (92,0 × 38,0 м)
 const AREAS = [
- {sec:'G122',x:[5269.93,5312.43],y:[2244.6,2288.1],h:2.2,name:'Обвалование парка жидкой серы'},
- {sec:'G123',x:[5327.46,5365.44],y:[2398.1,2488.5],h:2.2,name:'Обвалование парка серной кислоты'},
- {sec:'G123',x:[5365.4,5371.9],y:[2399.8,2414.1],h:.3,name:'Обвалование насосов PP-12301/12302 и VE-12302'},
+ {sec:'G122',x:[5270.055,5312.305],y:[2244.725,2287.975],t:.25,h:2.2,name:'Обвалование парка жидкой серы'},
+ {sec:'G123',x:[5327.55,5365.3],y:[2398.22,2489.97],t:.25,h:2.2,name:'Обвалование парка серной кислоты'},
+ {sec:'G123',x:[5365.4,5371.9],y:[2399.8,2414.1],t:.2,h:.2,name:'Обвалование насосов PP-12301/12302 и VE-12302'},
  {sec:'UT',x:[5328.52,5363.87],y:[2499.86,2514.86],top:.2,bottom:-3.5,wall:.35,split:5345.6,water:-1.6,pool:1,name:'Аварийный бассейн 102'},
 ];
 // pipe racks (centre line), from plan
@@ -696,7 +700,7 @@ const E = [
  {t:'VE-12101AB',k:'hopper',X:5343.2,Y:2309.6,w:3.48,h:1.95,top:3.75,collar:.95,ox:.62,oz:.4,off:.25,spout:.42,sk:.2425,on:1,dims:'3,48 × 3,48 × H 3,32 м, верх +4,800 от 374,20 (+4,700 от 374,30), V=20 м³ (3147-5Hg121-08)',plan:'3147-5Hg121-05'},
  {t:'VE-12102AB',k:'hopper',X:5354.56,Y:2313.6,w:.812,h:.6,top:3.82,collar:.12,ox:.3,oz:.112,spout:.2,on:1,dims:'0,812 × 0,812 × H 0,92 м, V=0,23 м³ (3147-5Hg121-09)',plan:'3147-5Hg121-05'},
  {t:'VE-12102AB',k:'hopper',X:5343.2,Y:2313.6,w:.812,h:.6,top:3.82,collar:.12,ox:.3,oz:.112,spout:.2,on:1,dims:'0,812 × 0,812 × H 0,92 м, V=0,23 м³ (3147-5Hg121-09)',plan:'3147-5Hg121-05'},
- {t:'LR-12101',k:'bcrane',type:'grab',X:5355.18,Y:2278.1,axis:'y',span:34.8,rail:12.0,travel:31,L:[2,7.5],v:[1.38,.52,.55],gauge:2.0,wb:4.4,plan:'3147-5Hg121-05',vend:'Henan Sinoko 26030624 (QZ10t-36m)'},
+ {t:'LR-12101',k:'bcrane',type:'grab',X:5355.18,Y:2278.1,axis:'y',span:36,rail:12.0,travel:31,L:[2,7.5],v:[1.38,.52,.55],gauge:2.0,wb:4.4,plan:'3147-5Hg121-05',vend:'Henan Sinoko 26030624 (QZ10t-36m)'},
  {t:'LR-11301',k:'bcrane',type:'single',X:5289.37,Y:2328.24,axis:'y',span:14.2,rail:10.5,travel:7.5,L:[1.8,6.2],v:[.33,.33,.06],wb:2.4,plan:'3147-5G113-05',vend:'Henan Sinoko LD16t-13.5m'},
  {t:'LR-11501',k:'bcrane',type:'hook',X:5246.505,Y:2410.085,axis:'x',span:19.8,rail:15.5,travel:12,L:[1.5,5.5],v:[1.0,.5,.083],gauge:2.5,wb:4.8,plan:'3147-5G115',vend:'Henan Sinoko CXSM32/5t-19.5m A3'},
  {t:'ZR-12101AB',k:'chute',X:5354.56,Y:2337.995,a:.6,z0:8.5,z1:6.07,ang:54.567,dims:'600 × 600 мм, наклон 54,567°',plan:'3147-5Hg121-06'},
@@ -890,9 +894,9 @@ const E = [
  {t:'SM-10101-AC',k:'cabs',X:5231.45,Y:2505.042,y0:-3.7,h:0.6,ax:'y',fr:-1,sub:1,pw:1,col:0xD7D9D6,c:[[0,0,0.75,0.3,'SM-10101-AC']],dims:'внутри здания; шкаф управления привода SM-10101; место и поворот — с листа, привязка к осям; низ на 1,3 м от пола — общее примечание проекта; размер корпуса в проекте не указан: в плане показан условный знак листа, высота условная',plan:'3147-5D101-04…05 Rev.B'},
  {t:'102AP11',k:'cabs',X:5341.249,Y:2516.257,y0:1.2,h:0.6,ax:'y',fr:1,st:1.2,pw:1,col:0xD7D9D6,c:[[0,0,0.75,0.3,'102AP11']],dims:'снаружи, на открытой установке; силовой щит; место и поворот — с листа, привязка к осям; центр на 1,5 м от пола — по схеме щита; размер корпуса в проекте не указан: в плане показан условный знак листа, высота условная; стойки под щитом показаны условно',plan:'3147-5D102-03 Rev.B'},
  {t:'121MEP11',k:'cabs',X:5336.315,Y:2315.264,y0:1.3,h:0.6,ax:'y',fr:1,sub:1,pw:1,col:0xD7D9D6,c:[[0,0,1.02,0.43,'121MEP11']],dims:'снаружи, на наружной стене или колонне здания; ящик ремонтного питания; место и поворот — с листа, привязка к осям; низ на 1,3 м от пола — общее примечание проекта; размер корпуса в проекте не указан: в плане показан условный знак листа, высота условная',plan:'3147-5D111.1-03 Rev.B'},
- {t:'121AL1',k:'cabs',X:5357.693,Y:2315.952,y0:1.5,h:0.6,ax:'x',fr:1,sub:1,pw:1,col:0xD7D9D6,c:[[0,0,0.3,0.75,'121AL1']],dims:'снаружи, на наружной стене или колонне здания; щит освещения; место и поворот — с листа, привязка к осям; низ на 1,5 м от пола — по схеме щита; размер корпуса в проекте не указан: в плане показан условный знак листа, высота условная; к стене модели придвинут на 0,1 м',plan:'3147-5D111.1-03 Rev.B'},
- {t:'121MEP12',k:'cabs',X:5358.577,Y:2316.018,y0:1.3,h:0.6,ax:'x',fr:1,sub:1,pw:1,col:0xD7D9D6,c:[[0,0,0.43,1.02,'121MEP12']],dims:'снаружи, на наружной стене или колонне здания; ящик ремонтного питания; место и поворот — с листа, привязка к осям; низ на 1,3 м от пола — общее примечание проекта; размер корпуса в проекте не указан: в плане показан условный знак листа, высота условная; к стене модели придвинут на 0,1 м',plan:'3147-5D111.1-03 Rev.B'},
- {t:'LR-12101AP',k:'cabs',X:5338.733,Y:2315.948,y0:1.3,h:0.6,ax:'x',fr:1,sub:1,pw:1,col:0xD7D9D6,c:[[0,0,0.225,0.56,'LR-12101AP']],dims:'снаружи, на наружной стене или колонне здания; силовой шкаф привода LR-12101; место и поворот — с листа, привязка к осям; низ на 1,3 м от пола — общее примечание проекта; размер корпуса в проекте не указан: в плане показан условный знак листа, высота условная; к стене модели придвинут на 0,13 м',plan:'3147-5D111.1-03 Rev.B'},
+ {t:'121AL1',k:'cabs',st:1,X:5357.693,Y:2315.952,y0:1.5,h:0.6,ax:'x',fr:1,sub:1,pw:1,col:0xD7D9D6,c:[[0,0,0.3,0.75,'121AL1']],dims:'снаружи у оси 11, на стойке (стены у этого торца по 3147-5Jg121-06 нет, стойка — допущение); щит освещения; место и поворот — с листа, привязка к осям; низ на 1,5 м от пола — по схеме щита; размер корпуса в проекте не указан: в плане показан условный знак листа, высота условная',plan:'3147-5D111.1-03 Rev.B'},
+ {t:'121MEP12',k:'cabs',st:1,X:5358.577,Y:2316.018,y0:1.3,h:0.6,ax:'x',fr:1,sub:1,pw:1,col:0xD7D9D6,c:[[0,0,0.43,1.02,'121MEP12']],dims:'снаружи у оси 11, на стойке (стены у этого торца по 3147-5Jg121-06 нет, стойка — допущение); ящик ремонтного питания; место и поворот — с листа, привязка к осям; низ на 1,3 м от пола — общее примечание проекта; размер корпуса в проекте не указан: в плане показан условный знак листа, высота условная',plan:'3147-5D111.1-03 Rev.B'},
+ {t:'LR-12101AP',k:'cabs',st:1,X:5338.733,Y:2315.948,y0:1.3,h:0.6,ax:'x',fr:1,sub:1,pw:1,col:0xD7D9D6,c:[[0,0,0.225,0.56,'LR-12101AP']],dims:'снаружи у оси 11, на стойке (стены у этого торца по 3147-5Jg121-06 нет, стойка — допущение); силовой шкаф привода LR-12101; место и поворот — с листа, привязка к осям; низ на 1,3 м от пола — общее примечание проекта; размер корпуса в проекте не указан: в плане показан условный знак листа, высота условная',plan:'3147-5D111.1-03 Rev.B'},
  {t:'FR-11103AP',k:'cabs',X:5334.875,Y:2318.503,y0:1.3,h:0.6,ax:'x',fr:-1,st:1.3,pw:1,col:0xD7D9D6,c:[[0,0,0.225,0.56,'FR-11103AP']],dims:'снаружи, на открытой установке; силовой шкаф привода FR-11103; место и поворот — с листа, привязка к осям; низ на 1,3 м от пола — общее примечание проекта; размер корпуса в проекте не указан: в плане показан условный знак листа, высота условная; стойки под щитом показаны условно',plan:'3147-5D111.1-03 Rev.B'},
  {t:'MZ-11101AP',k:'cabs',X:5336.401,Y:2329.937,y0:1.3,h:0.6,ax:'x',fr:-1,st:1.3,pw:1,col:0xD7D9D6,c:[[0,0,0.225,0.56,'MZ-11101AP']],dims:'снаружи, на открытой установке; силовой шкаф привода MZ-11101; место и поворот — с листа, привязка к осям; низ на 1,3 м от пола — общее примечание проекта; размер корпуса в проекте не указан: в плане показан условный знак листа, высота условная; стойки под щитом показаны условно',plan:'3147-5D111.1-03 Rev.B'},
  {t:'MR-12101AAP',k:'cabs',X:5342.266,Y:2311.275,y0:1.3,h:0.6,ax:'x',fr:1,st:1.3,pw:1,col:0xD7D9D6,c:[[0,0,0.225,0.56,'MR-12101AAP']],dims:'внутри здания; силовой шкаф привода MR-12101A; место и поворот — с листа, привязка к осям; низ на 1,3 м от пола — общее примечание проекта; размер корпуса в проекте не указан: в плане показан условный знак листа, высота условная; стойки под щитом показаны условно',plan:'3147-5D111.1-03 Rev.B'},
@@ -1935,7 +1939,7 @@ function start(){
  // buffer can't resolve 5 mm at 300 m, and polygonOffset is ignored with the logarithmic depth buffer).
  // So they are drawn first, in a fixed order, as a "painter's" stack: only the bottom field writes depth (so
  // underground objects stay hidden), the layers above it ignore depth entirely — nothing can fight any more.
- mk('field',{roughness:1,depthTest:false}); mk('soil',{roughness:1,depthTest:false,depthWrite:false}); mk('grass',{roughness:1,depthTest:false,depthWrite:false});
+ mk('field',{roughness:1,depthFunc:THREE.AlwaysDepth}); mk('soil',{roughness:1,depthTest:false,depthWrite:false}); mk('grass',{roughness:1,depthTest:false,depthWrite:false});
  mk('pave',{roughness:.95,depthTest:false,depthWrite:false}); mk('paveR',{color:0x94574E,roughness:.95,depthTest:false,depthWrite:false}); mk('asphalt',{roughness:.9,depthTest:false,depthWrite:false}); mk('mark',{color:0xF4F4F0,depthTest:false,depthWrite:false}); mk('tree',{roughness:1}); mk('trunk',{color:0x6B4E33}); mk('red',{color:0xC9372C,metalness:.2,roughness:.5}); mk('white',{color:0xF3F3F0,metalness:.2,roughness:.5}); mk('pool',{color:0x6fa7c9,transparent:true,opacity:.6});
  mk('slab',{transparent:true,opacity:.55}); mk('conc',{}); mk('below',{transparent:true,opacity:.35,depthWrite:false}); mk('crane',{color:0xE0B21B,metalness:.3,roughness:.5});
  // interiors (seen in sections)
@@ -2068,6 +2072,7 @@ function start(){
      [[0,0],[w,0],[0,h],[w,h],[w/2,h/2]].forEach(([a,b])=>star(a,b,40));x.lineWidth=3;[[w/2,0],[0,h/2],[w,h/2],[w/2,h]].forEach(([a,b])=>star(a,b,18))},1),
  };
  function am(key,opts){const m=mk(key,opts);m.userData.arch=1;ARCH.push(m);return m}
+ const UND={on:false,aim:false,sync(){}};
  const BF={user:false,focus:false,su:false,ilk:false,abk:false,cut:false}; // reasons for glass buildings, see bBld
  M.bldg.map=TX.rib; M.bldg.userData.arch=1; ARCH.push(M.bldg);
  am('bldgP',{roughness:.85}); am('roof',{color:0xA6ABAE,roughness:.9,map:TX.seam}); am('fascia',{color:0x8B9195,roughness:.7});
@@ -2076,7 +2081,7 @@ function start(){
  am('door',{color:0xAEB4B8,roughness:.6}); am('gate',{color:0xffffff,roughness:.6,map:TX.gate}); am('canopy',{color:0xDCDFE1,roughness:.6});
  am('concW',{color:0xE4E3DE,roughness:.9}); am('bronze',{color:0x8C6A56,roughness:.45,metalness:.45}); am('lattice',{color:0xffffff,roughness:.7,map:TX.lattice});
  am('cwall',{color:0xffffff,roughness:.2,metalness:.35,map:TX.cwall}); am('fasciaW',{color:0xF4F5F4,roughness:.6}); am('stairD',{color:0x3E4346,roughness:.6,metalness:.3});
- mk('frameW',{color:0x9DA29D,roughness:.85}); /* etagere columns and beams: concrete grey, not white */ mk('bldgG',{color:0xDDE4E6,transparent:true,opacity:.16,depthWrite:false,roughness:.4}).userData.arch=1; // store 121: open structure in the render → see-through shell mk('frameC',{color:0x35AFCF,roughness:.5}); mk('railY',{color:0xE6BE1E,roughness:.5,metalness:.2});
+ mk('frameW',{color:0x9DA29D,roughness:.85}); /* etagere columns and beams: concrete grey, not white */ mk('bldgG',{color:0xDDE4E6,transparent:true,opacity:.16,depthWrite:false,roughness:.4}).userData.arch=1; mk('frameC',{color:0x35AFCF,roughness:.5}); mk('railY',{color:0xE6BE1E,roughness:.5,metalness:.2});
  // world-scaled UVs (1 texture tile = 1/s m) so ribs/bricks keep their real size on every wall
  function wuv(geo,s){s=s||1;const p=geo.attributes.position,n=geo.attributes.normal,uv=geo.attributes.uv;
    for(let i=0;i<p.count;i++){const ax=Math.abs(n.getX(i)),ay=Math.abs(n.getY(i)),az=Math.abs(n.getZ(i));
@@ -2109,14 +2114,8 @@ function start(){
    const main=shells.reduce((a,c)=>c.sx*c.sz>a.sx*a.sz?c:a,shells[0]);
    shells.forEach(sh=>{
      const {cx,cz,sx,sz,Hw,levels}=sh, F=faces(cx,cz,sx,sz).filter((f,fi)=>!inner(sh,f)&&!(b.skipFaces||'').includes('EWSN'[fi]));
-     // plinth (brick) or, for the bulk store, a 3 m concrete retaining wall
-     const ph=b.plinth||1.2; const pm=b.plinth?M.concW:M.plinth;
-     if(b.glassy){ // open store: 3 m r.c. retaining walls only, with the railway opening for track 6 in the west wall
-       const t=.4,gz=b.gapX?[-(b.gapX[1]-X0)-C.z,-(b.gapX[0]-X0)-C.z]:null;
-       [[0,sz/2],[0,-sz/2]].forEach(([ox,oz])=>g.add(wbx(sx+t,ph,t,pm,cx+ox,ph/2,cz+oz,2)));
-       g.add(wbx(t,ph,sz,pm,cx+sx/2,ph/2,cz,2));
-       const z0=cz-sz/2,z1=cz+sz/2;(gz?[[z0,gz[0]],[gz[1],z1]]:[[z0,z1]]).forEach(([a,b2])=>g.add(wbx(t,ph,b2-a,pm,cx-sx/2,ph/2,(a+b2)/2,2)))}
-     else{const pl=wbx(sx+.24,ph,sz+.24,pm,cx,ph/2,cz,2);g.add(pl);}
+     // кирпичный цоколь до +1,200 (ведомости отделки 115, 131, 132, 135, 136, фасады 142)
+     const ph=b.plinth||1.2;g.add(wbx(sx+.24,ph,sz+.24,M.plinth,cx,ph/2,cz,2));
      let street=null;
      if(sh===main&&!b.noDoor){street=F.reduce((a,f)=>{const d=roadDist(f.o.clone().add(C).addScaledVector(f.n,6))-(f.L>8?2:0);return(!a||d<a.d)?{f,d}:a},null).f}
      F.forEach(f=>{
@@ -2162,9 +2161,38 @@ function start(){
    [5315.61,5319.96,5324.61].forEach(X=>[2577.12,2581.32].forEach(Y=>add(X-.12,X+.12,Y-.12,Y+.12,3.82,5.2,M.steelDark))); // posts on the guardhouse columns
    add(5303.86,5304.01,2576.97,2581.47,5.5,6.6,M.white);                                     // sign fascia at 6,600
    add(5304.06,5306.66,2578.22,2580.22,5.5,7.8,M.canopy)}                                   // sign box 2,6 × 2,0 to 7,800
+ // склад 121 по 3147-5Jg121-06…09 Rev.E. Пол склада на чертеже −0,300, в модели земля и пол на 0: бортик оси 11 показан высотой 0,3 м от пола
+ function buildStore(g,b,loc){
+   const [XA,XB]=b.x,[Y1,Y11]=b.y,ax=[...Array(11)].map((_,i)=>Y1+7.5*i);
+   const box=(x0,x1,y0,y1,z0,z1,m)=>{const c=loc((x0+x1)/2,(y0+y1)/2,0),q=bx(y1-y0,z1-z0,x1-x0,m,c.x,(z0+z1)/2,c.z);g.add(q);return q};
+   // призма между двумя одинаковыми сечениями [[X,Y,EL]…]
+   const prism=(A,B,m)=>{const n=A.length,V=[],p=q=>loc(q[0],q[1],q[2]),ctr=new THREE.Vector3();[...A,...B].forEach(q=>ctr.add(p(q)));ctr.divideScalar(2*n);
+     const tri=(a,b2,c)=>{const nn=new THREE.Vector3().subVectors(b2,a).cross(new THREE.Vector3().subVectors(c,a));if(nn.dot(new THREE.Vector3().subVectors(a,ctr))<0)[b2,c]=[c,b2];[a,b2,c].forEach(v=>V.push(v.x,v.y,v.z))};
+     const a=A.map(p),b2=B.map(p);for(let i=1;i<n-1;i++){tri(a[0].clone(),a[i],a[i+1]);tri(b2[0].clone(),b2[i],b2[i+1])}
+     for(let i=0;i<n;i++){const j=(i+1)%n;tri(a[i],a[j],b2[j]);tri(a[i],b2[j],b2[i])}
+     const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.Float32BufferAttribute(V,3));geo.setAttribute('uv',new THREE.Float32BufferAttribute(new Float32Array(V.length/3*2),2));geo.computeVertexNormals();
+     const q=new THREE.Mesh(geo,m);edges(q);g.add(q)};
+   [[XA,1,5.0],[XB,-1,3.5]].forEach(([X,s,top])=>{   // s — внутрь склада
+     const bxs=(u0,u1,...r)=>box(Math.min(X+s*u0,X+s*u1),Math.max(X+s*u0,X+s*u1),...r);
+     ax.forEach(Y=>{edges(bxs(-.65,.65,Y-.325,Y+.325,0,10.92,M.frameW));                    // колонна KZ1 650 × 1300
+       const sec=y=>[[X-s*.65,y,10.02],[X-s*1.15,y,10.42],[X-s*1.15,y,11.86],[X-s*.65,y,11.86]];prism(sec(Y-.325),sec(Y+.325),M.frameW)}); // консоль под проходной настил
+     for(let i=0;i<10;i++){const a=ax[i]+.325,c=ax[i+1]-.325;
+       bxs(-.2,.2,a,c,5.05,5.8,M.frameW);bxs(-.2,.2,a,c,10.12,10.87,M.frameW);               // балки KL1 400 × 750
+       const w=y=>[[X+s*.55,y,0],[X+s*.55,y,top],[X+s*.30,y,top],[X+s*(top>4?.16:.25),y,0]];prism(w(a+.05),w(c-.05),M.concW)} // подпорная стена между колоннами, шов 50 мм
+     // подкрановая балка H900×600/300, рельс 12,000, настил 890 мм и ограждение 1,1 м
+     box(X-.3,X+.3,Y1-.3,Y11+.3,11.838,11.86,M.steelDark);box(X-.15,X+.15,Y1-.3,Y11+.3,10.96,10.982,M.steelDark);box(X-.01,X+.01,Y1-.3,Y11+.3,10.982,11.838,M.steelDark);box(X-.035,X+.035,Y1-.3,Y11+.3,11.86,12,M.steel);
+     bxs(-1.13,-.32,Y1-.3,Y11+.3,11.862,11.87,M.steelDark);
+     [.55,1.1].forEach(h=>bxs(-1.13,-1.09,Y1-.3,Y11+.3,11.85+h,11.89+h,M.railY));for(let y=Y1-.28;y<Y11+.3;y+=1.5)bxs(-1.13,-1.09,y,y+.04,11.87,12.95,M.railY)});
+   const xo=XA+22.2,xs=XB-2.8;   // проём пути № 6: ±5,5 м от оси пути (8,3 м от оси B)
+   const end=(x0,x1,top,t)=>{const o=t/2,w=x=>[[x,Y1-o,0],[x,Y1-o+(t-.25),top],[x,Y1+o,top],[x,Y1+o,0]];prism(w(x0),w(x1),M.concW)};
+   end(XA+.7,xo,5.0,.4);end(xs,XB-.7,3.5,.3);
+   {const w=x=>[[x,Y11+.15,0],[x,Y11+.1,3.5],[x,Y11-.15,3.5],[x,Y11-.15,0]];prism(w(xs),w(XB-.7),M.concW)}
+   box(XA+.7,xo,Y11-.1,Y11+.1,0,.3,M.concW);                                                // разрез 3-3: бортик 200 × 300
+ }
  function buildBld(b){
    const g=new THREE.Group(); const C=P((b.x[0]+b.x[1])/2,(b.y[0]+b.y[1])/2,0); g.position.copy(C);
    const loc=(X,Y,h)=>P(X,Y,h).sub(C);
+   if(b.store){buildStore(g,b,loc);return g}
    if(!b.parts){const m=bx(b.y[1]-b.y[0],b.h,b.x[1]-b.x[0],M.bldg,0,b.h/2,0);m.renderOrder=2;edges(m);g.add(m);return g}
    // плита с проёмами под лестницы: hs — [угол (мин. X сцены, мин. Z), угол (макс.)]
    const slabH=(w,h,d,m,x,y,z,hs)=>{if(!hs.length)return bx(w,h,d,m,x,y,z);
@@ -2188,9 +2216,9 @@ function start(){
          const s=slabH(W+.03,.25,sz+.03,M.deckC||(M.deckC=Object.assign(M.conc.clone(),{color:new THREE.Color(0x8f948f)})),cX,el-.122,c.z,(p.holes||[]).map(([x0,x1,y0,y1])=>[loc(x1,y0,0),loc(x0,y1,0)]));edges(s);g.add(s);ringBox(g,cX,c.z,W,sz,el-.4,el+.02,.14,M.frameC);
          const r=p.rail||1.1;[[W,.06,0,sz/2],[W,.06,0,-sz/2],[.06,sz,W/2,0],[.06,sz,-W/2,0]].forEach(([w,d,ox,oz])=>{g.add(bx(w,.06,d,M.railY,cX+ox,el+r,c.z+oz));g.add(bx(w,.05,d,M.railY,cX+ox,el+r/2,c.z+oz))})});
        return}
-     let shell, Hw, top; const WM=b.glassy?M.bldgG:(p.style||b.style)==='plaster'?M.bldgP:M.bldg;
+     let shell, Hw, top; const WM=(p.style||b.style)==='plaster'?M.bldgP:M.bldg;
      if(p.roof==='gable'){Hw=p.eaves;top=b.noParapet?p.ridge:p.ridge+.1;
-       shell=wbx(sx,Hw,sz,WM,c.x,Hw/2,c.z,1);const rf=roofPrism(p,c,sx,sz);if(b.glassy)rf.material=M.bldgG;edges(rf);g.add(rf)}
+       shell=wbx(sx,Hw,sz,WM,c.x,Hw/2,c.z,1);const rf=roofPrism(p,c,sx,sz);edges(rf);g.add(rf)}
      else{top=p.parapet||p.eaves;Hw=top-.6;shell=wbx(sx,Hw,sz,WM,c.x,Hw/2,c.z,1);
        g.add(wbx(sx-.05,.15,sz-.05,M.roof,c.x,Hw+.025,c.z,1))}   // flat roof deck 0,5 m below the parapet top
      shell.renderOrder=2;edges(shell);g.add(shell);
@@ -2205,6 +2233,8 @@ function start(){
      (p.rl||[]).forEach(([X0,Y0,X1,Y1,el])=>{const A=loc(X0,Y0,0),B=loc(X1,Y1,0),L=Math.hypot(B.x-A.x,B.z-A.z),k=Math.abs(B.x-A.x)>.01,n=Math.max(1,Math.round(L/1.5));
        [1.2,.6].forEach(h=>g.add(bx(k?L:.04,.04,k?.04:L,M.railY,(A.x+B.x)/2,el+h,(A.z+B.z)/2)));
        for(let i=0;i<=n;i++)g.add(bx(.04,1.2,.04,M.railY,A.x+(B.x-A.x)*i/n,el+.6,A.z+(B.z-A.z)*i/n))});
+     // надстройки на кровле [X0,X1,Y0,Y1,низ,кровля,парапет]: 137 — помещение пожарного бака (оси E–F) и выход лестницы (ось A), 3147-5J115-07/-10 Rev.C
+     (p.up||[]).forEach(([x0,x1,y0,y1,z0,zr,zt])=>{const c1=loc((x0+x1)/2,(y0+y1)/2,0),w=y1-y0,d=x1-x0,m=wbx(w,zt-.6-z0,d,WM,c1.x,(z0+zt-.6)/2,c1.z,1);m.renderOrder=2;edges(m);g.add(m);g.add(wbx(w-.05,.15,d-.05,M.roof,c1.x,zr-.05,c1.z,1));ringBox(g,c1.x,c1.z,w,d,zt-.6,zt,.3,M.fascia)});
      if(p.crane){ // runway beams along the length + bridge
        const along=p.along||'x', span=along==='x'?sx:sz, len=along==='x'?sz:sx;
        [-1,1].forEach(sg=>{const off=sg*(span/2-.6);g.add(along==='x'?bx(.4,.6,len-.4,M.steelDark,c.x+off,p.crane-.3,c.z):bx(len-.4,.6,.4,M.steelDark,c.x,p.crane-.3,c.z+off))});
@@ -2421,7 +2451,7 @@ function start(){
        info:'Открытый монолитный ж/б бассейн 15,0 м в свету, две секции: первые дождевые стоки 18,0 м (650 м³, север) и аварийный 17,0 м (740 м³, юг). Верх стен +0,200, дно −3,500, приямки 2 × 2 м до −4,100, стены 0,35 м. Уровень воды на модели условный.',
        infou:'Ochiq monolit t/b havza, ichki o‘lchami 15,0 m, ikki bo‘lim: birinchi yomg‘ir suvlari 18,0 m (650 m³, shimol) va avariya 17,0 m (740 m³, janub). Devorlar tepasi +0,200, tubi −3,500, priyamkalar 2 × 2 m dan −4,100 gacha, devorlar 0,35 m. Modeldagi suv sathi shartli.',arch:'3147-5Jg102 Rev.C',
        sections:[{t:'Поперечный разрез',ax:'x'},{t:'Продольный разрез',ax:'z'}]}});return}
-   const t=.4, grp=new THREE.Group();
+   const t=a.t||.4, grp=new THREE.Group();
    [[sx,t,0,sz/2],[sx,t,0,-sz/2],[t,sz,sx/2,0],[t,sz,-sx/2,0]].forEach(([w,d,ox,oz])=>{const m=new THREE.Mesh(new THREE.BoxGeometry(w,a.h,d),M.bund);m.position.set(ox,a.h/2,oz);grp.add(m)});
    grp.position.copy(P((a.x[0]+a.x[1])/2,(a.y[0]+a.y[1])/2,0)); scene.add(grp); (bySec[a.sec]=bySec[a.sec]||[]).push(...grp.children); allObj.push(...grp.children);
  });
@@ -4179,6 +4209,7 @@ function start(){
          if(o.bt){const C={y:'#e8c21a',g:'#1f8a4c',r:'#d2483f',k:'#22282c'},[nc,bl]=o.bt.split(':'),B=bl.split(','),R=B.join('').length+B.length-1;let j=0;B.forEach(b=>{[...b].forEach(q=>{for(let i=0;i<+nc;i++){x.fillStyle=C[q];x.beginPath();x.arc(W*(.18+.6*(nc>1?i/(nc-1):.5)),Hh*(.27+.5*j/Math.max(1,R-1)),Math.min(W*.028,Hh*.022),0,7);x.fill()}j++});j++})}},1);
        const fm=new THREE.MeshStandardMaterial({map:T,roughness:.55});fm.userData.zr=9;mats.push(fm);
        const q=new THREE.Mesh(new THREE.PlaneGeometry(fw,o.h-.06),fm);if(o.ax==='x'){q.rotation.y=o.fr*Math.PI/2;q.position.set(dy+o.fr*(w/2),o.y0+o.h/2,-dx)}else{q.rotation.y=o.fr>0?0:Math.PI;q.position.set(dy,o.y0+o.h/2,-dx+o.fr*(d/2))}g.add(q)});
+     if(o.st)o.c.forEach(([dy,dx,w,d])=>[-1,1].forEach(k=>{const h=o.y0+o.h,q=new THREE.Mesh(new THREE.BoxGeometry(.06,h,.06),M.steelDark);q.position.set(dy+k*(w/2-.06),h/2,-dx+(o.fr<0?1:-1)*(d/2+.035)*(o.stz||1));g.add(q)}));   // стойка: стены у этого торца нет
      if(o.bs)o.c.forEach(([dy,dx,w,d])=>{const q=new THREE.Mesh(new THREE.BoxGeometry(w-.02,o.bs,d-.06),M.steelDark);q.position.set(dy,o.y0-o.bs/2,-dx);g.add(q)});   // цоколь
      if(o.pl){const q=new THREE.Mesh(new THREE.BoxGeometry(1.2,.06,1.2),M.steelDark);q.position.set(0,o.y0-1.33,0);g.add(q)}
      if(o.st){const[,,w,d]=o.c[0],ph=o.st;[-1,1].forEach(s=>{const x=o.ax==='x'?-o.fr*(w/2-.03):s*(w/2-.06),z=o.ax==='x'?s*(d/2-.06):-o.fr*(d/2-.03),p=new THREE.Mesh(new THREE.BoxGeometry(.05,ph,.05),M.steelDark);p.position.set(x,o.y0-ph/2,z);g.add(p)})}
@@ -5159,10 +5190,19 @@ E.forEach(o=>{const sec=eqSec(o.t)||'G112';const g=build(o);if(!g)return;if(PRIM
      for(let j=1;j<N-1;j++)e?idx.push(o,o+j,o+j+1):idx.push(o,o+j+1,o+j)});
    const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));
    g.setAttribute('normal',new THREE.Float32BufferAttribute(nor,3));g.setIndex(idx);g.userData.segs=segs;return g}
+ // отводы 1,5 DN (как EL90 у проектировщика): угол трассы заменяется дугой; сама трасса (точки движения, приборы, проверки) не меняется
+ function bendPts(pts,r){if(r<.012||pts.length<3)return pts;const o=[pts[0]],u=new THREE.Vector3(),v=new THREE.Vector3();
+   for(let i=1;i<pts.length-1;i++){const p=pts[i];u.subVectors(pts[i-1],p);v.subVectors(pts[i+1],p);const a=u.length(),b=v.length();u.divideScalar(a);v.divideScalar(b);
+     const ang=u.angleTo(v),t=Math.min(3*r/Math.tan(ang/2),a*(i>1?.48:.9),b*(i<pts.length-2?.48:.9));
+     if(ang>2.97||ang<.6||t<r*.7){o.push(p);continue}
+     const n=LITE?2:4,A=p.clone().addScaledVector(u,t),B=p.clone().addScaledVector(v,t),R=t*Math.tan(ang/2),C=p.clone().addScaledVector(u.clone().add(v).normalize(),R/Math.sin(ang/2));
+     const ca=A.clone().sub(C),cb=B.clone().sub(C),w=ca.angleTo(cb),sw=Math.sin(w);
+     for(let k=0;k<=n;k++){const f=k/n;o.push(C.clone().addScaledVector(ca,Math.sin((1-f)*w)/sw).addScaledVector(cb,Math.sin(f*w)/sw))}}
+   o.push(pts[pts.length-1]);return o}
  ALLP.forEach(({f,pts})=>{
    const path=new THREE.CurvePath(); for(let i=1;i<pts.length;i++)path.add(new THREE.LineCurve3(pts[i-1],pts[i]));
    const len=path.getLength(); const r=f.r||STREAMS[f.s].r;
-   const tube=new THREE.Mesh(pipeGeo(pts,r),SM[f.s].tube);
+   const tube=new THREE.Mesh(pipeGeo(f.s==='solid'?pts:bendPts(pts,r),r),SM[f.s].tube);
    tube.userData.flow={s:f.s,code:f.code,a:f.ea||flowEnd(f.a),b:f.eb||flowEnd(f.b)};
    pipePick.push(tube);
    scene.add(tube);
@@ -5170,6 +5210,47 @@ E.forEach(o=>{const sec=eqSec(o.t)||'G112';const g=build(o);if(!g)return;if(PRIM
    if(!f.dashed){for(let i=0;i<n;i++){const d=new THREE.Mesh(new THREE.SphereGeometry(r*1.35,10,8),SM[f.s].dot);scene.add(d);dots.push(d)}}
    flowObjs.push({s:f.s,f,tube,dots,path,len,segs:tube.geometry.userData.segs,rev:1,off:Math.random()});
  });
+ // ── Арматура, фланцы, переходы и мелкие ответвления по 3D-модели проектировщика (pipe-fittings.js) ──
+ // Каждый образец — один InstancedMesh. Рисуются только штуки рядом с камерой (мелочь дальше не видна) и только у показанных линий;
+ // цвет — от линии, поэтому слои сред, «Монтаж» и пуск действуют и на арматуру.
+ const FIT={list:[],n:0,last:0};
+ {const D=window.PIPE_FIT;if(D){
+   const o0=P(0,0,0),ex=P(1,0,0).sub(o0),ey=P(0,1,0).sub(o0),pos=(a,k)=>o0.clone().addScaledVector(ex,D[a][k]/1000+5200).addScaledVector(ey,D[a][k+1]/1000+2200).setY(D[a][k+2]/1000);
+   // ближайшая линия той же среды: сетка 2 м
+   const G=new Map(),key=(x,y,z)=>x+','+y+','+z;flowObjs.forEach(fo=>{if(fo.s==='solid')return;fo.path.curves.forEach(c=>{const L=c.v1.distanceTo(c.v2),n=Math.max(1,Math.ceil(L));for(let i=0;i<=n;i++){const q=c.v1.clone().lerp(c.v2,i/n),k=key(Math.floor(q.x/2),Math.floor(q.y/2),Math.floor(q.z/2));let l=G.get(k);if(!l)G.set(k,l=[]);l.push(q,fo)}})});
+   const near=(p,s)=>{let b=null,d=9;const X=Math.floor(p.x/2),Y=Math.floor(p.y/2),Z=Math.floor(p.z/2);for(let x=X-1;x<=X+1;x++)for(let y=Y-1;y<=Y+1;y++)for(let z=Z-1;z<=Z+1;z++){const l=G.get(key(x,y,z));if(l)for(let i=0;i<l.length;i+=2)if(l[i+1].s===s){const e=l[i].distanceToSquared(p);if(e<d){d=e;b=l[i+1]}}}return b};
+   const geo=T=>{const V=[],N=[],C=[];let R=0;const tri=(a,b,c,na,nb,nc,k)=>{[a,b,c].forEach(p=>{V.push(p.x,p.y,p.z);R=Math.max(R,p.length())});[na,nb,nc].forEach(n=>N.push(n.x,n.y,n.z));for(let i=0;i<3;i++)C.push(k,k,k)};
+     const fl=/^FLAN|^CRED|^ERED/.test(T[0]);
+     T[1].forEach(q=>{const c=new THREE.Vector3(q[1],q[2],q[3]).multiplyScalar(1e-4);
+       if(q[0]===2){const g=new THREE.BoxGeometry(1,1,1).toNonIndexed(),e=[4,7,10].map(i=>new THREE.Vector3(q[i],q[i+1],q[i+2]).multiplyScalar(1e-4)),m=new THREE.Matrix4().makeBasis(...e).setPosition(c);if(m.determinant()<0)m.makeBasis(e[1],e[0],e[2]).setPosition(c);g.applyMatrix4(m);g.computeVertexNormals();
+         const a=g.attributes.position.array;for(let i=0;i<a.length;i+=3)R=Math.max(R,Math.hypot(a[i],a[i+1],a[i+2]));V.push(...a);N.push(...g.attributes.normal.array);for(let i=0;i<a.length;i++)C.push(.55);return}
+       const u=new THREE.Vector3(q[4],q[5],q[6]).normalize(),a=new THREE.Vector3(Math.abs(u.y)>.9?1:0,Math.abs(u.y)>.9?0:1,0),v=a.cross(u).normalize(),w=u.clone().cross(v);
+       if(q[0]===1){const Rr=q[7]*1e-4,rr=q[8]*1e-4,n=LITE?10:16,m=5,pt=(i,j)=>{const A=i/n*2*Math.PI,B=j/m*2*Math.PI,d=v.clone().multiplyScalar(Math.cos(A)).addScaledVector(w,Math.sin(A)),nn=d.clone().multiplyScalar(Math.cos(B)).addScaledVector(u,Math.sin(B));return[c.clone().addScaledVector(d,Rr).addScaledVector(nn,rr),nn]};
+         for(let i=0;i<n;i++)for(let j=0;j<m;j++){const A=pt(i,j),B=pt(i+1,j),E=pt(i+1,j+1),F=pt(i,j+1);tri(A[0],B[0],E[0],A[1],B[1],E[1],.3);tri(A[0],E[0],F[0],A[1],E[1],F[1],.3)}return}
+       const p=[];for(let i=7;i<q.length;i+=2)p.push([q[i]*1e-4,q[i+1]*1e-4]);const mx=Math.max(...p.map(x=>x[1])),n=Math.max(6,Math.round((mx<.012?6:mx<.06?10:mx<.2?14:22)*(LITE?.7:1))),k=mx<.012?.35:fl?.8:.65;
+       const dir=i=>{const A=i/n*2*Math.PI;return v.clone().multiplyScalar(Math.cos(A)).addScaledVector(w,Math.sin(A))},at=(x,d)=>c.clone().addScaledVector(u,x[0]).addScaledVector(d,x[1]);
+       for(let i=0;i<n;i++){const d0=dir(i),d1=dir(i+1);
+         for(let j=1;j<p.length;j++){const A=p[j-1],B=p[j],dx=B[0]-A[0],dr=B[1]-A[1],l=Math.hypot(dx,dr);if(l<1e-6)continue;const nn=d=>d.clone().multiplyScalar(dx/l).addScaledVector(u,-dr/l),n0=nn(d0),n1=nn(d1),a0=at(A,d0),a1=at(A,d1),b0=at(B,d0),b1=at(B,d1);
+           if(A[1]>1e-5)tri(a0,a1,b1,n0,n1,n1,k);if(B[1]>1e-5)tri(a0,b1,b0,n0,n1,n0,k)}
+         const e=p[p.length-1],s=p[0],un=u.clone().negate(),z=c.clone();if(s[1]>1e-5){const o=z.clone().addScaledVector(u,s[0]);tri(o,at(s,d1),at(s,d0),un,un,un,k)}if(e[1]>1e-5){const o=z.clone().addScaledVector(u,e[0]);tri(o,at(e,d0),at(e,d1),u,u,u,k)}}});
+     const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(V,3));g.setAttribute('normal',new THREE.Float32BufferAttribute(N,3));g.setAttribute('color',new THREE.Float32BufferAttribute(C,3));g.userData.R=R;return g};
+   const mat=mk('fit',{color:0xffffff,vertexColors:true,metalness:.35,roughness:.5});mat.side=THREE.FrontSide;
+   const add=(g,items,far)=>{const im=new THREE.InstancedMesh(g,mat,items.length);im.instanceColor=new THREE.InstancedBufferAttribute(new Float32Array(items.length*3),3);im.count=0;im.visible=false;im.frustumCulled=false;im.raycast=()=>{};im.userData.fit=1;scene.add(im);FIT.list.push({im,items,far:far*far});FIT.n+=items.length};
+   const by=D.T.map(()=>[]),I=D.I,one=new THREE.Vector3(1,1,1);
+   for(let k=0;k<I.length;k+=9){const p=pos('I',k+2),s=D.ST[I[k+1]];by[I[k]].push({p,fo:near(p,s),s,m:new THREE.Matrix4().compose(p,new THREE.Quaternion(I[k+5],I[k+6],I[k+7],I[k+8]).normalize(),one)})}
+   by.forEach((l,t)=>{if(!l.length)return;const g=geo(D.T[t]);add(g,l,Math.max(18,Math.min(LITE?50:140,g.userData.R*(LITE?150:300))))});
+   const sg=new THREE.CylinderGeometry(1,1,1,8).toNonIndexed(),sc=sg.attributes.position.count;sg.setAttribute('color',new THREE.Float32BufferAttribute(new Float32Array(sc*3).fill(.95),3));
+   const B=[[],[],[]],S=D.S,Yv=new THREE.Vector3(0,1,0);for(let k=0;k<S.length;k+=8){const r=S[k+1]/1000,a=pos('S',k+2),b=pos('S',k+5),d=b.clone().sub(a),L=d.length();if(L<.003)continue;const p=a.clone().lerp(b,.5),s=D.ST[S[k]];
+     B[r<.02?0:r<.05?1:2].push({p,fo:near(p,s),s,m:new THREE.Matrix4().compose(p,new THREE.Quaternion().setFromUnitVectors(Yv,d.divideScalar(L)),new THREE.Vector3(r,L,r))})}
+   B.forEach((l,i)=>l.length&&add(sg,l,(LITE?[18,30,50]:[35,65,120])[i]));
+ }}
+ // подбор видимых штук: не чаще 4 раз в секунду
+ function fitTick(now){if(!FIT.n||now-FIT.last<250)return;FIT.last=now;const c=camera.position;let shown=0;
+   FIT.list.forEach(({im,items,far})=>{let k=0;const M=im.instanceMatrix.array,C=im.instanceColor.array;
+     for(let i=0;i<items.length;i++){const q=items[i];if(q.p.distanceToSquared(c)>far)continue;const t=q.fo&&q.fo.tube;if(t){if(!t.visible||t.geometry.drawRange.count!==Infinity)continue;const m=t.material;if(m.opacity<.2)continue;const h=m.color;C[k*3]=h.r;C[k*3+1]=h.g;C[k*3+2]=h.b}
+       else{if(active.size&&!active.has(q.s)||SU.on||BU.on)continue;const h=SM[q.s].tube.color;C[k*3]=h.r;C[k*3+1]=h.g;C[k*3+2]=h.b}
+       q.m.toArray(M,k*16);k++}
+     im.count=k;im.visible=k>0;shown+=k;if(k){im.instanceMatrix.needsUpdate=true;im.instanceColor.needsUpdate=true}});FIT.shown=shown}
  // ── Слой «КИП» (отделение 111, пробный участок) ────────────────────────────────────────────────
  // Источник: проект КИПиА 3147-5N111 (индекс приборов -02, паспорта -03, монтажные схемы -05, план расположения -09, Rev.A 2026.07).
  // Теги, типы, DN/PN, диапазоны и отметки EL берутся из чертежей; приборы ставятся на рассчитанные трассы труб (flowObjs) и
@@ -6145,7 +6226,7 @@ E.forEach(o=>{const sec=eqSec(o.t)||'G112';const g=build(o);if(!g)return;if(PRIM
  function unIso(noFly){isolated=null;if(BF.focus){BF.focus=false;bldSync()}secSel.value='';allObj.forEach(o=>setDim(o,false));if(noFly!==true)flyTo(HOME.tgt,null,HOME.pos);lockedTag=null;unlockCamera();cutObjSearch.value='';fillCutObj()}
  // camera tween
  let tw=null;
- function flyTo(target,dist,pos){const from={p:camera.position.clone(),t:controls.target.clone()};
+ function flyTo(target,dist,pos){UND.aim=!!target&&target.y<-.05;const from={p:camera.position.clone(),t:controls.target.clone()};
    let to; if(pos){to={p:pos.clone(),t:target.clone()}}else{const dir=camera.position.clone().sub(controls.target).normalize();to={p:target.clone().add(dir.multiplyScalar(dist)),t:target.clone()}}
    tw={from,to,t0:performance.now(),d:matchMedia('(prefers-reduced-motion: reduce)').matches?1:900}}
  // section select
@@ -7257,6 +7338,9 @@ $('suMode').onchange=e=>{suSetMode(e.target.value);SU.t=0;SU.fc=null;SU.lastFo=n
  function setBldMode(tr){$('bBld').setAttribute('aria-pressed',tr);
    ARCH.forEach(m=>{m.transparent=tr;m.opacity=tr?(BF.cut?.05:m===M.glass?.3:.18):1;m.depthWrite=!tr;m.needsUpdate=true})}
  // glass buildings = the user's button or a mode that needs the inside view; each reason is cleared by its own exit, so none leaves glass behind
+ // земля закрывает всё, что ниже 0. Подземное видно: кнопка «Подземные сети», прозрачные здания, разрез, стройка, перелёт к подземному объекту
+ UND.sync=()=>{const w=!(UND.on||UND.aim||cut.m!=='off'||BU.on||BF.user||BF.focus||BF.su||BF.ilk||BF.abk||BF.cut||BF.mnt);if(w===M.field.depthWrite)return;M.field.depthWrite=w;const c=clipCache.get(M.field);if(c)c.depthWrite=w};
+ $('bUnd').onclick=()=>{UND.on=!UND.on;UND.aim=false;$('bUnd').setAttribute('aria-pressed',UND.on)};
  $('bBld').onclick=()=>{const g=$('bBld').getAttribute('aria-pressed')!=='true';BF.user=g;if(!g)BF.focus=BF.su=BF.ilk=BF.abk=BF.cut=BF.mnt=false;bldSync()};
  bldSync();
  // «Скрыть стены»: материалы фасадов и кровель не рисуются и не ловят щелчок; рёбра стен остаются контуром здания
@@ -7856,7 +7940,7 @@ $('suMode').onchange=e=>{suSetMode(e.target.value);SU.t=0;SU.fc=null;SU.lastFo=n
    {const im=SPIN.im_belt;let n=0;SPIN.off=(SPIN.off+dt*.8)%1.5;SPIN.belts.forEach(b=>{if(!ok(b.g))return;const st=spinCold(b.g),u=spinW.copy(b.B).sub(b.A).normalize();spinQ.setFromUnitVectors(spinS.set(0,0,1),u);
        for(let i=0,m=Math.floor(b.len/1.5);i<m;i++){spinP.copy(b.A).addScaledVector(u,i*1.5+(st?0:SPIN.off));spinP.addScaledVector(spinS.set(0,1,0).applyQuaternion(spinQ),(b.n??.517));spinM.compose(spinP,spinQ,spinS.set(b.w||1,b.w?.3:1,1));im.setMatrixAt(n++,spinM)}});im.count=n;if(n)im.instanceMatrix.needsUpdate=true}
    SPIN.ang=((SPIN.ang||0)+dt*1.6)%(Math.PI*2);SPIN.cut.forEach(x=>{spinQ.setFromAxisAngle(x.d,SPIN.ang);spinP.copy(x.p).applyQuaternion(spinQ).negate().add(x.p);x.m.matrix.compose(spinP,spinQ,spinS.set(1,1,1)).premultiply(x.w);x.m.matrixWorldNeedsUpdate=true})}
- function loop(now){requestAnimationFrame(loop);if(CULL&&now-last<28)return;const dt=Math.min(.05,(now-last)/1000);last=now;
+ function loop(now){requestAnimationFrame(loop);if(CULL&&now-last<28)return;const dt=Math.min(.05,(now-last)/1000);last=now;fitTick(now);UND.sync();
    // «Авто»: после 20 кадров прогрева берём среднее время кадра за 30 кадров (или 6 с); хуже 22 кадров/с — облегчаем на лету
    if(QUALITY.mode==='auto'&&!CULL&&!FPSW.done){FPSW.n++;if(FPSW.n===20)FPSW.t0=now;
      if(FPSW.n>20&&(FPSW.n>=50||now-FPSW.t0>6000)){FPSW.done=true;if((now-FPSW.t0)/(FPSW.n-20)>45){CULL=true;renderer.setPixelRatio(Math.min(devicePixelRatio,1.25));resize()}}}
@@ -7889,7 +7973,7 @@ $('suMode').onchange=e=>{suSetMode(e.target.value);SU.t=0;SU.fc=null;SU.lastFo=n
  function paintModelUI(lang){
    currentLang=lang; const T=L();
    $('tEyebrow').textContent=T.eyebrow; $('tH1').textContent=T.h1;
-   $('bHome').textContent=T.bHome; $('bBld').textContent=T.bBld;$('bWall').textContent=T.bWall;$('bWall').title=T.bWallT; $('bAnim').textContent=T.bAnim;$('bKip').textContent=currentLang==='uz'?'KIPiA':'КИП'; if(KIP.fltRedraw&&KIP.on)KIP.fltRedraw();$('bMnt').textContent=currentLang==='uz'?'Montaj':'Монтаж';$('bCbl').textContent=currentLang==='uz'?'Kabellar':'Кабели';if(CBL.redraw)CBL.redraw();if(MNT.redraw)MNT.redraw(); $('bLbl').textContent=T.bLbl;$('bIlk').textContent=currentLang==='uz'?'⛨ Blokirovkalar':'⛨ Блокировки';$('bAnl').textContent=currentLang==='uz'?'⚗ Tahlillar':'⚗ Анализы';$('bWalk').textContent=currentLang==='uz'?'🚶 Birinchi shaxsdan':'🚶 От первого лица';$('walkHint').textContent=currentLang==='uz'?'W A S D / ← ↑ → ↓ — yurish · sichqoncha — qarash · Q / E — past / yuqori · Shift — tezroq · Esc — chiqish':'W A S D / ← ↑ → ↓ — идти · мышь — смотреть · Q / E — вниз / вверх · Shift — быстрее · Esc — выход';
+   $('bHome').textContent=T.bHome; $('bBld').textContent=T.bBld;$('bWall').textContent=T.bWall;$('bWall').title=T.bWallT;$('bUnd').textContent=T.bUnd;$('bUnd').title=T.bUndT; $('bAnim').textContent=T.bAnim;$('bKip').textContent=currentLang==='uz'?'KIPiA':'КИП'; if(KIP.fltRedraw&&KIP.on)KIP.fltRedraw();$('bMnt').textContent=currentLang==='uz'?'Montaj':'Монтаж';$('bCbl').textContent=currentLang==='uz'?'Kabellar':'Кабели';if(CBL.redraw)CBL.redraw();if(MNT.redraw)MNT.redraw(); $('bLbl').textContent=T.bLbl;$('bIlk').textContent=currentLang==='uz'?'⛨ Blokirovkalar':'⛨ Блокировки';$('bAnl').textContent=currentLang==='uz'?'⚗ Tahlillar':'⚗ Анализы';$('bWalk').textContent=currentLang==='uz'?'🚶 Birinchi shaxsdan':'🚶 От первого лица';$('walkHint').textContent=currentLang==='uz'?'W A S D / ← ↑ → ↓ — yurish · sichqoncha — qarash · Q / E — past / yuqori · Shift — tezroq · Esc — chiqish':'W A S D / ← ↑ → ↓ — идти · мышь — смотреть · Q / E — вниз / вверх · Shift — быстрее · Esc — выход';
    $('bHelp').title=T.bHelpTitle;
    tabModel.textContent=T.tabModel; tabCut.textContent=T.tabCut; $('tabStart').textContent=lang==='uz'?'Zavodni ishga tushirish':'Пуск завода';$('tabIlk').textContent=lang==='uz'?'⛨ Blokirovkalar':'⛨ Блокировки';if(KIP.deptRedraw)KIP.deptRedraw();if(typeof ilkFill==='function')ilkFill();$('tabBuild').textContent=lang==='uz'?'Qurilish':'Строительство';if(BU.inited){buBuildPanel();buPaint();buFollowUI();$('buToday').textContent=lang==='uz'?'Bugun':'Сегодня';$('buMore').textContent=(lang==='uz'?'Obyektlar':'Объекты')+(bubar.classList.contains('open')?' ▾':' ▴')} $('suMore').textContent=(lang==='uz'?'Bosqichlar':'Этапы')+($('subar').classList.contains('open')?' ▾':' ▴');{const m=$('suMode');m.options[0].text=lang==='uz'?'Ta’mirdan keyin':'После ремонта';m.options[1].text=lang==='uz'?'Noldan':'С нуля';if(typeof suFollowUI==='function')suFollowUI()}if(SU.inited){suBuildPanel();if(SU.on)suPaint()}
    bCutFab.title=T.tabCut; bCutFab.setAttribute('aria-label',T.tabCut);

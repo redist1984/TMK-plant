@@ -44,6 +44,7 @@ kip.html              + kip-data.js
 docs.html             индекс PDF: путь -> заголовок (RU/UZ)
 analyses-data.js      данные: приборы, анализы и т. п.
 interlocks-data.js
+pipe-fittings.js      арматура, фланцы, переходы и мелкие ответвления труб в 3D-модели
 kip-data.js
 montage.html          + montage-data.js (запасные данные, генерирует tools/build-montage.js), montage-source.js (номер таблицы, здесь пустой), montage-parse.js (чтение таблицы), montage.js (обновление и правила статусов)
 eq-uz.js              переводы описаний оборудования на узбекский
