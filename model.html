@@ -769,8 +769,8 @@ const E = [
  {t:'SM-12303A~D',k:'larm',X:5373.414,Y:2472.385,base:4.1,plan:'HCL26040-00/-03'},
  // railway: access line and station tracks 1–6, traced from genplan UZLS-3147-4T100-01 Rev.E (1520 mm gauge)
  // raised track 6 in store 121 (project 06-П/2025-14.00-01-АС, LINE PROGRESS BUILDING): rail head 0.000,
- // store floor −1.800; r.c. wall 2.0 m on Фпл1 (−2.620), cantilever platforms 1.5 m both sides, buffer stop УП1 + ladder Л1 at the east end
- {t:'RW-6',k:'rtrack',a:[5364.83,2240.7],b:[5364.83,2315.8],plan:'06-П/2025-14.00-01-АС'},
+ // стена 2,0 м, площадки 1,5 м с двух сторон, упор УП1 и лестница Л1 у восточного конца; рельс +1,500, пол склада −0,300 (в модели 0)
+ {t:'RW-6',k:'rtrack',a:[5364.83,2240.75],b:[5364.83,2315.83],plan:'06-П/2025-14.00-01-АС'},
  {t:'EXT-G2',k:'extgas',pts:[[5515.6, 2620.13],[5212.32, 2622.52],[5213.93, 2526.74],[5216.7, 2297.05]],ug:2,hcomp:[5245.33,5356.36,5467.39],vcomp:2484.73,meter:2307.45,grp:2298.15,plan:'ГСН 12/792, л. 17'},
 {t:'EXT-B0',k:'extline',col:0x2F7FD0,w:.9,pts:[[5217.76, 2394.48],[5177.26, 2393.8],[5173.88, 2594.67],[5189.58, 2594.93],[5190.58, 2618.56],[5191.02, 2710.98],[5190.82, 2728.98]],wells:[[5217.76, 2394.48]],plan:'НВ, л. 2 (план с сетями В0 М1:500)'},
 {t:'EXT-KL10',k:'extline',col:0xD8452B,w:1.2,pts:[[5257.34, 2425.55],[5221.85, 2424.95],[5220.58, 2583.46],[5195.58, 2583.03],[5193.12, 2729.01]],posts:50,plan:'/2026-07-ЭС, л. 7'},
@@ -791,7 +791,7 @@ const E = [
 {t:'RM-11',k:'mach',type:'mig',X:5341.08,Y:2561.98,col:0xD9442B,plan:'План РМУ 142'},
 {t:'RM-12',k:'mach',type:'gas',X:5341.08,Y:2563.68,plan:'План РМУ 142'},
 {t:'RM-13',k:'mach',type:'press',X:5341.98,Y:2567.98,col:0x3F6FA0,plan:'План РМУ 142'},
-{t:'RW-1…6',k:'railnet',lines:{"1": [[5395.25, 2065.32], [5395.26, 2161.04], [5395.27, 2523.97]], "2": [[5391.03, 2207.59], [5390.58, 2229.84], [5390.45, 2241.91], [5390.47, 2419.02], [5391.92, 2450.64], [5393.51, 2468.25], [5395.28, 2487.51]], "L": [[5395.25, 2169.41], [5393.52, 2185.19], [5378.25, 2322.74]], "3": [[5386.23, 2250.74], [5385.8, 2272.79], [5385.68, 2284.83], [5385.69, 2523.81]], "4": [[5381.44, 2293.88], [5381, 2315.51], [5380.88, 2327.5], [5380.9, 2523.71]], "5": [[5378.25, 2322.74], [5376.94, 2342.04], [5376.1, 2361.35], [5376.12, 2523.62]], "6": [[5395.25, 2082.32], [5395.22, 2088.44], [5395.13, 2094.17], [5394.98, 2099.56], [5394.78, 2104.63], [5394.5, 2109.4], [5394.19, 2113.89], [5393.82, 2118.13], [5393.38, 2122.14], [5392.91, 2125.95], [5392.37, 2129.57], [5391.79, 2133.04], [5391.16, 2136.37], [5390.48, 2139.59], [5389.75, 2142.73], [5388.97, 2145.8], [5388.16, 2148.83], [5387.3, 2151.85], [5386.4, 2154.88], [5385.45, 2157.93], [5384.46, 2161.03], [5384.2, 2161.86], [5382.84, 2165.7], [5381.33, 2169.51], [5375.76, 2183.31], [5372.89, 2191.01], [5370.44, 2198.9], [5368.42, 2206.86], [5366.85, 2214.93], [5365.72, 2223.11], [5365.05, 2231.29], [5364.83, 2239.52], [5364.83, 2315.83]]},stops:[[5395.28, 2524.87], [5385.7, 2524.87], [5380.9, 2524.87], [5376.12, 2524.87], [5364.83, 2313.48]],plan:'UZLS-3147-4T100-01 Rev.E'},
+{t:'RW-1…6',k:'railnet',lines:{"1": [[5395.25, 2065.32], [5395.26, 2161.04], [5395.27, 2523.97]], "2": [[5391.03, 2207.59], [5390.58, 2229.84], [5390.45, 2241.91], [5390.47, 2419.02], [5391.92, 2450.64], [5393.51, 2468.25], [5395.28, 2487.51]], "L": [[5395.25, 2169.41], [5393.52, 2185.19], [5378.25, 2322.74]], "3": [[5386.23, 2250.74], [5385.8, 2272.79], [5385.68, 2284.83], [5385.69, 2523.81]], "4": [[5381.44, 2293.88], [5381, 2315.51], [5380.88, 2327.5], [5380.9, 2523.71]], "5": [[5378.25, 2322.74], [5376.94, 2342.04], [5376.1, 2361.35], [5376.12, 2523.62]], "6": [[5395.25, 2082.32], [5395.22, 2088.44], [5395.13, 2094.17], [5394.98, 2099.56], [5394.78, 2104.63], [5394.5, 2109.4], [5394.19, 2113.89], [5393.82, 2118.13], [5393.38, 2122.14], [5392.91, 2125.95], [5392.37, 2129.57], [5391.79, 2133.04], [5391.16, 2136.37], [5390.48, 2139.59], [5389.75, 2142.73], [5388.97, 2145.8], [5388.16, 2148.83], [5387.3, 2151.85], [5386.4, 2154.88], [5385.45, 2157.93], [5384.46, 2161.03], [5384.2, 2161.86], [5382.84, 2165.7], [5381.33, 2169.51], [5375.76, 2183.31], [5372.89, 2191.01], [5370.44, 2198.9], [5368.42, 2206.86], [5366.85, 2214.93], [5365.72, 2223.11], [5365.05, 2231.29], [5364.83, 2239.52], [5364.83, 2315.83]]},stops:[[5395.28, 2524.87], [5385.7, 2524.87], [5380.9, 2524.87], [5376.12, 2524.87]],plan:'UZLS-3147-4T100-01 Rev.E'},
  {t:'SM-12303A~D',k:'rail',norails:1,X:5376.26,y:[2414.07,2484.07],pl:{x:[5370.77,5373.77],y:[2428.31,2474.69],top:3.8,ax:[2428.49,2432.49,2438.49,2444.49,2450.49,2456.49,2462.49,2468.49,2474.49],row:[5371.37,5373.17],open:[2436.385,2448.385,2460.385,2472.385]},plan:'3147-5G123-05'},
  {t:'VE-12301AB',k:'atank',X:5346.42,Y:2462.09,d:24,h:14,R:24,base:1.2,nso:'3147-5H123-01-01',plan:'3147-5G123-05'},
  {t:'TW-12301',k:'scrtw',X:5346.41,Y:2428.59,d:0.53,h:4.48,base:17.7,roof:18.4,sup:[[5345.28,2438.45],[5345.28,2450.376]],dims:'Ø530 × ≈4477; N1 DN200 вход воздушек VT-12301/12302 от VE-12301A/B (180°, EL 20,065), N4 DN200 выход в атмосферу',plan:'3147-5G123-05, 5G123-06, штуцеры 5G123-09, изометрии 5G123-19-002/-003',nso:'3147-5H123-04-01'},
@@ -944,9 +944,9 @@ const E = [
  {t:'131AT11',k:'cabs',X:5237.303,Y:2459.215,y0:1.5,h:0.6,ax:'y',fr:1,sub:1,pw:1,col:0xD7D9D6,c:[[0,0,0.75,0.3,'131AT11']],dims:'внутри здания; щит переключения двух вводов (АВР); место и поворот — с листа, привязка к осям; низ на 1,5 м от пола — по схеме щита; размер корпуса в проекте не указан: в плане показан условный знак листа, высота условная',plan:'3147-5D131.2-03 Rev.B'},
  {t:'131ALE11',k:'cabs',X:5237.903,Y:2459.275,y0:1.5,h:0.6,ax:'y',fr:1,sub:1,pw:1,col:0xD7D9D6,c:[[0,0,0.75,0.3,'131ALE11']],dims:'внутри здания; щит аварийного освещения; место и поворот — с листа, привязка к осям; низ на 1,5 м от пола — по схеме щита; размер корпуса в проекте не указан: в плане показан условный знак листа, высота условная',plan:'3147-5D131.2-03 Rev.B'},
  {t:'131MEP11',k:'cabs',X:5253.045,Y:2463.005,y0:1.3,h:0.6,ax:'x',fr:-1,sub:1,pw:1,col:0xD7D9D6,c:[[0,0,0.43,0.71,'131MEP11']],dims:'внутри здания; ящик ремонтного питания; место и поворот — с листа, привязка к осям; низ на 1,3 м от пола — общее примечание проекта; размер корпуса в проекте не указан: в плане показан условный знак листа, высота условная',plan:'3147-5D131.2-03 Rev.B'},
- {t:'131AP12',k:'cabs',X:5233.642,Y:2481.12,y0:1.5,h:0.6,ax:'x',fr:-1,sub:1,pw:1,col:0xD7D9D6,c:[[0,0,0.3,0.75,'131AP12']],dims:'внутри здания; силовой щит; место и поворот — с листа, привязка к осям; низ на 1,5 м от пола — по схеме щита; размер корпуса в проекте не указан: в плане показан условный знак листа, высота условная',plan:'3147-5D131.2-04 Rev.B'},
- {t:'131ALE12',k:'cabs',X:5234.4,Y:2481.12,y0:1.5,h:0.6,ax:'x',fr:-1,sub:1,pw:1,col:0xD7D9D6,c:[[0,0,0.3,0.75,'131ALE12']],dims:'внутри здания; щит аварийного освещения; место и поворот — с листа, привязка к осям; низ на 1,5 м от пола — по схеме щита; размер корпуса в проекте не указан: в плане показан условный знак листа, высота условная',plan:'3147-5D131.2-04 Rev.B'},
- {t:'131AT12',k:'cabs',X:5234.4,Y:2480.82,y0:1.5,h:0.6,ax:'x',fr:-1,sub:1,pw:1,col:0xD7D9D6,c:[[0,0,0.3,0.75,'131AT12']],dims:'внутри здания; щит переключения двух вводов (АВР); место и поворот — с листа, привязка к осям; низ на 1,5 м от пола — по схеме щита; размер корпуса в проекте не указан: в плане показан условный знак листа, высота условная',plan:'3147-5D131.2-04 Rev.B'},
+ {t:'131AP12',k:'cabs',X:5233.642,Y:2481.21,y0:1.5,h:0.6,ax:'x',fr:-1,sub:1,pw:1,col:0xD7D9D6,c:[[0,0,0.3,0.75,'131AP12']],dims:'внутри здания; силовой щит; место и поворот — с листа, привязка к осям; низ на 1,5 м от пола — по схеме щита; размер корпуса в проекте не указан: в плане показан условный знак листа, высота условная',plan:'3147-5D131.2-04 Rev.B'},
+ {t:'131ALE12',k:'cabs',X:5234.4,Y:2481.21,y0:1.5,h:0.6,ax:'x',fr:-1,sub:1,pw:1,col:0xD7D9D6,c:[[0,0,0.3,0.75,'131ALE12']],dims:'внутри здания; щит аварийного освещения; место и поворот — с листа, привязка к осям; низ на 1,5 м от пола — по схеме щита; размер корпуса в проекте не указан: в плане показан условный знак листа, высота условная',plan:'3147-5D131.2-04 Rev.B'},
+ {t:'131AT12',k:'cabs',X:5234.4,Y:2480.71,y0:1.5,h:0.6,ax:'x',fr:-1,sub:1,pw:1,col:0xD7D9D6,c:[[0,0,0.3,0.75,'131AT12']],dims:'внутри здания; щит переключения двух вводов (АВР); место и поворот — с листа, привязка к осям; низ на 1,5 м от пола — по схеме щита; размер корпуса в проекте не указан: в плане показан условный знак листа, высота условная',plan:'3147-5D131.2-04 Rev.B'},
  {t:'131MEP12',k:'cabs',X:5233.651,Y:2478.599,y0:-3.6,h:0.6,ax:'y',fr:-1,sub:1,pw:1,col:0xD7D9D6,c:[[0,0,0.71,0.43,'131MEP12']],dims:'внутри здания; ящик ремонтного питания; место и поворот — с листа, привязка к осям; низ на 1,3 м от пола — общее примечание проекта; размер корпуса в проекте не указан: в плане показан условный знак листа, высота условная',plan:'3147-5D131.2-04 Rev.B'},
  {t:'132AL11',k:'cabs',X:5312.585,Y:2490.96,y0:1.2,h:0.6,ax:'x',fr:1,sub:1,pw:1,col:0xD7D9D6,c:[[0,0,0.3,0.75,'132AL11']],dims:'внутри здания; щит освещения; место и поворот — с листа, привязка к осям; центр на 1,5 м от пола — по схеме щита; размер корпуса в проекте не указан: в плане показан условный знак листа, высота условная; к стене модели придвинут на 0,55 м',plan:'3147-5D132-04 Rev.B'},
  {t:'132AT11',k:'cabs',X:5312.225,Y:2489.73,y0:1.5,h:0.6,ax:'x',fr:-1,sub:1,pw:1,col:0xD7D9D6,c:[[0,0,0.3,0.75,'132AT11']],dims:'внутри здания; щит переключения двух вводов (АВР); место и поворот — с листа, привязка к осям; низ на 1,5 м от пола — по схеме щита; размер корпуса в проекте не указан: в плане показан условный знак листа, высота условная',plan:'3147-5D132-04 Rev.B'},
@@ -2079,7 +2079,7 @@ function start(){
  am('plinth',{color:0xffffff,roughness:.95,map:TX.brick}); am('glass',{color:0xffffff,roughness:.25,metalness:.3,map:TX.win});
  am('cblue',{color:0x1F78C4,roughness:.5}); am('cteal',{color:0x22AFB3,roughness:.5}); am('cgreen',{color:0x6DBE45,roughness:.5});
  am('door',{color:0xAEB4B8,roughness:.6}); am('gate',{color:0xffffff,roughness:.6,map:TX.gate}); am('canopy',{color:0xDCDFE1,roughness:.6});
- am('concW',{color:0xE4E3DE,roughness:.9}); am('bronze',{color:0x8C6A56,roughness:.45,metalness:.45}); am('lattice',{color:0xffffff,roughness:.7,map:TX.lattice});
+ am('blk',{color:0x17191b,roughness:.8}); am('inW',{color:0xDAD7CE,roughness:.95}); am('concW',{color:0xE4E3DE,roughness:.9}); am('bronze',{color:0x8C6A56,roughness:.45,metalness:.45}); am('lattice',{color:0xffffff,roughness:.7,map:TX.lattice});
  am('cwall',{color:0xffffff,roughness:.2,metalness:.35,map:TX.cwall}); am('fasciaW',{color:0xF4F5F4,roughness:.6}); am('stairD',{color:0x3E4346,roughness:.6,metalness:.3});
  mk('frameW',{color:0x9DA29D,roughness:.85}); /* etagere columns and beams: concrete grey, not white */ mk('bldgG',{color:0xDDE4E6,transparent:true,opacity:.16,depthWrite:false,roughness:.4}).userData.arch=1; mk('frameC',{color:0x35AFCF,roughness:.5}); mk('railY',{color:0xE6BE1E,roughness:.5,metalness:.2});
  // world-scaled UVs (1 texture tile = 1/s m) so ribs/bricks keep their real size on every wall
@@ -2161,6 +2161,15 @@ function start(){
    [5315.61,5319.96,5324.61].forEach(X=>[2577.12,2581.32].forEach(Y=>add(X-.12,X+.12,Y-.12,Y+.12,3.82,5.2,M.steelDark))); // posts on the guardhouse columns
    add(5303.86,5304.01,2576.97,2581.47,5.5,6.6,M.white);                                     // sign fascia at 6,600
    add(5304.06,5306.66,2578.22,2580.22,5.5,7.8,M.canopy)}                                   // sign box 2,6 × 2,0 to 7,800
+ // внутренние стены и перегородки по планам этажей (3147-5J101/113/115-137/131.1/131.2/132/133.1/135, Rev.B–C 2026): [X0,X1,Y0,Y1,низ,верх]; проёмы дверей вырезаны
+ const IW={b132:[[5306.37,5306.57,2483.73,2489.53,0,6],[5296.77,5296.97,2483.38,2489.88,0,0.3]],
+   b113:[[5289.26,5289.46,2317.55,2323.65,0,5.08],[5289.26,5296.86,2323.65,2323.85,0,5.08],[5289.46,5296.96,2320.65,2320.85,0,5.08],[5292.26,5292.46,2317.48,2320.65,0,5.08]],
+   b131:[[5233.05,5237.6,2459.59,2459.81,0,4],[5237.55,5237.75,2452.44,2463.34,0,4]],
+   b1312:[[5233.15,5239.75,2480.86,2481.06,0,4.2]],
+   b101:[[5231.15,5238.95,2507.46,2507.66,0,4.3],[5231.5,5238.6,2510.15,2510.35,0,4.3]],
+   b1331:[[5309.27,5309.47,2419.49,2419.69,0,4.2],[5309.47,5310.47,2419.49,2419.69,2.4,4.2],[5310.47,5314.17,2419.49,2419.69,0,4.2]],
+   b135:[[5237.45,5237.69,2283.17,2289.17,0,4.7],[5230.39,5237.69,2283.03,2283.27,0,4.7]],
+   b115:[[5252.15,5252.35,2420.59,2429.44,0,4.88],[5237.15,5237.35,2420.94,2428.99,0,4.88],[5234.15,5234.35,2422.89,2429.49,0,4.88],[5231.15,5234.15,2422.89,2423.09,0,4.88],[5234.15,5234.35,2422.89,2429.49,5,8.78],[5231.15,5232.92,2422.89,2423.09,5,8.78],[5232.92,5233.92,2422.89,2423.09,7.4,8.78],[5233.92,5234.15,2422.89,2423.09,5,8.78],[5234.15,5234.35,2422.89,2429.49,8.9,14.48],[5231.15,5232.92,2422.89,2423.09,8.9,14.48],[5232.92,5233.92,2422.89,2423.09,11.3,14.48],[5233.92,5234.15,2422.89,2423.09,8.9,14.48],[5234.15,5234.35,2422.89,2429.49,14.6,18.98],[5231.15,5232.92,2422.89,2423.09,14.6,18.98],[5232.92,5233.92,2422.89,2423.09,17.0,18.98],[5233.92,5234.15,2422.89,2423.09,14.6,18.98],[5258.97,5259.17,2420.54,2424.19,8.9,14.48],[5258.97,5259.17,2424.19,2425.69,11.3,14.48],[5258.97,5259.17,2425.69,2429.49,8.9,14.48],[5258.97,5259.17,2422.89,2429.49,14.6,18.98],[5234.35,5234.75,2422.89,2423.09,14.6,18.98],[5234.75,5235.75,2422.89,2423.09,17.0,18.98],[5235.75,5241.89,2422.89,2423.09,14.6,18.98],[5241.89,5242.89,2422.89,2423.09,17.0,18.98],[5242.89,5243.75,2422.89,2423.09,14.6,18.98],[5243.75,5245.25,2422.89,2423.09,17.0,18.98],[5245.25,5257.07,2422.89,2423.09,14.6,18.98],[5257.07,5258.57,2422.89,2423.09,17.0,18.98],[5258.57,5258.97,2422.89,2423.09,14.6,18.98],[5243.15,5243.35,2423.09,2429.49,14.6,18.98]]};
  // склад 121 по 3147-5Jg121-06…09 Rev.E. Пол склада на чертеже −0,300, в модели земля и пол на 0: бортик оси 11 показан высотой 0,3 м от пола
  function buildStore(g,b,loc){
    const [XA,XB]=b.x,[Y1,Y11]=b.y,ax=[...Array(11)].map((_,i)=>Y1+7.5*i);
@@ -2189,6 +2198,21 @@ function start(){
    {const w=x=>[[x,Y11+.15,0],[x,Y11+.1,3.5],[x,Y11-.15,3.5],[x,Y11-.15,0]];prism(w(xs),w(XB-.7),M.concW)}
    box(XA+.7,xo,Y11-.1,Y11+.1,0,.3,M.concW);                                                // разрез 3-3: бортик 200 × 300
  }
+ // Путь № 6: продольный профиль — «Проект ПЖ» (06-П/2025), лист «6-путь»: головка рельса = земляное полотно + 0,90;
+ // 374,27 у ПК0+35 → подъём 12,4 ‰ на 115 м → 375,70 (+1,500) с ПК1+50 до упора ПК2+22. Остальные пути 374,29 — в модели головка 0,30.
+ const RW6={end:[5364.83,2315.83],
+   head(s){return s<35?.07:s<137.6?.07+(s-35)*.01243:s<162.4?1.5-(162.4-s)**2/4000:1.5},
+   pts(pl){let t=0;const q=[];for(let i=pl.length-1;i>0;i--){const[a,b]=[pl[i],pl[i-1]],L=Math.hypot(a[0]-b[0],a[1]-b[1]),n=Math.ceil(L/4);for(let k=0;k<n;k++)q.push([a[0]+(b[0]-a[0])*k/n,a[1]+(b[1]-a[1])*k/n,222-t-L*k/n]);t+=L}
+     q.push([...pl[0],222-t]);return q.reverse().map(([x,y,s])=>[x,y,Math.max(0,this.head(s)-.3)])},
+   // насыпь: щебень 3,20 м поверху, полотно 7,1 м, откосы 1:1,5 («Тип 1»), до подпорной стенки ПС1
+   bank(pl){const V=[],R=[];pl.forEach((p,i)=>{if(p[1]>2240.8)return;const a=pl[Math.max(0,i-1)],b=pl[Math.min(pl.length-1,i+1)],L=Math.hypot(b[0]-a[0],b[1]-a[1])||1,nx=-(b[1]-a[1])/L,ny=(b[0]-a[0])/L,h=p[2]+.3;if(p[2]<.02)return;
+       const f=h-.9,t=h-.2,pr=f>0?[[3.55+1.5*f,0],[3.55,f],[1.6+1.5*.7,f],[1.6,t]]:[[1.6+1.5*t,0],[1.6+1.5*t,0],[1.6+1.5*t,0],[1.6,t]];
+       R.push([...pr.map(([w,z])=>[-w,z]),...pr.slice().reverse()].map(([w,z])=>P(p[0]+nx*w,p[1]+ny*w,z)))});
+     const tri=(a,b,c)=>V.push(a.x,a.y,a.z,b.x,b.y,b.z,c.x,c.y,c.z);
+     for(let i=1;i<R.length;i++)for(let k=0;k<7;k++){tri(R[i-1][k],R[i][k],R[i][k+1]);tri(R[i-1][k],R[i][k+1],R[i-1][k+1])}
+     const e=R[R.length-1];for(let k=1;k<7;k++)tri(e[0],e[k+1],e[k]);
+     const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(V,3));g.computeVertexNormals();
+     if(!M.gravel){M.gravel=new THREE.MeshStandardMaterial({color:0x9b9384,roughness:1,side:THREE.DoubleSide});mats.push(M.gravel)}return new THREE.Mesh(g,M.gravel)}};
  function buildBld(b){
    const g=new THREE.Group(); const C=P((b.x[0]+b.x[1])/2,(b.y[0]+b.y[1])/2,0); g.position.copy(C);
    const loc=(X,Y,h)=>P(X,Y,h).sub(C);
@@ -2241,6 +2265,7 @@ function start(){
        if(!p.noBridge)g.add(along==='x'?bx(span-1.2,.9,1.0,M.crane,c.x,p.crane+.45,c.z+len*.15):bx(1.0,.9,span-1.2,M.crane,c.x-len*.15,p.crane+.45,c.z))}
      if(p.hoist){const len=Math.max(sx,sz);g.add(sx>sz?bx(len-.6,.35,.25,M.steelDark,c.x,p.hoist,c.z):bx(.25,.35,len-.6,M.steelDark,c.x,p.hoist,c.z))}
    });
+   (IW[b.id]||[]).forEach(([x0,x1,y0,y1,z0,z1])=>{const c=loc((x0+x1)/2,(y0+y1)/2,0),m=bx(y1-y0,z1-z0,x1-x0,M.inW,c.x,(z0+z1)/2,c.z);edges(m);g.add(m)});
    if(shells.length)skinBuilding(b,g,C,shells);
    if(EXTRA[b.id])EXTRA[b.id](g,shells,b);
    (b.below||[]).forEach(u=>{const sx=u.y[1]-u.y[0],sz=u.x[1]-u.x[0],c=loc((u.x[0]+u.x[1])/2,(u.y[0]+u.y[1])/2,0),h=u.top-u.bottom;
@@ -4424,13 +4449,33 @@ function start(){
      // Built in a local frame along the track axis a→b; group rotated to the axis bearing.
      const a=P(o.a[0],o.a[1],0),b=P(o.b[0],o.b[1],0),d=new THREE.Vector3().subVectors(b,a),L=d.length();
      const sb=(w,h,l,x,y,z,m)=>{const q=new THREE.Mesh(new THREE.BoxGeometry(w,h,l),m);q.position.set(x,y,z);g.add(q);return q};
-     sb(2.0,.08,L,0,.04,L/2,M.conc);                                       // top of the r.c. wall (beams P1)
-     [-1,1].forEach(s=>{sb(1.5,.06,L,s*1.75,.12,L/2,M.steelDark);         // platform grating 1.5 m
-       for(let z=0;z<=L+.01;z+=3){sb(.06,1.0,.06,s*2.47,.65,Math.min(z,L),M.steelDark)}
-       sb(.05,.05,L,s*2.47,1.15,L/2,M.steelDark);sb(.04,.04,L,s*2.47,.65,L/2,M.steelDark)});
-     sb(3.0,.4,.4,0,-1.1,-.2,M.conc);                                       // retaining wall ПС1 (mostly below grade)
-     const st=sb(1.9,1.0,.6,0,.7,L-.6,M.crane);                            // buffer stop УП1
-     const lad=sb(.8,.08,2.6,0,-.9,L+1.0,M.steel);lad.rotation.x=-.75;    // ladder Л1 down to the store floor
+     // 06-П/2025-14.00-01-АС: головка рельса +1,500 (375,70 — проект ПЖ и 3147-5Hg121-05), верх стены на 0,22 ниже
+     const T=1.28,br=(x0,y0,x1,y1,z,w,m)=>{const l=Math.hypot(x1-x0,y1-y0),q=sb(w,l,w,(x0+x1)/2,(y0+y1)/2,z,m);q.rotation.z=Math.atan2(x0-x1,y1-y0);return q};
+     sb(2.0,T,L,0,T/2,L/2,M.concW);                                        // стена 2,0 м с балками Р1 поверху
+     // Как построено (фото владельца 27.12.2026; размеры сняты по фото от колеи 1520): площадки 0,85 м на 0,57 м выше рельса на парных
+     // подкосах от подошвы стены, шаг 3 м; у упора последние 5 м — проход вровень со стеной, три ступени наверх; с запада две ступени на стенку ПС1
+     const A=1.87,W=.85,U=2.07,C=A+W/2,O=A+W,zw=.9,ze=L-5,D=M.steelDark;
+     sb(8,T+.4,.5,0,(T-.4)/2,-.25,M.concW);                                              // подпорная стенка ПС1 поперёк пути
+     const rl=(s,z0,z1,h0,h1,n)=>{const l=Math.hypot(z1-z0,h1-h0),an=-Math.atan2(h1-h0,z1-z0);
+       [.5,1].forEach(h=>{sb(.045,.045,l,s*O,(h0+h1)/2+h,(z0+z1)/2,D).rotation.x=an});for(let k=0;k<=n;k++){const u=k/n;sb(.045,1.12,.045,s*(O+.02),h0+(h1-h0)*u+.44,z0+(z1-z0)*u,D)}};
+     [-1,1].forEach(s=>{const deck=(z0,z1,y)=>{const l=z1-z0,c=(z0+z1)/2;sb(W,.012,l,s*C,y-.006,c,M.grate||D);[A+.04,O-.04].forEach(x=>sb(.07,.18,l,s*x,y-.1,c,D));[z0+.035,z1-.035].forEach(z=>sb(W,.18,.07,s*C,y-.1,z,D))};
+       deck(zw,ze,U);deck(ze+.75,L,T);
+       for(let z=zw+.3;z<L-.2;z+=3){const lo=z>ze+.4,y=lo?T-.19:U-.19;br(s*1.06,0,s*(lo?O-.5:O-.12),y,z,.12,D);sb(O-.45-1,.14,.08,s*(1+(O-.45-1)/2),lo?T-.1:T-.12,z,D);sb(.32,.12,.08,s*1.16,.45,z,D);
+         if(!lo)br(s*1.42,T-.05,s*(A+.08),y,z+.12,.1,D)}
+       rl(s,zw,ze,U,U,Math.round(ze-zw));rl(s,ze,ze+.75,U,T,1);rl(s,ze+.75,L,T,T,4);
+       for(let k=1;k<=3;k++)sb(W-.08,.03,.24,s*C,U-(U-T)*k/4,ze+.1+.19*(k-.5),D);                    // ступени к проходу у упора
+       [A+.02,O-.02].forEach(x=>{const l=Math.hypot(.75,U-T);sb(.03,.18,l,s*x,(U+T)/2-.09,ze+.375,D).rotation.x=Math.atan2(U-T,.75)});
+       [1,2].forEach(k=>{const y=U-(U-T)*k/3;sb(W,.03,.4,s*C,y,zw-.4*k+.2,D);[A+.05,O-.05].forEach(x=>sb(.05,y-T,.05,s*x,(y+T)/2,zw-.4*k+.05,D))})});
+     // упор УП1 (лист АС-8 и фото): по паре наклонных стоек из рельсов на каждой нитке, сверху брус 220 × 220 в шесть полос и диск
+     {const zc=L-4.6,H=1.5;[-.76,.76].forEach(x=>{[-1,1].forEach(e=>{const l=Math.hypot(.32,1.0),q=sb(.13,l,.07,x,H+.48,zc+e*.22,D);q.rotation.x=-e*Math.atan2(.32,1)});sb(.13,.62,.13,x,H+1.22,zc,D);sb(.3,.03,.24,x,H+.01,zc-.4,D);sb(.3,.03,.24,x,H+.01,zc+.4,D)});
+       [[.95,.0],[.12,.36],[.12,-.36],[.42,.22],[.42,-.22]].forEach(([y,z])=>sb(1.72,.07,.05,0,H+y,zc+z,D));
+       for(let k=0;k<6;k++)sb(.36,.22,.22,-.9+.36*k,H+1.3,zc-.18,k%2?M.blk||D:M.white);sb(2.1,.05,.2,0,H+1.16,zc-.18,D);
+       const d=new THREE.Mesh(new THREE.CylinderGeometry(.27,.27,.02,28),M.steel);d.rotation.x=Math.PI/2;g.add(d);const w=sb(.01,.01,.01,0,H+1.3,zc-.04,D);d.position.copy(w.position);d.rotation.y=w.rotation.y}
+     // лестница Л1 (лист АС-9): шесть ступеней по 200 мм, ширина 1,0 м, вылет 0,955 м, поручень 1,0 м
+     for(let i=1;i<=6;i++)sb(1,.03,.19,0,T-.2*i,L+.15+.113*(i-1)+.095,M.steelDark);
+     [-.5,.5].forEach(x=>{const A=[L+.02,T],B=[L+.9,0],l=Math.hypot(B[0]-A[0],B[1]-A[1]),an=Math.atan2(B[0]-A[0],B[1]-A[1]);
+       const q=sb(.01,l,.18,x,(A[1]+B[1])/2,(A[0]+B[0])/2,M.steelDark);q.rotation.x=an;
+       [.5,1].forEach(h=>{const w=sb(.04,l,.04,x,(A[1]+B[1])/2+h,(A[0]+B[0])/2,M.railY);w.rotation.x=an});[.04,.45,.86].forEach(d=>sb(.05,1,.05,x,T-(T/.88)*d+.5,L+.02+d,M.railY))});
      const pts=[[-1,0],[1,0],[1,L],[-1,L],[-1,0]].map(([x,z])=>new THREE.Vector3(x,.03,z));
      const ln=new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts),undergroundMat);ln.computeLineDistances();g.add(ln);
      g.position.copy(a);g.rotation.y=Math.atan2(d.x,d.z)}
@@ -4781,15 +4826,17 @@ function start(){
        vessel(.6,.9,.62,1.06,0,SS,.45,0);tb(V(-.6,.38,-.4),V(-.6,.38,.23),.045,SS);tb(V(-.6,.38,.23),V(.62,.38,.23),.045,SS);tb(V(.62,.38,.23),V(.62,.6,.8),.045,SS)}
      g.position.copy(P(o.X,o.Y,0))}
    else if(o.k==='railnet'){
-     // Track centrelines in plan coords → two rails (±0.76 m) + instanced sleepers every 1.5 m.
+     // Track centrelines in plan coords → two rails (±0.76 m) + instanced sleepers every 1.5 m. Путь № 6 — с подъёмом (RW6)
      const sleepers=[];
-     Object.values(o.lines).forEach(pl=>{for(let i=1;i<pl.length;i++){
-       const a=P(pl[i-1][0],pl[i-1][1],0),b=P(pl[i][0],pl[i][1],0),d=new THREE.Vector3().subVectors(b,a),len=d.length();if(len<.05)continue;
+     Object.entries(o.lines).forEach(([k,pl0])=>{const pl=k==='6'?RW6.pts(pl0):pl0;for(let i=1;i<pl.length;i++){
+       const a=P(pl[i-1][0],pl[i-1][1],pl[i-1][2]||0),b=P(pl[i][0],pl[i][1],pl[i][2]||0),d=new THREE.Vector3().subVectors(b,a),len=d.length();if(len<.05)continue;
        const ang=Math.atan2(d.x,d.z),n=new THREE.Vector3(d.z,0,-d.x).normalize();
-       [-.76,.76].forEach(off=>{const r=new THREE.Mesh(new THREE.BoxGeometry(.08,.16,len+.02),M.steelDark);r.position.copy(a).addScaledVector(d,.5).addScaledVector(n,off);r.position.y=.22;r.rotation.y=ang;g.add(r)});
-       for(let t=.75;t<len;t+=1.5)sleepers.push([a.x+d.x*t/len,a.z+d.z*t/len,ang])}});
+       [-.76,.76].forEach(off=>{const r=new THREE.Mesh(new THREE.BoxGeometry(.08,.16,len+.02),M.steelDark);r.position.copy(a).addScaledVector(d,.5).addScaledVector(n,off);r.position.y+=.22;r.rotation.order='YXZ';r.rotation.y=ang;r.rotation.x=-Math.asin(d.y/len);g.add(r)});
+       if(k==='6'&&(pl[i-1][1]+pl[i][1])/2>2240.75)continue;                       // на эстакаде рельсы лежат на балках Р1
+       for(let t=.75;t<len;t+=1.5)sleepers.push([a.x+d.x*t/len,a.z+d.z*t/len,ang,a.y+d.y*t/len])}
+       if(k==='6')g.add(RW6.bank(pl))});
      const im=new THREE.InstancedMesh(new THREE.BoxGeometry(2.6,.14,.25),M.conc,sleepers.length),m4=new THREE.Matrix4(),q=new THREE.Quaternion(),one=new THREE.Vector3(1,1,1);
-     sleepers.forEach(([x,z,a],i)=>{q.setFromAxisAngle(new THREE.Vector3(0,1,0),a);m4.compose(new THREE.Vector3(x,.07,z),q,one);im.setMatrixAt(i,m4)});g.add(im);
+     sleepers.forEach(([x,z,a,h],i)=>{q.setFromAxisAngle(new THREE.Vector3(0,1,0),a);m4.compose(new THREE.Vector3(x,.07+h,z),q,one);im.setMatrixAt(i,m4)});g.add(im);
      (o.stops||[]).forEach(([X,Y])=>{const st=new THREE.Mesh(new THREE.BoxGeometry(2.4,1.1,.6),M.crane);st.position.copy(P(X,Y,.55));g.add(st)});
    }
    else if(o.k==='larm'){
@@ -5820,18 +5867,17 @@ E.forEach(o=>{const sec=eqSec(o.t)||'G112';const g=build(o);if(!g)return;if(PRIM
   function treeTo(G,p){const key=p.join();if(G.tree[key])return G.tree[key];let bi=0,bd=1e9;G.N.forEach((q,i)=>{const d=dist(p,q);if(d<bd){bd=d;bi=i}});
     const D=G.N.map(()=>Infinity),from=[],fs=[],done=[];D[bi]=0;for(;;){let u=-1;for(let i=0;i<D.length;i++)if(!done[i]&&D[i]<Infinity&&(u<0||D[i]<D[u]))u=i;if(u<0)break;done[u]=1;G.E[u].forEach(([v,l,s])=>{if(D[u]+l<D[v]){D[v]=D[u]+l;from[v]=u;fs[v]=s}})}
     return G.tree[key]={D,from,fs,root:p}}
-  // труба от прибора p к лотку q: отступ от аппарата (м по X и Y), затем оси по порядку; обход аппаратов подобран в cables.js (leg)
-  function legOf(p,q,leg){const[ox,oy,ord]=leg||[0,0,'zxy'],r=[p];let c=[p[0]+ox,p[1]+oy,p[2]];r.push(c);for(const a of ord){c=c.slice();c['xyz'.indexOf(a)]=q['xyz'.indexOf(a)];r.push(c)}
-    return r.filter((x,i,a)=>!i||dist(x,a[i-1])>.01)}
-  CBL.legOf=legOf;
-  function route(G,p,dst,leg){const T=treeTo(G,dst);let b=null;
+  // защитная труба от прибора p до лотка q: вершины подобраны вдоль стен, колонн и площадок (path в cables.js); нет пути — по осям
+  function legOf(p,q,via){const r=[p];let c=p;(via||[[p[0],p[1],q[2]],[p[0],q[1],q[2]]]).forEach(v=>{c=v;r.push(c)});r.push(q);
+    return r.filter((x,i,a)=>!i||dist(x,a[i-1])>.004)}
+  function route(G,p,dst,via){const T=treeTo(G,dst);let b=null;
     G.S.forEach(s=>{const t=near(p,s.a,s.b),q=lerp(s.a,s.b,t),c=Math.abs(p[0]-q[0])+Math.abs(p[1]-q[1])+Math.abs(p[2]-q[2]);
       s.k.forEach(k=>{const w=T.D[k[1]];if(w===Infinity)return;const l=c+.08*(dist(q,G.N[k[1]])+w);if(!b||l<b.l)b={l,q,n:k[1],c,s}})});
     if(!b)return null;const tr=[b.q],ts=[];let u=b.n,sg=b.s;while(u!=null){const p1=G.N[u];if(dist(p1,tr[tr.length-1])>.01){tr.push(p1);ts.push(sg)}sg=T.fs[u];u=T.from[u]}   // ts[i] — участок лотка под шагом tr[i]→tr[i+1], null — перемычка между лотками
-    const q=b.q,con=legOf(p,q,leg);
+    const q=b.q,con=legOf(p,q,via);
     const len=a=>a.slice(1).reduce((s,x,i)=>s+dist(x,a[i]),0);return{con,tr,ts,lc:len(con),lt:len(tr)}}
   // от щита в цехе: труба под потолком не показана на планах — прямой участок по осям на отметке щита
-  function direct(p,q){const con=[p,[p[0],p[1],q[2]],[q[0],p[1],q[2]],q].filter((x,i,a)=>!i||dist(x,a[i-1])>.01);return{con,tr:[],lt:0,lc:con.slice(1).reduce((s,x,i)=>s+dist(x,con[i]),0)}}
+  function direct(p,q,via){const con=legOf(p,q,via);return{con,tr:[],lt:0,lc:con.slice(1).reduce((s,x,i)=>s+dist(x,con[i]),0)}}
   // Лоток и кабели в нём — в одной системе: в каждой вершине оси заданы бок (s) и верх (u), на поворотах — биссектриса. Поэтому стояк продолжает
   // лоток без перекрута, а кабель идёт по своей дорожке от входа до выхода. pos — путь вдоль оси, o — вбок, h — вверх от оси.
   function frame(t){const p=t[3].map(V).filter((q,i,a)=>!i||q.distanceTo(a[i-1])>1e-3),n=p.length-1,UP=new THREE.Vector3(0,1,0),d=[],S=[],U=[],cum=[0];
@@ -5875,14 +5921,18 @@ E.forEach(o=>{const sec=eqSec(o.t)||'G112';const g=build(o);if(!g)return;if(PRIM
         if(!L.some(put)){const l={z:top,c:Array.from({length:K},()=>[])};top+=v.d;L.push(l);put(l)}});
       const kz=Math.min(1,(f.h-.01)/top);byT[t].forEach(v=>{v.h=-f.h/2+(v.h+f.h/2)*kz});   // слоёв больше, чем борт: слои сжаты, чтобы кабели не висели над лотком
       return{n:new Set(byT[t].map(v=>v.o)).size,top,h:f.h,sheet:net.G.trays[t][0],t}})}
-  function build(){CBL.built=true;Object.keys(NET).forEach(k=>{const d=NET[k];if(!d.t||!d.t.length)return;
+  // крепления лотков и труб к конструкциям и распределительные лотки — общие для всех сетей
+  function support(){const a=[],b=[];(CD.sup||[]).forEach(([x,y,z,dx,dy,dz,t])=>{const w=t?.05:.03;bar(a,[x,y,z],[x+dx,y+dy,z+dz],w,w,0,0,0)});
+    (CD.trunk||[]).forEach(([n,p,q])=>{const w=Math.min(.3,.08+n*.025);bar(b,p,q,w,.005,0,-.03,0);[-1,1].forEach(s=>bar(b,p,q,.005,.06,s*w/2,0,0))});
+    [[a,0x5E676B],[b,0xC9D1D3]].forEach(([g,c])=>{if(!g.length)return;const m=meshOf(g,new THREE.MeshStandardMaterial({color:c,metalness:.35,roughness:.55}));m.castShadow=false;CBL.g.add(m)})}
+  function build(){CBL.built=true;support();Object.keys(NET).forEach(k=>{const d=NET[k];if(!d.t||!d.t.length)return;
       const net={k,g:new THREE.Group(),G:graph(d.t),miss:[],con:{},str:{}};net.G.trays=d.t;CBL.g.add(net.g);CBL.nets.push(net);
       const F=net.F=d.t.map(frame);joints(F);
       const tm=meshOf(trayGeo(F),new THREE.MeshStandardMaterial({color:0xC9D1D3,metalness:.35,roughness:.55,side:THREE.DoubleSide,polygonOffset:true,polygonOffsetFactor:1,polygonOffsetUnits:1}));tm.castShadow=false;net.g.add(tm);
       // ось лотка видна только там, где лоток закрыт стеной или аппаратом: на открытом лотке линия читалась как лишний кабель
       const ax=[];d.t.forEach(t=>seg(ax,t[3]));const la=lineOf(ax,new THREE.LineBasicMaterial({color:d.l,transparent:true,opacity:.35,depthFunc:THREE.GreaterDepth,depthWrite:false}));la.renderOrder=995;net.g.add(la);
       const seen={};(d.k||[]).forEach(c=>{const a=posOf(c[1]),o={net,k,dep:c[0],tag:c[1],no:c[2],ty:c[3],sp:c[4],len:c[5],dst:c[6],rem:c[7],eq:a&&a.eq,unit:a&&a.unit};CBL.cab.push(o);
-        if(!a){net.miss.push(c[1]);return}const key=c[1]+c[6];const dst=CD.rooms[c[6]];if(!dst)return;o.r=seen[key]||(seen[key]=k==='kip'||/^(115A|137)/.test(c[6])?route(net.G,a.p,dst,(CD.leg||{})[k==='kip'?c[1]:k+':'+c[1]]):direct(a.p,dst))});
+        if(!a){net.miss.push(c[1]);return}const key=c[1]+c[6];const dst=CD.rooms[c[6]];if(!dst)return;const via=(CD.path||{})[k+':'+key.replace(c[1],c[1]+'>')];o.r=seen[key]||(seen[key]=k==='kip'||/^(115A|137)/.test(c[6])?route(net.G,a.p,dst,via):direct(a.p,dst,via))});
       lay(net,F);
       net.mc=new THREE.MeshStandardMaterial({color:d.c,roughness:.6});net.ml=new THREE.LineBasicMaterial({color:d.l});
       const by={};CBL.cab.forEach(o=>{if(o.net===net&&o.r)(by[o.dep]=by[o.dep]||[]).push(o)});
@@ -7764,12 +7814,12 @@ $('suMode').onchange=e=>{suSetMode(e.target.value);SU.t=0;SU.fc=null;SU.lastFo=n
      const lm=label('ТЭМ18ДМ-'+num,'UTY',null,null,'#f2d24a');[-1,1].forEach(s=>{const pl=new THREE.Mesh(new THREE.PlaneGeometry(2.6,.65),lm);pl.rotation.y=s*Math.PI/2;pl.position.set(s*1.53,2.75,-6.2+s*0);g.add(pl)});
      const out=merge(g);out.userData={len:L,bc:8.6};return out}
    // ---- path along the track centrelines (plan coords), arc-length parametrised ----
-   function mkPath(pl){const p=pl.map(([X,Y])=>P(X,Y,RAIL)),s=[0];for(let i=1;i<p.length;i++)s.push(s[i-1]+p[i].distanceTo(p[i-1]));
+   function mkPath(pl){const p=pl.map(([X,Y,h])=>P(X,Y,RAIL+(h||0))),s=[0];for(let i=1;i<p.length;i++)s.push(s[i-1]+p[i].distanceTo(p[i-1]));
      const at=v=>{v=Math.max(0,Math.min(s[s.length-1],v));let i=1;while(i<s.length-1&&s[i]<v)i++;const t=(v-s[i-1])/((s[i]-s[i-1])||1);return p[i-1].clone().lerp(p[i],t)};
      const sOfY=Y=>{const x=Y-Y0;for(let i=1;i<p.length;i++){if((p[i-1].x-x)*(p[i].x-x)<=0){const t=(x-p[i-1].x)/((p[i].x-p[i-1].x)||1);return s[i-1]+t*(s[i]-s[i-1])}}return s[s.length-1]};
      return{at,sOfY,len:s[s.length-1]}}
    function place(v,path,sc){const a=path.at(sc+v.userData.bc/2),b=path.at(sc-v.userData.bc/2);v.position.copy(a).add(b).multiplyScalar(.5);
-     v.rotation.y=Math.atan2(a.x-b.x,a.z-b.z);v.rotation.x=0;v.visible=v.position.x+Y0>2063}
+     v.rotation.order='YXZ';v.rotation.y=Math.atan2(a.x-b.x,a.z-b.z);v.rotation.x=-Math.atan2(a.y-b.y,Math.hypot(a.x-b.x,a.z-b.z));v.visible=v.position.x+Y0>2063}
    const fade=(m,a,base)=>{const tr=a<.999;if(m.transparent!==tr){m.transparent=tr;m.depthWrite=!tr;m.needsUpdate=true}m.opacity=a*(base??1)};
    const ease=u=>{u=Math.max(0,Math.min(1,u));const a=.18;return u<a?u*u/(2*a*(1-a)):u>1-a?1-(1-u)*(1-u)/(2*a*(1-a)):(u-a/2)/(1-a)};
    const smooth=u=>{u=Math.max(0,Math.min(1,u));return u*u*(3-2*u)};
@@ -7820,13 +7870,13 @@ $('suMode').onchange=e=>{suSetMode(e.target.value);SU.t=0;SU.fc=null;SU.lastFo=n
          const fl=W>.2&&W<.8;st.visible=fl;if(fl){const bottom=A.g.localToWorld(V3(0,0,0)).y+pipeEnd;const p=hw;
            const surf=c.localToWorld(V3(0,2.68-1.34+lev*.88*2.6,0)).y;const L=Math.max(.05,bottom-surf);st.scale.set(1,L,1);st.position.set(p.x,surf+L/2,p.z)}})}}));
    // sulfur: west access line → track 6 → raised track in store 121, dead end at the east stop
-   const sTrack=[WEST,W0,...RN['6']];                                          // turnout from track 1 onto track 6
+   const sTrack=[WEST,W0,...RW6.pts(RN['6'])];                                          // turnout from track 1 onto track 6
    const hops=[0,1,2,3].map(i=>hopperCar(String(95561230+i*23)));
-   // falling sulfur lumps (instanced) + growing piles under the outlets on the store floor (−1,800)
+   // falling sulfur lumps (instanced) + growing piles under the outlets on the store floor (0 в модели, головка рельса +1,5)
    const NL=4*4*28,lump=new THREE.InstancedMesh(new THREE.IcosahedronGeometry(.11,0),RM.sulfurL,NL);lump.frustumCulled=false;lump.visible=false;scene.add(lump);
    const seed=new Float32Array(NL*3).map((_,i)=>((i*9301+49297)%233280)/233280),m4=new THREE.Matrix4(),qq=new THREE.Quaternion(),one=V3(1,1,1);
    const piles=[];for(let i=0;i<16;i++){const pc=new THREE.Mesh(new THREE.ConeGeometry(1.4,1,10),RM.sulfurL);pc.visible=false;scene.add(pc);piles.push(pc)}
-   TRAINS.push(makeTrain({track:sTrack,cars:hops,loco:loco('0523'),frontY:2304.0,phase:70,T:[42,6,36,6,40,10],back:18,
+   TRAINS.push(makeTrain({track:sTrack,cars:hops,loco:loco('0523'),frontY:2302.2,phase:70,T:[42,6,36,6,40,10],back:18,
      work(w,cars){const W=w<0?-1:w;
        const see=W<0?0:Math.min(seg(W,0,.08),1-seg(W,.9,1));                              // body see-through during unloading
        const open=W<0?0:Math.min(seg(W,.06,.12),1-seg(W,.86,.92));
@@ -7835,10 +7885,10 @@ $('suMode').onchange=e=>{suSetMode(e.target.value);SU.t=0;SU.fc=null;SU.lastFo=n
        cars.forEach(c=>{c.userData.gates.forEach(gp=>gp.rotation.x=1.2*open);const L=c.userData.load;L.scale.y=Math.max(.02,lev);L.visible=W<0?false:see>.01||lev<.999});
        const flow=W>.12&&W<.86;lump.visible=flow;
        let pi=0;cars.forEach(c=>{c.updateMatrixWorld();c.userData.outlets.forEach(z=>{const pc=piles[pi++];const base=V3(0,-2.1,z).applyMatrix4(c.matrixWorld);
-         const h=W<0?0:.2+1.3*seg(W,.12,.86);pc.visible=W>=0&&W>.12;pc.scale.set(.4+h*.8,h,.4+h*.8);pc.position.set(base.x,-1.8+h/2,base.z)})});
+         const h=W<0?0:.2+1.3*seg(W,.12,.86);pc.visible=W>=0&&W>.12;pc.scale.set(.4+h*.8,h,.4+h*.8);pc.position.set(base.x,h/2,base.z)})});
        if(!flow)return;const tt=performance.now()/1000;let k=0;
        cars.forEach(c=>{c.userData.outlets.forEach(z=>{for(let j=0;j<28;j++,k++){const f=(seed[k]+tt*1.3)%1;
-         const v=V3((seed[k+NL]-.5)*.9,.55-f*(2.35+.6),z+(seed[k+2*NL]-.5)*.4).applyMatrix4(c.matrixWorld);
+         const v=V3((seed[k+NL]-.5)*.9,.55-f*2.05,z+(seed[k+2*NL]-.5)*.4).applyMatrix4(c.matrixWorld);
          qq.setFromAxisAngle(V3(0,1,0),seed[k]*6.28+tt);m4.compose(v,qq,one.clone().multiplyScalar(.7+seed[k+NL]*.9));lump.setMatrixAt(k,m4)}})});
        lump.instanceMatrix.needsUpdate=true}}));
  }
