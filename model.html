@@ -1049,7 +1049,7 @@ const E = [
  {t:'SM-12101AB',k:'u121',f:'magsep',X:5343.2,Y:2311.55,yb:1.85,sl:0.30145,vend:'Baoding Ruileer, заказной чертёж SM-12101AB',dims:'669 × 600 × 200, 70 мТл на 250 мм, лента B650',plan:'3147-5Hg121-05'},
   // площадки, лестницы и стойки по модели проектировщика (steel-data.js)
   ...Object.keys(window.STEEL_DATA||{}).map(t=>({t,k:'steel',X:STEEL_DATA[t].cols[0][0],Y:STEEL_DATA[t].cols[0][1],plan:/^Эстакада|^Опоры/.test(t)?'модель проектировщика 05.12.2026':/11101A|111$/.test(t)?'3147-5Jg111-11, -14…-16':/VE-11301/.test(t)?'3147-5Jg113-06, -16, -17':'3147-5Jg112-'+(/RE-/.test(t)?'17…21':/FU-/.test(t)?'22':/EX-/.test(t)?'40…44':'07, -14…16, -43')})),
-  ...(window.LV_WELL?[['comm','КС','Колодец связи','3147-5D100.3-12'],['pwr','КЭ','Колодец кабелей 0,4 кВ','3147-5D100.2']].flatMap(([q,p,nm,pl])=>LV_WELL[q].map(([X,Y,r],i)=>({t:p+'-'+(i+1),k:'kwell',X,Y,hx:q==='pwr'?.5:r?.7:.55,hy:q==='pwr'?.5:r?.55:.7,nm,dims:nm+': камера '+(q==='pwr'?'1,0 × 1,0':'1,4 × 1,1')+' м, глубина 1,45 м — размер условный (в проекте ссылка на YD/T 5178-2017); трубы кончаются у стенок, кабели внутри не соединяются; верх показан с вырезом',plan:pl}))):[]),
+  ...(window.LV_WELL?[['comm','КС','Колодец связи','3147-5D100.3-12'],['pwr','КЭ','Колодец кабелей 0,4 кВ','3147-5D100.2']].flatMap(([q,p,nm,pl])=>LV_WELL[q].map(([X,Y,r,up,ph],i)=>({t:p+'-'+(i+1),k:'kwell',X,Y,up:up||0,ph:ph||0,hx:q==='pwr'?.5:r?.7:.55,hy:q==='pwr'?.5:r?.55:.7,nm,dims:nm+': камера '+(q==='pwr'?'1,0 × 1,0':'1,4 × 1,1')+' м, глубина 1,45 м — размер условный (в проекте ссылка на YD/T 5178-2017); трубы кончаются у стенок, кабели внутри не соединяются; верх показан с вырезом'+(up>.3?'; верх на 0,4 м над землёй (по фото)':'')+(ph?'. Место — по фото 28.12.2026, точность около 0,3 м':''),plan:ph?'нет на листах':pl}))):[]),
   // пожарная сигнализация, огнетушители и пожарные шкафы, видеокамеры (fire-data.js, docs/bezopasnost-3d.md)
   ...(window.FIRE_DATA?[...FIRE_DATA.dev.map(d=>({...d,k:'site2',f:'dev'})),...FIRE_DATA.cam.map(d=>({...d,k:'site2',f:'cam'}))]:[]),
   {t:'Пожарный бак 18 м³',k:'site2',f:'ftk',s:'R115',X:5259.18,Y:2426.8,plan:'3147-5S115/137, план кровли и разрезы 1-1…4-4',nm:'Пожарный бак',dims:'Прямоугольный бак 4,0 × 3,5 × 2,0 м на кровле 137, полезный объём 18 м³, низ +19,740, верх +21,780, пять опорных балок; вода первых минут пожара для всего завода. Рабочая масса 27 т'},
@@ -4474,17 +4474,17 @@ function start(){
      if(o.fr<0)g.rotation.y=Math.PI;
      g.position.copy(P(o.X,o.Y,0))}
    else if(o.k==='kwell'){ // кабельный колодец: стены, днище, половина перекрытия с люком; вторая половина открыта, видно трубы и полки. kv: 2 — вырез, 1 — закрытый, 3 — прозрачный с табличкой
-     const kv=o.kv||window.KWELL||2,ex=o.hy,ez=o.hx,b0=-1.45,tp=-.13,t=.1,kc=o.t[1]==='С'?['kwB',0x0A6CFF]:['kwO',0xE67E00],or=M[kc[0]]||(M[kc[0]]=new THREE.MeshStandardMaterial({color:kc[1],roughness:.7})),gl=M.kwG||(M.kwG=new THREE.MeshStandardMaterial({color:0xE8772E,roughness:.6,transparent:true,opacity:.35,depthWrite:false}));[or,gl].forEach(m=>mats.includes(m)||mats.push(m));
+     const kv=o.kv||window.KWELL||2,ex=o.hy,ez=o.hx,b0=-1.45,tp=-.13+(o.up||0),t=.1,kc=o.t[1]==='С'?['kwB',0x0A6CFF]:['kwO',0xE67E00],or=M[kc[0]]||(M[kc[0]]=new THREE.MeshStandardMaterial({color:kc[1],roughness:.7})),gl=M.kwG||(M.kwG=new THREE.MeshStandardMaterial({color:0xE8772E,roughness:.6,transparent:true,opacity:.35,depthWrite:false}));[or,gl].forEach(m=>mats.includes(m)||mats.push(m));
      const q=(w,h,d,x,y,z,m)=>{const e=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);e.position.set(x,y,z);g.add(e);return e},cy=(r,h,x,y,m,n)=>{const e=cyl(2*r,2*r,h,m,n||28);e.position.set(x,y,0);g.add(e)};
      const wm=kv===3?gl:M.conc,H=tp-.12-b0,L=ex*2,W=ez*2;
      q(L,t,W,0,b0+t/2,0,M.conc);[-1,1].forEach(s=>{q(L,H,t,0,b0+H/2,s*(ez-t/2),wm);q(t,H,W-2*t,s*(ex-t/2),b0+H/2,0,wm)});
-     const c=kv===2?-ex/2:0,cw=kv===2?ex:L;q(cw,.12,W,c,tp-.06,0,wm);
+     const c=kv===2?-ex/2:0,cw=kv===2?ex:L;q(cw,o.ph?.03:.12,W,c,o.ph?tp-.015:tp-.06,0,o.ph?M.steelDark:wm);
      if(kv!==1)[-1,1].forEach(s=>{q(L,.05,.05,0,tp-.12,s*ez,or);q(.05,.05,W,s*ex,tp-.12,0,or)});                         // оранжевая кромка стен
-     const R=Math.min(.32,(kv===2?ex:ex*1.4)/2-.03);cy(R+.05,.2,c,tp+.1,M.conc);cy(R+.03,.05,c,tp+.225,or);cy(R,.05,c,tp+.245,M.steelDark);
+     const R=Math.min(.32,(kv===2?ex:ex*1.4)/2-.03);if(!o.ph){cy(R+.05,.2,c,tp+.1,M.conc);cy(R+.03,.05,c,tp+.225,or);cy(R,.05,c,tp+.245,M.steelDark)}   // ph — колодец по фото: плоская стальная крышка без люка
      const D7={0:'abcdef',1:'bc',2:'abged',3:'abgcd',4:'fgbc',5:'afgcd',6:'afgecd',7:'abc',8:'abcdefg',9:'abcdfg'},Sg={a:[0,2,1,2],b:[1,1,1,2],c:[1,0,1,1],d:[0,0,1,0],e:[0,0,0,1],f:[0,1,0,2],g:[0,1,1,1],k:[0,1,1,2],l:[0,1,1,0]};
      const glyph=ch=>ch==='К'?'efkl':ch==='С'?'afed':ch==='Э'?'abcdg':ch==='-'?'g':D7[ch];
      const txt=(str,x0,z0,h,up,m)=>{const w=h*.5,st=h*.72,tw=(str.length-1)*st+w;[...str].forEach((ch,n)=>[...glyph(ch)].forEach(k=>{const[x1,y1,x2,y2]=Sg[k],a=[x0-tw/2+n*st+x1*w,(y1-1)*h/2],b=[x0-tw/2+n*st+x2*w,(y2-1)*h/2],l=Math.hypot(b[0]-a[0],b[1]-a[1])+h*.12,an=Math.atan2(b[1]-a[1],b[0]-a[0]);
-       const e=up==null?q(l,.012,h*.13,(a[0]+b[0])/2,tp+.276,z0-(a[1]+b[1])/2,m):q(l,h*.13,.012,(a[0]+b[0])/2,up+(a[1]+b[1])/2,z0,m);if(up==null)e.rotation.y=an;else e.rotation.z=an}))};
+       const e=up==null?q(l,.012,h*.13,(a[0]+b[0])/2,tp+(o.ph?.007:.276),z0-(a[1]+b[1])/2,m):q(l,h*.13,.012,(a[0]+b[0])/2,up+(a[1]+b[1])/2,z0,m);if(up==null)e.rotation.y=an;else e.rotation.z=an}))};
      const[p,n]=o.t.split('-');txt(p,c,-R*.4,R*.42,null,M.white);txt(n,c,R*.32,R*.55,null,M.white);                      // номер на люке
      if(kv!==1){[-1,1].forEach(s=>{q(.04,H*.75,.04,ex*.45,b0+H*.5,s*(ez-t-.02),M.steelDark);[.35,.6].forEach(u=>q(.04,.03,.22,ex*.45,b0+H*u,s*(ez-t-.12),M.steelDark))});   // стойки с полками под кабель
        for(let i=0;i<4;i++)q(.02,.02,.26,-ex+t+.07,b0+.28+i*.27,0,M.steelDark)}                                                                                       // скобы
@@ -6270,8 +6270,8 @@ E.forEach(o=>{const sec=eqSec(o.t)||'G112';const g=build(o);if(!g)return;if(PRIM
   // защитная труба от прибора p до лотка q: вершины подобраны вдоль стен, колонн и площадок (path в cables.js); нет пути — по осям
   function legOf(p,q,via){const r=[p];let c=p;(via||[[p[0],p[1],q[2]],[p[0],q[1],q[2]]]).forEach(v=>{c=v;r.push(c)});r.push(q);
     return r.filter((x,i,a)=>!i||dist(x,a[i-1])>.004)}
-  function route(G,p,dst,via){const T=treeTo(G,dst);let b=null;
-    G.S.forEach(s=>{const t=near(p,s.a,s.b),q=lerp(s.a,s.b,t),c=Math.abs(p[0]-q[0])+Math.abs(p[1]-q[1])+Math.abs(p[2]-q[2]);
+  function route(G,p,dst,via){const T=treeTo(G,dst),e=via&&via[via.length-1],z=e&&e[3]?e:p;let b=null;   // четвёртое число у последней точки пути: лоток искать от неё, а не от щита
+    G.S.forEach(s=>{const t=near(z,s.a,s.b),q=lerp(s.a,s.b,t),c=Math.abs(z[0]-q[0])+Math.abs(z[1]-q[1])+Math.abs(z[2]-q[2]);
       s.k.forEach(k=>{const w=T.D[k[1]];if(w===Infinity)return;const l=c+.08*(dist(q,G.N[k[1]])+w);if(!b||l<b.l)b={l,q,n:k[1],c,s}})});
     if(!b)return null;const tr=[b.q],ts=[];let u=b.n,sg=b.s;while(u!=null){const p1=G.N[u];if(dist(p1,tr[tr.length-1])>.01){tr.push(p1);ts.push(sg)}sg=T.fs[u];u=T.from[u]}   // ts[i] — участок лотка под шагом tr[i]→tr[i+1], null — перемычка между лотками
     const q=b.q,con=legOf(p,q,via);
