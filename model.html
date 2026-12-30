@@ -6391,6 +6391,7 @@ E.forEach(o=>{const sec=eqSec(o.t)||'G112';const g=build(o);if(!g)return;if(PRIM
       if(!dz)BLD.forEach(b=>{if(!b.x||b.parts.some(p=>p.open)||b.id==='b121'||z>b.h)return;[[0,b.x[0],1],[0,b.x[1],1],[1,b.y[0],0],[1,b.y[1],0]].forEach(([k,at,o])=>{const q=k?b.x:b.y;if((A[k]-at)*(B[k]-at)>=0||A[o]<q[0]||A[o]>q[1])return;const u=Math.abs(A[k]-at),v=Math.abs(B[k]-at);if(Math.min(u,v)<.45)(u<v?A:B)[k]=at})});
       bar(a,A,B,w,w,0,0,0)});
     (CD.trunk||[]).forEach(([n,p,q])=>{const w=Math.min(.3,.08+n*.025);bar(b,p,q,w,.005,0,-.03,0);[-1,1].forEach(s=>bar(b,p,q,.005,.06,s*w/2,0,0))});
+    (CD.tube||[]).forEach(p=>{for(let i=1;i<p.length;i++)bar(b,p[i-1],p[i],.04,.04,0,0,.02)});   // защитные трубы, которых нет в журнале
     (CD.jb||[]).forEach(([x,y,z])=>{bar(b,[x-.12,y,z],[x+.12,y,z],.16,.3,0,0,0);if(z>.4&&z<1.8)bar(a,[x,y,0],[x,y,z-.15],.05,.05,0,0,0)});
     [[a,0x5E676B],[b,0xC9D1D3]].forEach(([g,c])=>{if(!g.length)return;const m=meshOf(g,new THREE.MeshStandardMaterial({color:c,metalness:.35,roughness:.55}));m.castShadow=false;CBL.g.add(m)})}
   function build(){CBL.built=true;support();Object.keys(NET).forEach(k=>{const d=NET[k];if(!d.t||!d.t.length)return;
