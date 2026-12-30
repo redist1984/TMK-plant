@@ -1040,7 +1040,7 @@ const E = [
  {t:'SM-12101AB',k:'u121',f:'magsep',X:5343.2,Y:2311.55,yb:1.85,sl:0.30145,vend:'Baoding Ruileer, заказной чертёж SM-12101AB',dims:'669 × 600 × 200, 70 мТл на 250 мм, лента B650',plan:'3147-5Hg121-05'},
   // площадки, лестницы и стойки по модели проектировщика (steel-data.js)
   ...Object.keys(window.STEEL_DATA||{}).map(t=>({t,k:'steel',X:STEEL_DATA[t].cols[0][0],Y:STEEL_DATA[t].cols[0][1],plan:/^Эстакада|^Опоры/.test(t)?'модель проектировщика 05.12.2026':/11101A|111$/.test(t)?'3147-5Jg111-11, -14…-16':/VE-11301/.test(t)?'3147-5Jg113-06, -16, -17':'3147-5Jg112-'+(/RE-/.test(t)?'17…21':/FU-/.test(t)?'22':/EX-/.test(t)?'40…44':'07, -14…16, -43')})),
-  ...(window.LV_WELL?[['comm','КС','Колодец связи','3147-5D100.3-12'],['pwr','КЭ','Колодец кабелей 0,4 кВ','3147-5D100.2']].flatMap(([q,p,nm,pl])=>LV_WELL[q].map(([X,Y,r,up,ph],i)=>({t:p+'-'+(i+1),k:'kwell',X,Y,up:up||0,ph:ph||0,hx:q==='pwr'?.5:r?.7:.55,hy:q==='pwr'?.5:r?.55:.7,nm,dims:nm+': камера '+(q==='pwr'?'1,0 × 1,0':'1,4 × 1,1')+' м, глубина 1,45 м — размер условный (в проекте ссылка на YD/T 5178-2017); трубы кончаются у стенок, кабели внутри не соединяются; верх показан с вырезом'+(up>.3?'; верх на 0,4 м над землёй (по фото)':'')+(ph?'. Место — по фото 28.12.2026, точность около 0,3 м':''),plan:ph?'нет на листах':pl}))):[]),
+  ...(window.LV_WELL?[['comm','КС','Колодец связи','3147-5D100.3-12'],['pwr','КЭ','Колодец кабелей 0,4 кВ','3147-5D100.2']].flatMap(([q,p,nm,pl])=>LV_WELL[q].map(([X,Y,r,up,ph],i)=>({t:p+'-'+(i+1),k:'kwell',X,Y,up:up||0,ph:ph||0,hx:q==='pwr'?.5:r?.7:.55,hy:q==='pwr'?.5:r?.55:.7,nm,dims:nm+': камера '+(q==='pwr'?'1,0 × 1,0':'1,4 × 1,1')+' м, глубина 1,45 м — размер условный (в проекте ссылка на YD/T 5178-2017); трубы кончаются у стенок, кабели внутри не соединяются; верх показан с вырезом'+(up>.3?'; верх на 0,4 м над землёй (по фото)':'')+(ph?'. Место — по фото '+(ph>1?'30.12.2026, точность около 0,5 м':'28.12.2026, точность около 0,3 м'):''),plan:ph?'нет на листах':pl}))):[]),
   // пожарная сигнализация, огнетушители и пожарные шкафы, видеокамеры (fire-data.js, docs/bezopasnost-3d.md)
   ...(window.FIRE_DATA?[...FIRE_DATA.dev.map(d=>({...d,k:'site2',f:'dev'})),...FIRE_DATA.cam.map(d=>({...d,k:'site2',f:'cam'}))]:[]),
   {t:'Пожарный бак 18 м³',k:'site2',f:'ftk',s:'R115',X:5259.18,Y:2426.8,plan:'3147-5S115/137, план кровли и разрезы 1-1…4-4',nm:'Пожарный бак',dims:'Прямоугольный бак 4,0 × 3,5 × 2,0 м на кровле 137, полезный объём 18 м³, низ +19,740, верх +21,780, пять опорных балок; вода первых минут пожара для всего завода. Рабочая масса 27 т'},
@@ -2341,12 +2341,13 @@ function start(){
    const main=shells.reduce((a,c)=>c.sx*c.sz>a.sx*a.sz?c:a,shells[0]);
    // проёмы по листам АР (openings.js): фасад части здания ищется по координате и высоте проёма
    const rects=new Map(),shF=new Map(shells.map(sh=>[sh,faces(sh.cx,sh.cz,sh.sx,sh.sz)]));
-   ((window.BLD_OPEN||{})[b.id]||[]).forEach(([sd,a,z,w,h,k])=>{const i='EWSN'.indexOf(sd),mid=a+w/2,c=(i<2?P(mid,Y0,0):P(X0,mid,0)).sub(C);
+   ((window.BLD_OPEN||{})[b.id]||[]).forEach(([sd,a,z,w,h,k,ft,fl])=>{const i='EWSN'.indexOf(sd),mid=a+w/2,c=(i<2?P(mid,Y0,0):P(X0,mid,0)).sub(C);
      const f=shells.filter(q=>(i<2?Math.abs(c.z-q.cz)<q.sz/2+.1:Math.abs(c.x-q.cx)<q.sx/2+.1)&&z+h<=q.Hw+.35).map(q=>shF.get(q)[i]).sort((p,q)=>q.o.dot(q.n)-p.o.dot(p.n))[0];
      if(!f){console.warn('проём без фасада',b.id,sd,a,z);return}
      const u=c.sub(f.o).dot(f.t);if(!rects.has(f))rects.set(f,[]);rects.get(f).push([u-w/2,u+w/2,z,z+h]);
      if(k==='w'){const n=w>3.2?Math.round(w/1.5):1;for(let j=0;j<n;j++)win.push(onFace(f,u-w/2+(j+.5)*w/n,z,w/n-(n>1?.06:0),h,.2,.05));return}
-     putBox(g,f,u,z,w,h,k==='l'?.12:.2,.06,k==='l'?M.louver:k==='d'?M.door:M.gate);
+     putBox(g,f,u,z,w,h,k==='l'?.12:.2,.06,k==='l'?M.louver:ft?M.steelDark:k==='d'?M.door:M.gate);if(ft){const n=fl?1:2,v=(w-.1)/n;for(let j=0;j<n;j++)putBox(g,f,u-w/2+.05+(j+.5)*v,z+h-ft,v-.05,ft-.06,.03,.17,fl?M.louver:M.glass)}   // ft — фрамуга над полотном: стекло или решётка (fl)
+    
      if(k==='l'){putBox(g,f,u,z-.05,w+.1,.05,.16,.07,M.canopy);putBox(g,f,u,z+h,w+.1,.05,.16,.07,M.canopy)}
      else{if(k==='d'&&w>1.2)putBox(g,f,u,z,.03,h-.05,.02,.17,M.steelDark);if(k==='d'&&w<4)putBox(g,f,u+(w>1.2?.12:w/2-.15),z+1.0,.05,.18,.05,.18,M.steelDark);if(k==='g'){putBox(g,f,u,z,.04,h-.05,.02,.17,M.steelDark)}
        if(z<.5)putBox(g,f,u,z+h+.18,w+.6,.12,1.1,.55,M.canopy);if(z>0&&z<.5)putBox(g,f,u,0,w+.4,z,1.2,.6,M.canopy)}});
@@ -6351,7 +6352,7 @@ E.forEach(o=>{const sec=eqSec(o.t)||'G112';const g=build(o);if(!g)return;if(PRIM
       s=(s||new THREE.Vector3(0,0,1)).clone();S.push(s);U.push(new THREE.Vector3().crossVectors(s,d[i]).normalize())}
     const mid=(a,b)=>{const k=1+a.dot(b);return k<.3?b:a.clone().add(b).divideScalar(k)};
     const M=p.map((q,i)=>!i?S[0]:i===n?S[n-1]:mid(S[i-1],S[i])),N=p.map((q,i)=>!i?U[0]:i===n?U[n-1]:mid(U[i-1],U[i]));
-    return{p,d,S,U,cum,n,L:cum[n],w:t[1],h:t[2],ug:/в земле/.test(t[0]),
+    return{p,d,S,U,cum,n,L:cum[n],w:t[1],h:t[2],ug:/в земле|в общем лотке/.test(t[0]),
       seg(x){let i=0;while(i<n-1&&x>cum[i+1])i++;return i},
       at(x,o,h){const j=cum.findIndex(c=>Math.abs(c-x)<1e-4);if(j>=0)return p[j].clone().addScaledVector(M[j],o).addScaledVector(N[j],h);const i=this.seg(x);return p[i].clone().addScaledVector(d[i],x-cum[i]).addScaledVector(S[i],o).addScaledVector(U[i],h)},
       pos(q){let b=null;for(let i=0;i<n;i++){const l=cum[i+1]-cum[i],x=Math.max(0,Math.min(l,q.clone().sub(p[i]).dot(d[i]))),e=q.distanceTo(p[i].clone().addScaledVector(d[i],x));if(!b||e<b.e-1e-6)b={e,x:cum[i]+x,i}}return b}}}
@@ -6391,7 +6392,7 @@ E.forEach(o=>{const sec=eqSec(o.t)||'G112';const g=build(o);if(!g)return;if(PRIM
       if(!dz)BLD.forEach(b=>{if(!b.x||b.parts.some(p=>p.open)||b.id==='b121'||z>b.h)return;[[0,b.x[0],1],[0,b.x[1],1],[1,b.y[0],0],[1,b.y[1],0]].forEach(([k,at,o])=>{const q=k?b.x:b.y;if((A[k]-at)*(B[k]-at)>=0||A[o]<q[0]||A[o]>q[1])return;const u=Math.abs(A[k]-at),v=Math.abs(B[k]-at);if(Math.min(u,v)<.45)(u<v?A:B)[k]=at})});
       bar(a,A,B,w,w,0,0,0)});
     (CD.trunk||[]).forEach(([n,p,q])=>{const w=Math.min(.3,.08+n*.025);bar(b,p,q,w,.005,0,-.03,0);[-1,1].forEach(s=>bar(b,p,q,.005,.06,s*w/2,0,0))});
-    (CD.tube||[]).forEach(p=>{for(let i=1;i<p.length;i++)bar(b,p[i-1],p[i],.04,.04,0,0,.02)});   // защитные трубы, которых нет в журнале
+    (CD.conduit||[]).forEach(p=>{for(let i=1;i<p.length;i++)bar(b,p[i-1],p[i],.04,.04,0,0,.02)});   // защитные трубы, которых нет в журнале
     (CD.jb||[]).forEach(([x,y,z])=>{bar(b,[x-.12,y,z],[x+.12,y,z],.16,.3,0,0,0);if(z>.4&&z<1.8)bar(a,[x,y,0],[x,y,z-.15],.05,.05,0,0,0)});
     [[a,0x5E676B],[b,0xC9D1D3]].forEach(([g,c])=>{if(!g.length)return;const m=meshOf(g,new THREE.MeshStandardMaterial({color:c,metalness:.35,roughness:.55}));m.castShadow=false;CBL.g.add(m)})}
   function build(){CBL.built=true;support();Object.keys(NET).forEach(k=>{const d=NET[k];if(!d.t||!d.t.length)return;
