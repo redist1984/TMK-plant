@@ -1423,12 +1423,14 @@ const T = t => { const e=E.find(o=>o.t===t); return [e.X??(e.a[0]+e.b[0])/2, e.Y
 const F = [
  {s:"solid",r:.1,p3:[[5354.56,2310.1,1.45],[5354.56,2337.2,9.76],[5354.56,2337.995,9.1],[5354.56,2337.995,8.55]]},
  {s:"solid",r:.1,p3:[[5343.2,2310.1,1.45],[5343.2,2337.2,9.76],[5343.2,2337.995,9.1],[5343.2,2337.995,8.55]]},
- {s:"solid",p3:[[5353.3,2272.92,11],[5353.3,2309.6,11],[5354.56,2309.6,5.2]]},
- {s:"solid",a:["FR-11103",1.4],b:["TK-11101A/B",3.22],w:[[5335.2,2340.95]],e:4.4,dashed:1},
+ {s:"solid",r:.1,p3:[[5353.3,2272.92,11],[5353.3,2309.6,11],[5354.56,2309.6,5.2]]},
+ {s:"solid",r:.1,a:["FR-11103",1.4],b:["TK-11101A/B",3.22],w:[[5335.2,2340.95]],e:4.4,dashed:1},
  {s:"solid",r:.05,a:[5354.56,2313.6,3.1],ea:"VE-12102AB",b:[5354.56,2313.6,3.0],eb:"LR-12102AB",direct:1},
  {s:"solid",r:.05,a:[5354.56,2314.6,2.7],ea:"LR-12102AB",b:[5354.56,2314.6,2.5],eb:"CV-12101AB",direct:1},
- {s:"solid",a:["FR-11101A/B",7],b:["XX-11101ABC",0.75],e:7.8,dashed:1},
- {s:"solid",a:["FR-11102",7],b:["XX-11101ABC",0.75],e:8.05,dashed:1},
+ // кек падает из-под каждого фильтра в свою воронку XX-11101A/B/C (прежние линии шли поперёк сквозь соседний фильтр)
+ {s:"solid",r:.1,a:[5349.93,2365.18,6.6],ea:"FR-11101A/B",b:[5349.93,2365.18,6],eb:"XX-11101ABC",direct:1},
+ {s:"solid",r:.1,a:[5346.13,2365.18,6.6],ea:"FR-11101A/B",b:[5346.13,2365.18,6],eb:"XX-11101ABC",direct:1},
+ {s:"solid",r:.1,a:[5341.53,2365.18,6.6],ea:"FR-11102",b:[5341.53,2365.18,6],eb:"XX-11101ABC",direct:1},
  {s:"sulfur",a:["TK-11101A/B",3],b:["TK-11102",2.5],code:"SL-11101-300/400-DJ1-H3 (перелив e1 → o1)",r:0.1625,p3:[[5351.96,2341.16,5.7],[5348.79,2348.6,3.58],[5348.79,2348.95,3.42],[5348.79,2348.95,3.29]]},
  {s:"sulfur",a:["TK-11101A/B",5.7],b:["TK-11102",3],code:"SL-11103-300/400-DJ1-H3 (перелив e1 → o3)",r:0.1625,p3:[[5342.75,2340.8,5.7],[5344.6,2343.66,4.95],[5347.84,2348.61,3.67],[5347.84,2348.95,3.53],[5347.84,2348.95,3]]},
  {s:"sulfur",a:[5352,2368,7],b:["TK-11103",2.5],code:"SL-11125-150/200-DJ1-H3 (фильтрат FR-11101A → i6)",r:0.1095,p3:[[5349.93,2361.295,6.715],[5349.93,2359.375,6.715],[5349.93,2359.375,4.41],[5345.55,2359.375,4.41],[5345.55,2359.375,3.81],[5345.55,2352.995,3.81],[5345.55,2352.995,3.2]]},
@@ -1887,7 +1889,7 @@ const F = [
  {s:"steamlp",a:[5342.199,2360.038,7.1],b:[5342.199,2360.038,6.822],code:"LS-111148-25-DB2-H3 → рубашка SL (EL+6,822)",r:0.02,p3:[[5341.53,2361.719,7.1],[5341.53,2361.719,6.822]]},
  {s:"steamlp",a:[5342.719,2360.038,7.1],b:[5341.829,2360.927,6.38],eb:"FR-11102",code:"LS-111148-25-DB2-H3 → FR-11102 / N10 (EL+6,380)",r:0.02,p3:[[5342.05,2361.719,7.1],[5342.05,2361.719,6.38],[5342.05,2363.069,6.38],[5341.16,2363.069,6.38],[5341.16,2362.608,6.38],[5341.21,2361.719,6.38],[5341.21,2361.719,6.87]]},
  {s:"steamlp",a:[5343.268,2370.665,5.754],b:[5343.449,2369.8,6.3],eb:"FR-11102",code:"LS-111149-32-DB2-H3 → FR-11102 / N6 (EL+6,300)",r:0.024,p3:[[5342.599,2372.346,5.754],[5342.599,2372.346,6.3],[5342.599,2371.481,6.3],[5342.78,2371.481,6.3]]},
- {s:"steamlp",a:[5260.5,2419.9,1.2],ea:"XX-11502",b:[5299,2267.4,1.6],eb:"VE-12201",code:"пар в рубашку N7a–n",r:0.054,p3:[[5284.27,2294.3,5.89],[5284.27,2294.3,2.34],[5281.37,2294.3,2.34],[5281.37,2287.58,2.34],[5281.37,2287.58,0.43],[5281.37,2268.6,0.43],[5282.6,2268.6,0.43],[5282.6,2268.6,1.5]]},
+ {s:"steamlp",a:[5260.5,2419.9,1.2],ea:"XX-11502",b:[5299,2267.4,1.6],eb:"VE-12201",code:"пар в рубашку N7a–n",r:0.054,p3:[[5284.27,2294.3,5.89],[5284.27,2294.3,2.34],[5281.37,2294.3,2.34],[5281.37,2287.58,2.34],[5281.37,2287.58,0.43],[5281.37,2268.6,0.43]]},
  {s:"steamlp",a:[5260.5,2420.2,1.2],ea:"XX-11502",b:[5262.3,2267.58,0.45],eb:"VE-12202",code:"LS-122-80-DB2-H3 (→ змеевики VE-12202)",r:0.0445,p3:[[5281.37,2272.74,0.43],[5267.81,2272.74,0.43],[5267.81,2266.3,0.43],[5264.0,2266.3,0.43],[5264.0,2267.304,0.145]]},
  // 112 steam LS-11201 and branches to the guns (b) and the sulfur jackets: 3147-5G112-07 / -09
  {s:"steamlp",a:["XX-11502",1],b:[5259.07,2313.4,2.242],eb:"SM-11201ABC",code:"LS-11201-50-DB2-H3 (по эстакадам, нижний ярус RU EL+2,829, у фронта печи EL+2,242)",r:0.0285,p3:[[5265.76,2294.3,5.89],[5265.76,2294.3,6.5],[5266.2,2294.3,6.5],[5266.2,2296.6,6.5],[5266.2,2296.6,5.65],[5266.2,2310.04,5.65],[5266.2,2310.04,2.829],[5265.78,2310.04,2.829],[5265.78,2310.452,2.829],[5265.864,2310.452,2.829],[5265.864,2310.452,2.863],[5265.756,2310.452,2.829],[5265.756,2313.495,2.829],[5265.756,2313.495,2.242],[5259.187,2313.495,2.242],[5259.187,2313.387,2.189],[5259.07,2313.4,2.242]]},
@@ -2152,7 +2154,7 @@ function start(){
  // Мерцание: грани разных тел, лежащие в одной плоскости (стойка вровень с настилом, фланец на крышке, контур на ребре), спорят за глубину,
  // и при движении камеры побеждает то одна, то другая. У каждого материала свой ничтожный сдвиг глубины к камере, шаг 6e-5 логарифма глубины
  // (около 4 мм на 20 м), поэтому победитель всегда один. polygonOffset с логарифмическим буфером глубины не действует. Порядок: материалы по мере появления, контуры ближе всех.
- let zSeq=0; const zShift=k=>function(sh){sh.uniforms.zRank={value:(this.userData.zr!==undefined?this.userData.zr:(this.userData.zr=k||1+zSeq++%8))*6e-5};
+ let zSeq=0; const zShift=k=>function(sh){sh.uniforms.zRank={value:(this.userData.zr!==undefined?this.userData.zr:(this.userData.zr=k||1.17+zSeq++%24/3))*6e-5};
    sh.vertexShader='uniform float zRank;\n'+sh.vertexShader.replace('#include <logdepthbuf_vertex>','#include <logdepthbuf_vertex>\n#if defined(USE_LOGDEPTHBUF)&&defined(USE_LOGDEPTHBUF_EXT)\n vFragDepth*=1.-zRank;\n#endif')};
  THREE.MeshStandardMaterial.prototype.onBeforeCompile=zShift(0);THREE.LineBasicMaterial.prototype.onBeforeCompile=zShift(10);
  const Z_ORD={field:-9,ground:-6,below:-4,bldg:-3,slab:-1,conc:0,frameW:1,bldgP:1,steel:2,steelDark:3,twFr:4,twGr:5,grate:5,roof:4,yel:7,railY:7,twRail:7,door:8,glass:6};
@@ -2496,6 +2498,8 @@ function start(){
    // щитовая 132: чёрные вертикальные лотки с кабелями от фальшпола до проёма в стене (фото и указание владельца 27.12.2026: посередине стены к цеху и в двух углах у реагентной; 300 × 100 и верх +3,900 сняты с фото)
    if(b.id==='b132')[[5309.49,2490.16,0,-1],[5306.57,2484.33,1,0],[5306.57,2489.23,1,0]].forEach(([X,Y,nx,ny])=>{const q=(u0,u1,d0,d1,z0,z1,m)=>{const x=nx?[X+d0,X+d1]:[X+u0,X+u1],y=nx?[Y+u0,Y+u1]:[Y-d1,Y-d0],c=loc((x[0]+x[1])/2,(y[0]+y[1])/2,0);g.add(bx(Math.abs(y[1]-y[0]),z1-z0,Math.abs(x[1]-x[0]),m,c.x,(z0+z1)/2,c.z))};
      q(-.15,.15,0,.01,.3,3.9,M.blk);[-1,1].forEach(k=>q(k<0?-.15:.14,k<0?-.14:.15,0,.1,.3,3.9,M.blk));q(-.13,.13,.015,.07,.3,3.9,M.steelDark);q(-.2,.2,-.25,.02,3.6,3.95,M.blk);[1.2,2.4,3.4].forEach(z=>q(-.17,.17,.1,.115,z,z+.04,M.steel))});
+   // фальшпол 300 мм: аппаратная 137 (+14,900) и помещения DCS / пожарной сигнализации 141 (+9,300) — отметки из планов 3417-5D137.2 и 3147-5N100-05, границы — стены помещений
+   ({b115:[[5243.35,5258.97,2423.09,2429.44,14.62,14.89]],b141:[[5290.55,5305.05,2533.97,2541.15,9.12,9.29]]}[b.id]||[]).forEach(([x0,x1,y0,y1,z0,z1])=>{const c=loc((x0+x1)/2,(y0+y1)/2,0);g.add(bx(y1-y0,z1-z0,x1-x0,M.slab,c.x,(z0+z1)/2,c.z))});
    (IW[b.id]||[]).forEach(([x0,x1,y0,y1,z0,z1])=>{const c=loc((x0+x1)/2,(y0+y1)/2,0),m=bx(y1-y0,z1-z0,x1-x0,M.inW,c.x,(z0+z1)/2,c.z);edges(m);g.add(m)});
    if(shells.length)skinBuilding(b,g,C,shells);
    if(EXTRA[b.id])EXTRA[b.id](g,shells,b);
@@ -2679,11 +2683,13 @@ function start(){
      [[-1.55,.35],[1.55,.35],[-1.55,2.65],[1.55,2.65]].forEach(([du,n])=>putBox(g,f,uc+du,0,.14,15.8,.14,n,M.stairD));
      const flight=(u0,y0,u1,y1,n)=>{const run=u1-u0,rise=y1-y0,len=Math.hypot(run,rise),a=Math.atan2(rise,run);
        const m=putBox(g,f,(u0+u1)/2,(y0+y1)/2-.08,len,.16,1.0,n,M.stairD);m.rotateZ(a);
-       const r=putBox(g,f,(u0+u1)/2,(y0+y1)/2+.95,len,.06,.06,n+(n<1.5?-.48:.48),M.railY);r.rotateZ(a)};
+       const r=putBox(g,f,(u0+u1)/2,(y0+y1)/2+.95,len,.06,.06,n+(n<1.5?-.48:.48),M.railY);r.rotateZ(a);
+       [.04,.5,.96].forEach(k=>putBox(g,f,u0+run*k,y0+rise*k,.05,.97,.05,n+(n<1.5?-.48:.48),M.railY))};
      for(let i=0;i<lv.length-1;i++){const a=lv[i],b2=lv[i+1],mid=(a+b2)/2;
        flight(uc-1.0,a,uc+1.0,mid,.85); putBox(g,f,uc+1.3,mid-.12,.6,.12,2.4,1.5,M.stairD);
        flight(uc+1.0,mid,uc-1.0,b2,2.15); putBox(g,f,uc-1.3,b2-.12,.6,.12,2.4,1.5,M.stairD);
-       putBox(g,f,uc+1.55,mid+.95,.06,.06,2.4,1.5,M.railY); putBox(g,f,uc-1.55,b2+.95,.06,.06,2.4,1.5,M.railY)}}
+       putBox(g,f,uc+1.55,mid+.95,.06,.06,2.4,1.5,M.railY); putBox(g,f,uc-1.55,b2+.95,.06,.06,2.4,1.5,M.railY);
+       [.33,1.5,2.67].forEach(n=>{putBox(g,f,uc+1.55,mid,.05,.97,.05,n,M.railY);putBox(g,f,uc-1.55,b2,.05,.97,.05,n,M.railY)})}}
  };
  BLD.forEach(b=>{const g=buildBld(b);if(b.id==='b144')kppCanopy(g,b);scene.add(g);reg(g,b.id,b.sec,{kind:'bldg',b})});
  AREAS.forEach(a=>{
@@ -3620,7 +3626,8 @@ function start(){
      const ladder=(x,z,y0,y1,bO)=>{   // caged ladder at (x,z): rungs across, cage on the bO side (plant bearing)
        const ox=Math.sin(rad(bO)),oz=-Math.cos(rad(bO)),tx=Math.cos(rad(bO))*.22,tz=Math.sin(rad(bO))*.22,yt=y1+1.1;
        [-1,1].forEach(s=>bar(V(x+s*tx,y0,z+s*tz),V(x+s*tx,yt,z+s*tz),.05,M.twRail));for(let y=y0+.3;y<y1;y+=.3)bar(V(x-tx,y,z-tz),V(x+tx,y,z+tz),.025,M.twRail);
-       const cx=x+ox*.35,cz=z+oz*.35;if(yt-y0>3){for(let y=y0+2.3;y<=yt;y+=1.0){const t=new THREE.Mesh(new THREE.TorusGeometry(.36,.02,4,10,Math.PI),M.twRail);t.rotation.set(-Math.PI/2,0,-rad(bO));t.position.set(cx,y,cz);add(t)}
+       const cx=x+ox*.35,cz=z+oz*.35;if(yt-y0>3){for(let y=y0+2.3;y<=yt;y+=1.0){const t=new THREE.Mesh(new THREE.TorusGeometry(.36,.02,4,10,Math.PI),M.twRail);t.rotation.set(-Math.PI/2,0,-rad(bO));t.position.set(cx,y,cz);add(t);
+           [-1,1].forEach(s=>bar(V(x+s*tx,y,z+s*tz),V(cx+s*.36*Math.cos(rad(bO)),y,cz+s*.36*Math.sin(rad(bO))),.03,M.twRail))}
          for(let k=0;k<=4;k++){const f=-rad(bO)+k*Math.PI/4,px=cx+.36*Math.cos(f),pz=cz-.36*Math.sin(f);bar(V(px,y0+2.3,pz),V(px,yt,pz),.03,M.twRail)}}};
      const stairTower=(cx,cz,sx,sz,lv,main,s0)=>{   // лестничная клетка 3147-5Jg113-22…25: марши 800 мм, ход 1900, площадки 1300; s0 — сторона мостика
        const y0=lv[0],yt=lv[lv.length-1];[[-1,-1],[1,-1],[-1,1],[1,1]].forEach(([a,b])=>{const c=box(.2,yt-y0+1.1,.2,cx+a*sx/2,(y0+yt+1.1)/2,cz+b*sz/2,M.twFr);c.userData.support=1});
@@ -5614,6 +5621,10 @@ E.forEach(o=>{const sec=eqSec(o.t)||'G112';const g=build(o);if(!g)return;if(PRIM
            sg.s0=sg.s0;}}
        placed.push({ax:sg.ax,c,y:a.y,s0:sg.s0,s1:sg.s1,r})}})}
  laneResolve(ALLP);
+ // короткие недостающие стыки (PIPE_END в pipes-net.js): конец трубы продлевается до своей линии или до аппарата
+ (window.PIPE_END||[]).forEach(q=>{const e=P(...q[2]);for(const {f,pts} of ALLP){if(Math.abs((f.r||STREAMS[f.s].r)-q[1])>.003)continue;
+   const n=pts[pts.length-1].distanceTo(e)<.02?1:pts[0].distanceTo(e)<.02?-1:0;if(!n)continue;
+   q[3].forEach(p=>n>0?pts.push(P(...p)):pts.unshift(P(...p)));q.ok=1;break}});
  // труба точно по вершинам трассы: каждый прямой участок — своя призма (8 граней, шаг не больше 2 м), на повороте кольца
  // срезаны по биссектрисе, поэтому угол не скругляется и труба не уходит с оси чертежа. На сегмент 48 индексов —
  // на это опираются анимации пуска и строительства (setDrawRange).
@@ -5698,6 +5709,12 @@ E.forEach(o=>{const sec=eqSec(o.t)||'G112';const g=build(o);if(!g)return;if(PRIM
        else{if(active.size&&!active.has(q.s)||SU.on||BU.on)continue;const h=SM[q.s].tube.color;C[k*3]=h.r;C[k*3+1]=h.g;C[k*3+2]=h.b}
        q.m.toArray(M,k*16);k++}
      im.count=k;im.visible=k>0;shown+=k;if(k){im.instanceMatrix.needsUpdate=true;im.instanceColor.needsUpdate=true}});FIT.shown=shown}
+ // Опоры того, что висело в воздухе (проверка 30.12.2026): [тег, X0, X1, Y0, Y1, низ, верх, вид]. Вид 0 — цоколь, 1 — четыре стойки. Места и отметки
+ // самих аппаратов не менялись; стойки щитов и холодильника проб условные — чертежа крепления в документации нет.
+ [['112-шкаф горелки SM-11203',5240.1,5240.8,2339.66,2340.37,0,.2,0],['EX-13501',5238.39,5238.61,2282.5,2282.86,0,1.0,1],['132AT11',5311.2,5312.5,2489.66,2489.8,.3,1.85,1],
+  ['141AL11',5276.98,5277.82,2539.64,2539.78,.1,1.5,1],['141AL21',5277.23,5277.82,2539.64,2539.78,4.9,6.3,1],['SK-13501',5253.4,5254.0,2279.85,2280.45,23.05,23.4,1],['VE-11101',5361.85,5362.2,2332.42,2332.78,15.0,15.4,1]
+ ].forEach(([t,x0,x1,y0,y1,z0,z1,k])=>{const g=(byTag[t]||[])[0];if(!g)return;const put=(X,Y,w,d)=>{const p=P(X,Y,(z0+z1)/2),m=bx(d,z1-z0,w,k?M.steelDark:M.conc,p.x,p.y,p.z);scene.add(m);g.updateWorldMatrix(true,false);g.attach(m)};
+   if(k)[x0,x1].forEach(X=>[y0,y1].forEach(Y=>put(X,Y,.05,.05)));else put((x0+x1)/2,(y0+y1)/2,x1-x0,y1-y0)});
  // ── Слой «КИП» (отделение 111, пробный участок) ────────────────────────────────────────────────
  // Источник: проект КИПиА 3147-5N111 (индекс приборов -02, паспорта -03, монтажные схемы -05, план расположения -09, Rev.A 2026.07).
  // Теги, типы, DN/PN, диапазоны и отметки EL берутся из чертежей; приборы ставятся на рассчитанные трассы труб (flowObjs) и
