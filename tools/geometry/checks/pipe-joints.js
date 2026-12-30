@@ -93,6 +93,8 @@ module.exports = {
       const w = T.P(tip[0] + dd[0], tip[1] + dd[1], tip[2] + dd[2]);
       if (!ends.some((e) => e.distanceTo(w) < 0.12)) out.push(`● штуцер ${t} сдвинут, а трубы у него нет: [${tip.join(', ')}]`);
     });
+    // недостающие стыки из таблицы PIPE_END: если трассу передвинули, запись больше ни к чему не относится
+    (window.PIPE_END || []).forEach((v) => { if (!v.ok) out.push(`● стык PIPE_END ${v[0]} без трубы: [${v[2].join(', ')}]`); });
     return out;
   },
 };
